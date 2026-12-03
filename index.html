@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dooftools by DOOFEN Gaming</title>
+<meta name="description" content="Dooftools - the all-in-one Steam companion by DOOFEN Gaming.">
+<meta property="og:title" content="Dooftools by DOOFEN Gaming">
+<meta property="og:description" content="Add games to Steam, one-click fixes, themes and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doofengaming.com/">
+<meta property="og:image" content="https://doofengaming.com/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.png">
+<style>
+/* ===== EDIT DITO ===== */
+:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--ink:#12041e;--card:#1e0830cc;--line:#6a3b88}
+@font-face{font-family:Orbitron;font-weight:700;src:url(Orbitron-Bold.woff)}
+@font-face{font-family:Orbitron;font-weight:900;src:url(Orbitron-Black.woff)}
+@font-face{font-family:Rajdhani;font-weight:500;src:url(Rajdhani-Medium.woff)}
+@font-face{font-family:Rajdhani;font-weight:600;src:url(Rajdhani-SemiBold.woff)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:18px;color:#f6e8fa;
+  background:#170b2b url(img/bg.jpg) center/cover fixed;line-height:1.45}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#1a0b3add,#2a0d3ee6 55%,#170b2bf2);z-index:-1}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:#170b2bcc;backdrop-filter:blur(10px);border-bottom:1.5px solid #ff46c855}
+nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+nav img{width:42px;height:42px;object-fit:contain}
+nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav .links{margin-left:auto;display:flex;gap:22px;font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:1px}
+nav .links a{opacity:.85;transition:opacity .2s,color .2s}
+nav .links a:hover{opacity:1;color:var(--pink2)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:1px;
+  padding:15px 26px;border-radius:14px;border:1.5px solid var(--pink2);background:#1e0830;color:#fff;cursor:pointer;
+  transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 24px #ff46c866}
+.btn.main{background:linear-gradient(180deg,#ff46c8,#d81e98);border-color:#ff9be6;box-shadow:0 0 22px #ff46c877}
+.btn svg{width:18px;height:18px}
+/* hero */
+.hero{padding:70px 0 40px;text-align:center}
+.hero img.logo{width:170px;filter:drop-shadow(0 0 24px #ff46c888);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+h1{font-family:Orbitron;font-weight:900;font-size:clamp(38px,7vw,72px);letter-spacing:4px;margin:14px 0 6px;
+  background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px #ff46c855)}
+.hero p{font-size:21px;color:#e3cdf2;max-width:640px;margin:0 auto 26px}
+.ver{display:block;margin-top:14px;font-size:15px;color:#b79bd1}
+.ver b{color:var(--pink2)}
+.shot{margin:44px auto 0;max-width:960px;border-radius:18px;overflow:hidden;border:1.5px solid #ff7ad977;
+  box-shadow:0 20px 60px #0009,0 0 40px #ff46c833}
+.shot img{display:block;width:100%}
+/* sections */
+section{padding:60px 0}
+h2{font-family:Orbitron;font-weight:900;font-size:28px;letter-spacing:2px;text-align:center;margin:0 0 8px}
+h2 span{color:var(--pink)}
+.sub{text-align:center;color:#c9b0de;margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px;
+  transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px) scale(1.02);border-color:var(--pink2);box-shadow:0 10px 30px #ff46c840}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#ff46c822;border:1.5px solid #ff46c866;margin-bottom:12px;font-size:22px}
+.card h3{font-family:Orbitron;font-weight:700;font-size:15px;letter-spacing:1px;margin:0 0 6px}
+.card p{margin:0;color:#cdb3e6;font-size:16px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.gal figure{margin:0;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:var(--card);transition:transform .2s,border-color .2s}
+.gal figure:hover{transform:scale(1.03);border-color:var(--pink2)}
+.gal img{display:block;width:100%}
+.gal figcaption{padding:10px 14px;font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:1px;color:#e6d4f3}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{position:relative;padding-top:30px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:22px;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;font-family:Orbitron;font-weight:900;font-size:18px;background:linear-gradient(180deg,#ff46c8,#d81e98);box-shadow:0 0 16px #ff46c888}
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:820px;margin:0 auto}
+.price{text-align:center}
+.price .tag{font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:2px;color:var(--pink2)}
+.price .amt{font-family:'Segoe UI',system-ui,sans-serif;font-weight:800;font-size:48px;margin:8px 0}
+.price .amt small{font-size:18px;color:#b79bd1;font-weight:600}
+.price ul{list-style:none;padding:0;margin:14px 0 22px;color:#cdb3e6;text-align:left}
+.price li{padding:6px 0 6px 28px;position:relative}
+.price li:before{content:"\2713";position:absolute;left:4px;color:var(--pink)}
+.price.best{border-color:var(--pink2);box-shadow:0 0 30px #ff46c844}
+.free{text-align:center;margin-top:18px;color:#c9b0de}
+.prices{max-width:1080px}
+.price.best{border-color:#ff46c866;box-shadow:none}
+.price.freeplan{position:relative;border:2px solid #4dffb0;background:linear-gradient(180deg,#0f2a22ee,#14101fee);
+  box-shadow:0 0 34px #4dffb055;animation:fglow 2.4s ease-in-out infinite;transform:scale(1.04)}
+.price.freeplan:hover{transform:translateY(-4px) scale(1.07);border-color:#8dffd0;box-shadow:0 12px 40px #4dffb077}
+.price.freeplan .tag{color:#4dffb0}
+.price.freeplan li:before{color:#4dffb0}
+.price.freeplan .amt{color:#eafff6}
+.ribbon{position:absolute;top:-15px;left:50%;transform:translateX(-50%);padding:6px 16px;border-radius:999px;
+  font-family:Orbitron;font-weight:900;font-size:12px;letter-spacing:2px;color:#062018;background:linear-gradient(180deg,#8dffd0,#2ee59a);
+  box-shadow:0 0 18px #4dffb099;white-space:nowrap}
+.btn.freebtn{background:linear-gradient(180deg,#4dffb0,#18c47c);border-color:#a8ffdd;color:#062018;box-shadow:0 0 22px #4dffb077}
+.btn.freebtn:hover{box-shadow:0 8px 26px #4dffb099}
+@keyframes fglow{0%,100%{box-shadow:0 0 24px #4dffb044}50%{box-shadow:0 0 44px #4dffb088}}
+@media(max-width:640px){.price.freeplan{transform:none;margin-top:10px}}
+/* faq */
+details{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 12px;transition:border-color .2s}
+details[open]{border-color:var(--pink2)}
+summary{cursor:pointer;font-weight:600;font-size:19px;list-style:none}
+summary:after{content:"+";float:right;color:var(--pink)}
+details[open] summary:after{content:"\2212"}
+details p{margin:10px 0 0;color:#cdb3e6}
+footer{padding:40px 0 60px;text-align:center;color:#9d84b5;font-size:15px;border-top:1.5px solid #ff46c833}
+footer .soc{display:flex;gap:14px;justify-content:center;margin-bottom:14px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){nav .links{display:none}.hero{padding-top:40px}}
+.price.freeplan.reveal.in{transform:scale(1.04)}
+.price.freeplan.reveal.in:hover{transform:translateY(-4px) scale(1.07)}
+@media(max-width:640px){.price.freeplan.reveal.in{transform:none}}
+.fpill{margin-left:4px;padding:3px 9px;border-radius:999px;font-family:Orbitron;font-weight:900;font-size:11px;letter-spacing:1.5px;color:#062018;background:linear-gradient(180deg,#8dffd0,#2ee59a);box-shadow:0 0 12px #4dffb099}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <img src="img/logo.png" alt=""><b>DOOFTOOLS</b>
+  <div class="links"><a href="#features">FEATURES</a><a href="#how">HOW TO</a><a href="#pricing">FREE &amp; PRICING</a><a href="buy.html" style="color:var(--pink2)">BUY / ACTIVATE</a><a href="#faq">FAQ</a>
+    <a href="/gamelist/">GAME LIST</a></div>
+</div></nav>
+
+<header class="hero wrap">
+  <img class="logo" src="img/logo.png" alt="DOOFEN">
+  <h1>DOOFTOOLS</h1>
+  <p>The all-in-one Steam companion by DOOFEN Gaming. Add games, apply fixes in one click, and manage your library &mdash; all in one app.</p>
+  <a class="btn main dl" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
+    DOWNLOAD FOR WINDOWS <span class="fpill">FREE</span></a>
+  <div class="ver">Latest version <b class="v">v2.2</b> &middot; Windows 10 / 11 &middot; <b style="color:#4dffb0">FREE</b> to download</div>
+  <div class="shot reveal"><img src="img/home.jpg" alt="Dooftools home"></div>
+</header>
+
+<section id="features" class="wrap">
+  <h2>EVERYTHING IN <span>ONE APP</span></h2>
+  <p class="sub">Built for gamers who want things to just work.</p>
+  <div class="grid">
+    <div class="card reveal"><div class="ic">&#10010;</div><h3>ADD GAMES</h3><p>Search a game, press Add, restart Steam. That's it.</p></div>
+    <div class="card reveal"><div class="ic">&#128295;</div><h3>ONE-CLICK FIXES</h3><p>See which of your games need a fix and apply it straight from the card.</p></div>
+    <div class="card reveal"><div class="ic">&#127918;</div><h3>MANAGE LIBRARY</h3><p>Installed, downloading, not installed &mdash; all your games in one clean grid.</p></div>
+    <div class="card reveal"><div class="ic">&#9881;</div><h3>ENGINE SETUP</h3><p>Steam Fix, Cloud Fix and Steam Patch set up for you automatically.</p></div>
+    <div class="card reveal"><div class="ic">&#127912;</div><h3>8 THEMES</h3><p>Vice, Graphite, Midnight, Royal, Forest, Crimson, Onyx and Light.</p></div>
+    <div class="card reveal"><div class="ic">&#127477;&#127469;</div><h3>ENGLISH + TAGALOG</h3><p>Switch the whole app to Tagalog in one tap.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>SEE IT IN <span>ACTION</span></h2>
+  <p class="sub">Smooth, modern and easy on the eyes.</p>
+  <div class="gal">
+    <figure class="reveal"><img src="img/add.jpg" alt=""><figcaption>ADD GAME</figcaption></figure>
+    <figure class="reveal"><img src="img/fixes.jpg" alt=""><figcaption>GAME FIXES</figcaption></figure>
+    <figure class="reveal"><img src="img/settings.jpg" alt=""><figcaption>SETTINGS &amp; THEMES</figcaption></figure>
+  </div>
+</section>
+
+<section id="how" class="wrap">
+  <h2>HOW TO <span>USE</span></h2>
+  <p class="sub">Up and running in 3 steps.</p>
+  <div class="steps">
+    <div class="card step reveal"><h3>DOWNLOAD &amp; INSTALL</h3><p>Download Dooftools, open the installer and run the app. It sets itself up the first time.</p></div>
+    <div class="card step reveal"><h3>ADD YOUR GAME</h3><p>Go to ADD GAME, search the game and press Add.</p></div>
+    <div class="card step reveal"><h3>RESTART STEAM</h3><p>Press RESTART &mdash; your game shows up in Steam, ready to download.</p></div>
+  </div>
+</section>
+
+<section id="pricing" class="wrap">
+  <h2>CHOOSE YOUR <span>PLAN</span></h2>
+  <p class="sub">Start free. Upgrade anytime.</p>
+  <div class="prices">
+    <div class="card price freeplan reveal"><div class="ribbon">START HERE</div><div class="tag">FREE VERSION</div><div class="amt">&#8369;0 <small>forever</small></div>
+      <ul><li>Add games to Steam</li><li>One-click setup</li><li>8 themes &amp; Tagalog / English</li><li>No token needed</li></ul>
+      <a class="btn freebtn dl" href="#" target="_blank" rel="noopener">DOWNLOAD FREE</a></div>
+    <div class="card price reveal"><div class="tag">30 DAYS</div><div class="amt">&#8369;99 <small>/ 30 days</small></div>
+      <ul><li>All pages unlocked</li><li>Game fixes &amp; engine tools</li><li>Customer support</li></ul>
+      <a class="btn" href="buy.html">BUY NOW</a></div>
+    <div class="card price best reveal"><div class="tag">LIFETIME &middot; BEST VALUE</div><div class="amt">&#8369;199 <small>once</small></div>
+      <ul><li>Everything in 30 Days</li><li>Never expires</li><li>All future updates</li></ul>
+      <a class="btn main" href="buy.html">BUY NOW</a></div>
+  </div>
+</section>
+
+<section id="faq" class="wrap" style="max-width:820px">
+  <h2>F<span>A</span>Q</h2>
+  <p class="sub">Quick answers.</p>
+  <details class="reveal"><summary>Windows says "Windows protected your PC". Is it safe?</summary>
+    <p>Yes. New apps without a paid publisher certificate show this message. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+  <details class="reveal"><summary>How do I get a token?</summary>
+    <p>Message our Facebook page. After payment we send your token &mdash; enter it in the app to unlock FULL VERSION.</p></details>
+  <details class="reveal"><summary>Can I use my token on another PC?</summary>
+    <p>One token works on one PC. Message us if you change PCs and we'll reset it.</p></details>
+  <details class="reveal"><summary>How do I update the app?</summary>
+    <p>Dooftools tells you when an update is ready &mdash; press UPDATE NOW and it updates itself.</p></details>
+  <details class="reveal"><summary>A game won't open or doesn't show in Steam.</summary>
+    <p>Restart Steam first. If it still doesn't work, go to ENGINE SETUP and press STEAM FIX, or send us a report from the app.</p></details>
+</section>
+
+<footer>
+  <div class="soc"><a class="btn fb" href="#" target="_blank" rel="noopener">FACEBOOK PAGE</a><a class="btn" href="/gamelist/">GAME LIST</a></div>
+  &copy; DOOFEN Gaming &middot; Dooftools
+</footer>
+
+<script>
+/* ===== EDIT DITO: mga link ===== */
+var DOWNLOAD_URL = "https://www.mediafire.com/file/76e8itgj2uh64db/Dooftools_Setup.exe/file";   // <-- ilagay ang MediaFire link ng Dooftools installer
+var FACEBOOK_URL = "https://www.facebook.com/share/14yycw4Sgj9/";    // <-- ilagay ang link ng FB page
+var VERSION = "v2.2";
+document.querySelectorAll('.dl').forEach(function(a){a.href=DOWNLOAD_URL;});
+document.querySelectorAll('.fb').forEach(function(a){a.href=FACEBOOK_URL;});
+document.querySelectorAll('.v').forEach(function(e){e.textContent=VERSION;});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(e){io.observe(e);});
+</script>
+</body>
+</html>
