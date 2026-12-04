@@ -221,7 +221,8 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
   <!-- 1: SUBMIT -->
   <div id="vSubmit" class="panel fade">
     <h3>SEND YOUR RECEIPT</h3>
-    <p class="muted">&#8369;99 for 30 days &middot; &#8369;199 lifetime</p>
+    <p class="muted" id="priceLine">&#8369;99 &middot; 7 days &nbsp;|&nbsp; &#8369;149 &middot; 30 days &nbsp;|&nbsp; &#8369;299 &middot; lifetime</p>
+    <div id="appBanner" class="hide" style="margin:10px 0;padding:12px 14px;border-radius:14px;border:1.5px solid #4dffb0;background:#0f2a22cc;color:#c9ffe6;font-weight:600;line-height:1.45"></div>
     <div id="payList"></div>
     <form class="f" id="form" onsubmit="submitPay(event)">
       <label for="fb">Your Facebook name</label>
@@ -322,7 +323,7 @@ document.querySelectorAll('.dl').forEach(function(a){a.href=DOWNLOAD_URL;});
 document.querySelectorAll('.fb').forEach(function(a){a.href=FACEBOOK_URL;});
 document.querySelectorAll('.dc').forEach(function(a){a.href=DISCORD_URL;});
 /* Discord link galing sa Controller app (PAYMENTS -> MESSAGE) */
-try{fetch(API+'?mode=pay_cfg').then(function(r){return r.json();}).then(function(r){if(r&&r.ok&&/^https?:\/\//.test(r.discord||'')){DISCORD_URL=r.discord;document.querySelectorAll('.dc').forEach(function(a){a.href=DISCORD_URL;});}}).catch(function(){});}catch(e){}
+try{fetch(API+'?mode=pay_cfg').then(function(r){return r.json();}).then(function(r){if(r&&r.ok&&r.prices){try{priceUpdate(r.prices);}catch(e){}}if(r&&r.ok&&/^https?:\/\//.test(r.discord||'')){DISCORD_URL=r.discord;document.querySelectorAll('.dc').forEach(function(a){a.href=DISCORD_URL;});}}).catch(function(){});}catch(e){}
 $('badMsg').textContent=REJECT_MSG;
 
 var IMG=null, CODE=null, POLL=null;
@@ -365,7 +366,8 @@ function submitPay(e){
   if(!IMG)return err(ERRS.img);
   var b=$('sendBtn'); b.disabled=true; b.textContent='UPLOADING...';
   var stepT=setTimeout(function(){b.textContent='CHECKING YOUR RECEIPT...';},1500);
-  var body='mode=pay_submit&fbname='+encodeURIComponent(fb)+'&mime=image%2Fjpeg&data='+encodeURIComponent(IMG.split(',')[1]);
+  var body='mode=pay_submit&fbname='+encodeURIComponent(fb)+'&mime=image%2Fjpeg&data='+encodeURIComponent(IMG.split(',')[1])
+    +(APP.n?'&appn='+encodeURIComponent(APP.n)+'&rtoken='+encodeURIComponent(APP.tok)+'&preq='+encodeURIComponent(APP.plan):'');
   fetch(API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
     .then(function(r){return r.json();})
     .then(function(r){
@@ -396,6 +398,7 @@ function lookup(){
 function newOrder(){ls('df_order',null);CODE=null;IMG=null;$('form').reset();$('prev').classList.add('hide');
   $('dropTxt').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:32px;height:32px;color:var(--pink2)"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 20h16"/></svg><br><b>Tap to upload</b> or drag the image here';show('vSubmit');}
 function showMsg(r){
+  setTimeout(function(){if(APP.n&&$('oMsgWrap')&&!$('appDone')){$('oMsgWrap').insertAdjacentHTML('afterbegin','<div id="appDone" style="margin-bottom:12px;padding:12px;border-radius:14px;border:1.5px solid #4dffb0;background:#0f2a22cc;color:#c9ffe6;font-weight:700">&#10003; Your Dooftools app is updating by itself &mdash; just go back to the app.</div>');}},0);
   var tk=r.token||'', yt=r.youtube||'', dc=r.discord||DISCORD_URL;
   $('oMsgWrap').classList.toggle('hide',!tk); $('oSteps').classList.add('hide'); $('oTokWrap').classList.toggle('hide',!!tk);
   $('oYt').innerHTML=yt?'<a class="lnk yt" href="'+esc(yt)+'" target="_blank" rel="noopener">'+ICO_YT+'<span>Watch tutorial video</span></a>':'';
@@ -424,7 +427,29 @@ function copyTok(){
   else{var r=document.createRange();r.selectNodeContents($('oTok'));var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');done();}
 }
 /* bumalik sa page: ituloy ang lumang order */
-(function(){if(/[?&]new=1/.test(location.search)){ls('df_order',null);return;}var q=(location.search.match(/[?&]code=([^&]+)/)||[])[1];var c=q?decodeURIComponent(q).toUpperCase():ls('df_order');if(c){CODE=c;$('wCode').textContent=c;poll();}})();
+/* galing sa Dooftools app: ?app=<lihim>&tok=<token kung renew>&plan=7|30|lifetime */
+var APP=(function(){
+  var q=location.search, g=function(k){var m=q.match(new RegExp('[?&]'+k+'=([^&]+)'));return m?decodeURIComponent(m[1]):'';};
+  var n=g('app'); if(!/^[A-Za-z0-9]{24,64}$/.test(n))return {};
+  var tok=/^DFN-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i.test(g('tok'))?g('tok').toUpperCase():'';
+  var plan=/^(7|30|lifetime)$/.test(g('plan'))?g('plan'):'';
+  return {n:n,tok:tok,plan:plan};
+})();
+var PLAN_TXT={'7':['7 DAYS',99],'30':['30 DAYS',149],'lifetime':['LIFETIME',299]};
+function priceUpdate(pr){
+  var a=String(pr||'').split(',').map(Number).filter(function(x){return x>0;}).sort(function(x,y){return x-y;});
+  if(a.length>=3){PLAN_TXT['7'][1]=a[0];PLAN_TXT['30'][1]=a[1];PLAN_TXT.lifetime[1]=a[2];}
+  $('priceLine').innerHTML='&#8369;'+PLAN_TXT['7'][1]+' &middot; 7 days &nbsp;|&nbsp; &#8369;'+PLAN_TXT['30'][1]+' &middot; 30 days &nbsp;|&nbsp; &#8369;'+PLAN_TXT.lifetime[1]+' &middot; lifetime';
+  if(APP.n){
+    var p=PLAN_TXT[APP.plan];
+    $('appBanner').innerHTML='&#10003; Opened from the <b>Dooftools app</b>'+(APP.tok?' &middot; renewing <b>'+esc(APP.tok)+'</b>':'')
+      +(p?'<br>Plan: <b>'+p[0]+'</b> &middot; please pay exactly <b>&#8369;'+p[1]+'</b>':'')
+      +'<br><span style="font-weight:500;color:#9fd9bf">Once approved, your app updates by itself &mdash; no token to type.</span>';
+    $('appBanner').classList.remove('hide');
+  }
+}
+priceUpdate('');
+(function(){if(APP.n){ls('df_order',null);return;}if(/[?&]new=1/.test(location.search)){ls('df_order',null);return;}var q=(location.search.match(/[?&]code=([^&]+)/)||[])[1];var c=q?decodeURIComponent(q).toUpperCase():ls('df_order');if(c){CODE=c;$('wCode').textContent=c;poll();}})();
 </script>
 </body>
 </html>

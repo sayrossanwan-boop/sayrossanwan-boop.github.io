@@ -90,7 +90,7 @@ h2 span{color:var(--pink)}
 .price li:before{content:"\2713";position:absolute;left:4px;color:var(--pink)}
 .price.best{border-color:var(--pink2);box-shadow:0 0 30px #ff46c844}
 .free{text-align:center;margin-top:18px;color:#c9b0de}
-.prices{max-width:1080px}
+.prices{max-width:1180px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .price.best{border-color:#ff46c866;box-shadow:none}
 .price.freeplan{position:relative;border:2px solid #4dffb0;background:linear-gradient(180deg,#0f2a22ee,#14101fee);
   box-shadow:0 0 34px #4dffb055;animation:fglow 2.4s ease-in-out infinite;transform:scale(1.04)}
@@ -181,10 +181,13 @@ footer .soc{display:flex;gap:14px;justify-content:center;margin-bottom:14px}
     <div class="card price freeplan reveal"><div class="ribbon">START HERE</div><div class="tag">FREE VERSION</div><div class="amt">&#8369;0 <small>forever</small></div>
       <ul><li>Add games to Steam</li><li>One-click setup</li><li>8 themes &amp; Tagalog / English</li><li>No token needed</li></ul>
       <a class="btn freebtn dl" href="#" target="_blank" rel="noopener">DOWNLOAD FREE</a></div>
-    <div class="card price reveal"><div class="tag">30 DAYS</div><div class="amt">&#8369;99 <small>/ 30 days</small></div>
+    <div class="card price reveal"><div class="tag">7 DAYS</div><div class="amt">&#8369;99 <small>/ 7 days</small></div>
+      <ul><li>200 available games</li><li>Game fixes &amp; engine tools</li><li>Customer support</li></ul>
+      <a class="btn" href="buy.html">BUY NOW</a></div>
+    <div class="card price reveal"><div class="tag">30 DAYS</div><div class="amt">&#8369;149 <small>/ 30 days</small></div>
       <ul><li>All pages unlocked</li><li>Game fixes &amp; engine tools</li><li>Customer support</li></ul>
       <a class="btn" href="buy.html">BUY NOW</a></div>
-    <div class="card price best reveal"><div class="tag">LIFETIME &middot; BEST VALUE</div><div class="amt">&#8369;199 <small>once</small></div>
+    <div class="card price best reveal"><div class="tag">LIFETIME &middot; BEST VALUE</div><div class="amt">&#8369;299 <small>once</small></div>
       <ul><li>Everything in 30 Days</li><li>Never expires</li><li>All future updates</li></ul>
       <a class="btn main" href="buy.html">BUY NOW</a></div>
   </div>
