@@ -398,7 +398,8 @@ function lookup(){
 function newOrder(){ls('df_order',null);CODE=null;IMG=null;$('form').reset();$('prev').classList.add('hide');
   $('dropTxt').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:32px;height:32px;color:var(--pink2)"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 20h16"/></svg><br><b>Tap to upload</b> or drag the image here';show('vSubmit');}
 function showMsg(r){
-  setTimeout(function(){if(APP.n&&$('oMsgWrap')&&!$('appDone')){$('oMsgWrap').insertAdjacentHTML('afterbegin','<div id="appDone" style="margin-bottom:12px;padding:12px;border-radius:14px;border:1.5px solid #4dffb0;background:#0f2a22cc;color:#c9ffe6;font-weight:700">&#10003; Your Dooftools app is updating by itself &mdash; just go back to the app.</div>');}},0);
+  setTimeout(function(){if(APP.n&&$('oMsgWrap')&&!$('appDone')){$('oMsgWrap').insertAdjacentHTML('afterbegin','<div id="appDone" style="margin-bottom:12px;padding:12px;border-radius:14px;border:1.5px solid #4dffb0;background:#0f2a22cc;color:#c9ffe6;font-weight:700">'+(APP.tok?'&#10003; Your Dooftools app is updating by itself &mdash; just go back to the app.':'&#10003; Copy your token below and enter it in the Dooftools app. (The app also unlocks by itself in a few seconds.)')+'</div>');
+    var dl=$('oMsgWrap').querySelector('.dl');if(dl){dl.classList.add('hide');if(dl.previousElementSibling)dl.previousElementSibling.classList.add('hide');}}},0);
   var tk=r.token||'', yt=r.youtube||'', dc=r.discord||DISCORD_URL;
   $('oMsgWrap').classList.toggle('hide',!tk); $('oSteps').classList.add('hide'); $('oTokWrap').classList.toggle('hide',!!tk);
   $('oYt').innerHTML=yt?'<a class="lnk yt" href="'+esc(yt)+'" target="_blank" rel="noopener">'+ICO_YT+'<span>Watch tutorial video</span></a>':'';
