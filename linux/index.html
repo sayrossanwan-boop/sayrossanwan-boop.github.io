@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dooftools for Linux (beta) - DOOFEN Gaming</title>
+<link rel="icon" href="/img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0716;--card:#1b0f2c;--line:rgba(255,255,255,.09);--pink:#ff3fa4;--pink2:#ff7cc4;--cyan:#38e8ff;--green:#4dffb0;--tx:#f4eefc;--mu:#b8a8cc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Montserrat,system-ui,sans-serif;font-weight:600;line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding:36px 20px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.top img{width:52px}.top a{color:var(--tx);text-decoration:none;font-weight:900;letter-spacing:.03em}
+.kick{color:var(--cyan);font-weight:700;font-size:13px;letter-spacing:.2em}
+h1{font-weight:900;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:8px 0 10px}h1 em{font-style:normal;color:var(--pink)}
+.sub{color:var(--mu);margin:0 0 26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px;margin:16px 0}
+.card h2{font-size:19px;margin:0 0 10px;font-weight:800}
+.step{display:flex;gap:14px;margin:14px 0}
+.n{flex:0 0 32px;height:32px;border-radius:50%;background:#ffa05a;color:#2a0c16;display:grid;place-items:center;font-weight:900}
+.step p{margin:3px 0 0;color:var(--mu)}
+code{background:#2a1a40;padding:2px 7px;border-radius:6px;color:#ffd9ef;font-size:.92em;word-break:break-all}
+.note{border-left:3px solid var(--pink);padding-left:14px;color:var(--mu)}
+.btn{display:inline-block;padding:13px 22px;border-radius:12px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;margin:6px 8px 0 0}
+.btn.gho{background:transparent;border:1.5px solid rgba(255,255,255,.25)}
+.badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;padding:5px 11px;border-radius:99px;background:rgba(77,255,176,.12);color:var(--green);border:1px solid rgba(77,255,176,.45)}
+a{color:var(--pink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="/img/logo.png" alt="DOOFEN"><a href="/">DOOFTOOLS</a></div>
+  <span class="kick">LINUX</span>
+  <h1>Dooftools for <em>Linux</em></h1>
+  <p class="sub"><span class="badge">BETA</span> &nbsp;Same app, same token. Works on Linux Mint 22, Ubuntu 24.04 and newer.</p>
+
+  <div class="card">
+    <h2>1. Get Steam ready</h2>
+    <div class="step"><div class="n">1</div><div><b>Install Steam (system package)</b><p>Use the normal Steam package, not the Flatpak version. On Linux Mint: Software Manager &rarr; Steam &rarr; pick "System Package".</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>Install steamtools-moon</b><p>This add-on lets Steam on Linux show the games you add. Ask us on Discord for the installer and the guide, then close Steam after installing it.</p></div></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Install Dooftools</h2>
+    <div class="step"><div class="n">1</div><div><b>Download</b><p>Download <code>Dooftools-linux</code> below.</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>Allow it to run</b><p>Right-click the file &rarr; Properties &rarr; Permissions &rarr; check "Allow executing file as program". Or in Terminal: <code>chmod +x ~/Downloads/Dooftools-linux</code></p></div></div>
+    <div class="step"><div class="n">3</div><div><b>Open it</b><p>Double-click <code>Dooftools-linux</code> and enter your token. If it says steamtools-moon is missing, install it first, then press CHECK AGAIN.</p></div></div>
+    <a class="btn" id="dl" href="#">DOWNLOAD FOR LINUX</a><a class="btn gho" href="/discord">ASK ON DISCORD</a>
+  </div>
+
+  <div class="card">
+    <h2>Good to know</h2>
+    <p class="note">One token = one PC. Windows and Linux count as different PCs, even on the same computer. If you switch, message us to reset your token.</p>
+    <p class="note">Linux is in beta. If something doesn't work, use SEND REPORT in the app or tell us on Discord.</p>
+  </div>
+  <p><a href="/">&larr; Back to doofengaming.com</a></p>
+</div>
+<script>
+/* ===== EDIT DITO kapag may Linux release na ===== */
+var LINUX_URL = "https://github.com/doofengaming/dooftools/releases/latest/download/Dooftools-linux";
+document.getElementById('dl').href = LINUX_URL;
+</script>
+</body>
+</html>
