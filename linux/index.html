@@ -34,33 +34,42 @@ a{color:var(--pink2)}
   <div class="top"><img src="/img/logo.png" alt="DOOFEN"><a href="/">DOOFTOOLS</a></div>
   <span class="kick">LINUX</span>
   <h1>Dooftools for <em>Linux</em></h1>
-  <p class="sub"><span class="badge">BETA</span> &nbsp;Same app, same token. Works on Linux Mint 22, Ubuntu 24.04 and newer.</p>
+  <p class="sub"><span class="badge">BETA</span> &nbsp;Same app, same token. Works on Linux Mint 22, Ubuntu 24.04 and newer (64-bit).</p>
 
   <div class="card">
-    <h2>1. Get Steam ready</h2>
-    <div class="step"><div class="n">1</div><div><b>Install Steam (system package)</b><p>Use the normal Steam package, not the Flatpak version. On Linux Mint: Software Manager &rarr; Steam &rarr; pick "System Package".</p></div></div>
-    <div class="step"><div class="n">2</div><div><b>Install steamtools-moon</b><p>This add-on lets Steam on Linux show the games you add. Ask us on Discord for the installer and the guide, then close Steam after installing it.</p></div></div>
+    <h2>Download</h2>
+    <p class="sub" style="margin:0 0 8px">Pick the one for your Linux.</p>
+    <a class="btn" id="dl_deb" href="#">DOWNLOAD FOR MINT / UBUNTU (.deb)</a><a class="btn gho" id="dl_bin" href="#">OTHER LINUX</a>
   </div>
 
   <div class="card">
-    <h2>2. Install Dooftools</h2>
-    <div class="step"><div class="n">1</div><div><b>Download</b><p>Download <code>Dooftools-linux</code> below.</p></div></div>
-    <div class="step"><div class="n">2</div><div><b>Allow it to run</b><p>Right-click the file &rarr; Properties &rarr; Permissions &rarr; check "Allow executing file as program". Or in Terminal: <code>chmod +x ~/Downloads/Dooftools-linux</code></p></div></div>
-    <div class="step"><div class="n">3</div><div><b>Open it</b><p>Double-click <code>Dooftools-linux</code> and enter your token. If it says steamtools-moon is missing, install it first, then press CHECK AGAIN.</p></div></div>
-    <a class="btn" id="dl" href="#">DOWNLOAD FOR LINUX</a><a class="btn gho" href="/discord">ASK ON DISCORD</a>
+    <h2>Install on Linux Mint / Ubuntu</h2>
+    <div class="step"><div class="n">1</div><div><b>Install Steam</b><p>Use the normal Steam package, not the Flatpak one. On Linux Mint: Software Manager &rarr; Steam &rarr; pick "System Package". Open Steam once and log in.</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>Install Dooftools</b><p>Double-click <code>Dooftools-linux.deb</code> &rarr; press <b>Install Package</b> and type your password.</p></div></div>
+    <div class="step"><div class="n">3</div><div><b>Open it</b><p>Open <b>Menu &rarr; Games &rarr; Dooftools</b> and enter your token.</p></div></div>
+    <div class="step"><div class="n">4</div><div><b>Press INSTALL when it asks</b><p>The first time, Dooftools installs the Linux add-on Steam needs (slsteam-moon). Type your computer password and press INSTALL &mdash; it does the rest and restarts Steam.</p></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Other Linux</h2>
+    <div class="step"><div class="n">1</div><div><b>Download</b><p>Download <code>Dooftools-linux</code> with the OTHER LINUX button.</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>Open it once from Terminal</b><p><code>cd ~/Downloads &amp;&amp; chmod +x Dooftools-linux &amp;&amp; ./Dooftools-linux</code><br>After that, Dooftools is in your Menu and on your Desktop &mdash; no Terminal needed.</p></div></div>
   </div>
 
   <div class="card">
     <h2>Good to know</h2>
     <p class="note">One token = one PC. Windows and Linux count as different PCs, even on the same computer. If you switch, message us to reset your token.</p>
     <p class="note">Linux is in beta. If something doesn't work, use SEND REPORT in the app or tell us on Discord.</p>
+    <p class="note">Steam Deck / SteamOS: not supported yet &mdash; coming soon.</p>
   </div>
   <p><a href="/">&larr; Back to doofengaming.com</a></p>
 </div>
 <script>
-/* ===== EDIT DITO kapag may Linux release na ===== */
-var LINUX_URL = "https://github.com/doofengaming/dooftools/releases/latest/download/Dooftools-linux";
-document.getElementById('dl').href = LINUX_URL;
+/* ===== Linux downloads (GitHub release ng doofengaming/dooftools) ===== */
+var LINUX_DEB = "https://github.com/doofengaming/dooftools/releases/latest/download/Dooftools-linux.deb";
+var LINUX_BIN = "https://github.com/doofengaming/dooftools/releases/latest/download/Dooftools-linux";
+document.getElementById('dl_deb').href = LINUX_DEB;
+document.getElementById('dl_bin').href = LINUX_BIN;
 </script>
 </body>
 </html>
