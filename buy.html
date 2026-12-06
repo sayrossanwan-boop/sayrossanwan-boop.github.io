@@ -220,15 +220,17 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
 .nore{margin:14px 0 6px;padding:12px 14px;border-radius:14px;border:1.5px solid #ff6b8a;background:#2a0a1acc;color:#ffd3dd;line-height:1.45;font-size:14.5px;display:flex;gap:10px;align-items:flex-start}
 .nore b{color:#ff8fa8;letter-spacing:.5px}
 .nore svg{flex:none;width:20px;height:20px;margin-top:2px;color:#ff8fa8}
-.agree{display:flex;gap:10px;align-items:center;margin:4px 0 14px;color:#e6d4f5;font-size:14.5px;cursor:pointer}
-.agree input{width:18px;height:18px;accent-color:#ff46c8;margin:0;flex:none}
+.f .agree{display:flex;gap:10px;align-items:center;margin:6px 0 14px;color:#e6d4f5;font-size:15px;font-weight:600;cursor:pointer;line-height:1.3}
+.f .agree input{-webkit-appearance:none;appearance:none;width:20px;height:20px;min-width:20px;padding:0;margin:0;border-radius:6px;border:1.5px solid var(--pink2);background:#12041e;cursor:pointer;display:grid;place-items:center}
+.f .agree input:checked{background:var(--pink)}
+.f .agree input:checked:after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
 @media(max-width:420px){.pl .a{font-size:20px}}
 .box.wide{max-width:1000px}
-.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;align-items:start}
-.pc{position:relative;border:1.5px solid #3b2856;border-radius:16px;background:#12091ccc;padding:12px 14px 16px;transition:.15s}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px;align-items:stretch}
+.pc{position:relative;border:1.5px solid #3b2856;border-radius:16px;background:#12091ccc;padding:12px 14px 16px;transition:.15s;margin-top:22px;display:flex;flex-direction:column}
 .pc:hover{transform:translateY(-3px)}
 .pc.p30{border-color:#ff5fb0;box-shadow:0 0 22px #ff46c833}
-.pc.plife{border-color:#f0a840;border-top-left-radius:0;border-top-right-radius:0;margin-top:20px}
+.pc.plife{border-color:#f0a840;border-top-left-radius:0;border-top-right-radius:0}
 .pc .rec{position:absolute;left:-1.5px;right:-1.5px;top:-21px;height:20px;background:#f0a840;color:#2a1600;border-radius:12px 12px 0 0;font:700 10px Orbitron;letter-spacing:3px;display:grid;place-items:center}
 .ban{height:78px;border-radius:10px;background:url(img/bg.jpg) center 35%/cover;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 12px}
 .ban:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#3b1a5ccc,#7a2f6e99)}
@@ -238,7 +240,8 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
 .ban .bt{position:relative;margin-left:auto;text-align:right}
 .ban .bt b{display:block;font:900 24px Orbitron;letter-spacing:1px;color:#fff;text-shadow:0 2px 8px #0008}
 .ban .bt small{display:block;white-space:nowrap;font:700 6.5px Orbitron;letter-spacing:.3px;color:#fff}
-.pc h4{font:700 15px Orbitron;letter-spacing:2px;margin:12px 0 4px}
+.pc h4{font:700 15px Orbitron;letter-spacing:2px;margin:12px 0 4px;height:20px;line-height:20px;white-space:nowrap}
+.pc h4 i{font-style:normal;font-size:13px}
 .pc .pr{font:900 22px Orbitron}.pc .pr small{font:500 14px Rajdhani;color:#c9b0de;margin-left:4px}
 .pc .ch{display:block;width:100%;margin:14px 0 12px;padding:10px;border-radius:10px;border:1.5px solid #8a6cff;background:#56409a;color:#fff;font:700 12px Orbitron;letter-spacing:3px;cursor:pointer}
 .p30 .ch{border-color:#ff7ac0;background:#a8457f}
@@ -253,7 +256,7 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
 .selbar .ban{height:52px;width:120px;flex:none;padding:0 6px}.selbar .ban img{height:42px}
 .selbar b{font:700 15px Orbitron;letter-spacing:1px}.selbar span{display:block;color:#c9b0de;font-size:15px}
 .selbar a{margin-left:auto;color:var(--pink2);font-size:15px;cursor:pointer;text-decoration:underline}
-@media(max-width:760px){.pcards{grid-template-columns:1fr}.pc.plife{margin-top:28px}}
+@media(max-width:760px){.pcards{grid-template-columns:1fr}.pc{margin-top:14px}.pc.plife{margin-top:30px}}
 </style>
 </head>
 <body>
@@ -278,7 +281,7 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
           <h4>30 DAYS</h4><div class="pr">&#8369;<span class="pv" data-k="30">149</span><small>/ 30 days</small></div><button class="ch" type="button" onclick="choose('30')">CHOOSE</button>
           <p>Best for playing new releases all month long.</p><ul><li>Everything in 7 DAYS</li><li>Get the newest games first</li><li>Priority support</li></ul></div>
         <div class="pc plife"><div class="rec">RECOMMENDED</div><div class="ban"><img src="img/logo.png" alt=""><div class="bt"><b>LIFETIME</b><small>THANK YOU FOR SUPPORTING DOOFTOOLS!</small></div></div>
-          <h4>LIFETIME &#11088;</h4><div class="pr">&#8369;<span class="pv" data-k="lifetime">299</span><small>one-time</small></div><button class="ch" type="button" onclick="choose('lifetime')">CHOOSE</button>
+          <h4>LIFETIME <i>&#11088;</i></h4><div class="pr">&#8369;<span class="pv" data-k="lifetime">299</span><small>one-time</small></div><button class="ch" type="button" onclick="choose('lifetime')">CHOOSE</button>
           <p>Pay once, never expires.</p><ul><li>Everything in 30 DAYS</li><li>Never expires</li><li>All future updates free</li><li>Top priority support</li></ul></div>
       </div>
       <div class="accept">We accept MAYA &middot; GOTYME &middot; MARIBANK</div>
