@@ -177,6 +177,13 @@ footer a:hover{color:var(--tx)}
 #launcher h3{font-size:28px;margin:14px 0 8px}#launcher ul{margin:12px 0 22px;padding-left:18px;line-height:1.8;color:#e6def5}
 #launcher .row{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){#launcher .lc{grid-template-columns:1fr}#launcher .lc img{max-width:260px;margin:auto}}
+.guide{max-width:880px;margin:56px auto 0;text-align:center}
+.guide h3{font-size:22px;margin:0 0 6px}.guide p{color:var(--mut,#b9a3cf);margin:0 0 18px}
+.gv{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1.5px solid #ff7ad977;box-shadow:0 20px 60px #0009,0 0 40px #ff46c833;cursor:pointer;background:#120a1c center/cover}
+.gv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gv .pb{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#ff46c8;display:grid;place-items:center;box-shadow:0 0 0 10px #ff46c844,0 10px 30px #0008;transition:transform .2s}
+.gv:hover .pb{transform:scale(1.08)}
+.gv .pb:after{content:"";margin-left:8px;border-style:solid;border-width:18px 0 18px 30px;border-color:transparent transparent transparent #fff}
 </style>
 </head>
 <body>
@@ -272,6 +279,11 @@ footer a:hover{color:var(--tx)}
     <div class="st rv"><div class="n">1</div><h3>Download &amp; install</h3><p>Get the installer, run it, and Dooftools sets itself up the first time.</p></div>
     <div class="st rv"><div class="n">2</div><h3>Add your game</h3><p>Go to ADD GAME, search the game or paste its Steam link, and press ADD.</p></div>
     <div class="st rv"><div class="n">3</div><h3>Restart Steam</h3><p>Press RESTART — your game shows up in Steam, ready to download and play.</p></div>
+  </div>
+  <div class="guide rv">
+    <h3>Watch the full guide</h3>
+    <p>4-minute Tagalog walkthrough: ADD GAME, MANAGE, GAME FIXES, ENGINE SETUP and more.</p>
+    <div class="gv" id="gv" style="background-image:url(https://i.ytimg.com/vi/4u0E6Mw1kuo/hqdefault.jpg)" onclick="this.innerHTML='&lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/4u0E6Mw1kuo?autoplay=1&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen&gt;&lt;/iframe&gt;'"><div class="pb"></div></div>
   </div>
 </div></section>
 
