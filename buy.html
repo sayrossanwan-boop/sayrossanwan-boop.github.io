@@ -15,6 +15,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--ink:#12041e;--card:#1e0830cc;--line:#6a3b88}
 @font-face{font-family:Orbitron;font-weight:700;src:url(Orbitron-Bold.woff)}
@@ -249,6 +251,18 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
 .pc .ch:hover{filter:brightness(1.2)}
 .pc p{margin:0 0 8px;color:#d9c6ea;font-size:16px}
 @media(min-width:761px){.pc p{min-height:2.9em;line-height:1.45}}
+/* plan cards: Montserrat (hindi robotic) */
+.pc,.pc *,.selbar,.selbar *,.accept{font-family:Montserrat,system-ui,sans-serif!important}
+.pc .rec{font-weight:800;letter-spacing:2px}
+.ban .bt b{font-weight:900;letter-spacing:0}
+.ban .bt small{font-weight:700;font-size:7px;letter-spacing:0}
+.pc h4{font-weight:800;font-size:15px;letter-spacing:1px}
+.pc .pr{font-weight:900;font-size:24px}.pc .pr small{font-weight:600;font-size:13px}
+.pc .ch{font-weight:800;font-size:13px;letter-spacing:2px}
+.pc p{font-weight:500;font-size:14.5px}
+.pc li{font-weight:600;font-size:14px}
+.selbar b{font-weight:800}.selbar span,.selbar a{font-weight:600;font-size:14px}
+
 .pc ul{list-style:none;padding:0;margin:0}.pc li{font-size:15.5px;padding-left:16px;position:relative;margin:4px 0;color:#eadcf6}
 .pc li:before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:50%;background:#a78bff}
 .p30 li:before{background:#ff6fb8}.plife li:before{background:#f0a840}
@@ -277,13 +291,13 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
       <div class="pcards">
         <div class="pc p7"><div class="ban"><img src="img/logo.png" alt=""><div class="bt"><b>7 DAYS</b><small>THANK YOU FOR SUPPORTING DOOFTOOLS!</small></div></div>
           <h4>7 DAYS</h4><div class="pr">&#8369;<span class="pv" data-k="7">99</span><small>/ 7 days</small></div><button class="ch" type="button" onclick="choose('7')">CHOOSE</button>
-          <p>Try the full version for a week.</p><ul><li>All games and fixes unlocked</li><li>Unlimited downloads</li><li>Customer support</li></ul></div>
+          <p>Try the full version for a week.</p><ul><li>200 available games</li><li>Game fixes unlocked</li><li>Customer support</li></ul></div>
         <div class="pc p30"><div class="ban"><img src="img/logo.png" alt=""><div class="bt"><b>30 DAYS</b><small>THANK YOU FOR SUPPORTING DOOFTOOLS!</small></div></div>
           <h4>30 DAYS</h4><div class="pr">&#8369;<span class="pv" data-k="30">149</span><small>/ 30 days</small></div><button class="ch" type="button" onclick="choose('30')">CHOOSE</button>
-          <p>Best for playing new releases all month long.</p><ul><li>Everything in 7 DAYS</li><li>Get the newest games first</li><li>Priority support</li></ul></div>
+          <p>Best for playing new releases all month long.</p><ul><li>Denuvo games playable</li><li>Get the newest games first</li><li>Priority support</li></ul></div>
         <div class="pc plife"><div class="rec">RECOMMENDED</div><div class="ban"><img src="img/logo.png" alt=""><div class="bt"><b>LIFETIME</b><small>THANK YOU FOR SUPPORTING DOOFTOOLS!</small></div></div>
           <h4>LIFETIME <i>&#11088;</i></h4><div class="pr">&#8369;<span class="pv" data-k="lifetime">299</span><small>one-time</small></div><button class="ch" type="button" onclick="choose('lifetime')">CHOOSE</button>
-          <p>Pay once, never expires.</p><ul><li>Everything in 30 DAYS</li><li>Never expires</li><li>All future updates free</li><li>Top priority support</li></ul></div>
+          <p>Pay once, never expires.</p><ul><li>Unlimited downloads forever</li><li>Never expires</li><li>All future updates free</li><li>Top priority support</li></ul></div>
       </div>
       <div class="accept">We accept MAYA &middot; GOTYME &middot; MARIBANK</div>
     </div>
