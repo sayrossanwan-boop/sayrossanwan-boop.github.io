@@ -333,16 +333,17 @@ var API = "https://script.google.com/macros/s/AKfycbxK40YWsJAMER31d2Pbg0aB_5xKn9
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null;}}
-var SEL='7', TAB=0;
+var SEL='', TAB=0;
 function planQr(m){var p=String(PLAN_TXT[SEL][1]);return (QR_AMT[m.name]&&QR_AMT[m.name][p])||m.qr;}
 function renderPlans(){
   $('plans').innerHTML=['7','30','lifetime'].map(function(k){var p=PLAN_TXT[k];
     return '<button type="button" class="pl'+(k===SEL?' on':'')+'" onclick="pickPlan(\''+k+'\')"><span class="n">'+p[0]+'</span><span class="a">&#8369;'+p[1]+'</span></button>';}).join('');
-  $('payAmt').innerHTML='Pay exactly <b>&#8369;'+PLAN_TXT[SEL][1]+'</b> &middot; '+PLAN_TXT[SEL][0];
+  $('payAmt').innerHTML=SEL?'Pay exactly <b>&#8369;'+PLAN_TXT[SEL][1]+'</b> &middot; '+PLAN_TXT[SEL][0]:'Choose a plan above to see the QR code.';
+  $('payList').classList.toggle('hide',!SEL);
 }
 function pickPlan(k){SEL=k;renderPlans();payTab(TAB);}
 function payTab(i){
-  TAB=i; var m=PAY_METHODS[i], qr=planQr(m);
+  TAB=i; if(!SEL)return; var m=PAY_METHODS[i], qr=planQr(m);
   document.querySelectorAll('.ptab').forEach(function(b,k){b.classList.toggle('on',k===i);});
   $('qrBox').innerHTML='<img class="qr" src="'+esc(qr)+'" alt="'+esc(m.name)+' QR" onclick="qrZoom()">'
     +((m.owner||m.number)?'<div class="qrinfo">'+(m.owner?'<b>'+esc(m.owner)+'</b>':'')+(m.number?'<span>'+esc(m.number)+'</span>':'')+'</div>':'')
@@ -394,6 +395,7 @@ var ERRS={name:'Please enter your Facebook name.',ref:'Please try again in a few
   busy:'Too many requests right now. Please try again in a few minutes.',server:'Something went wrong. Please try again.'};
 function submitPay(e){
   e.preventDefault(); err('');
+  if(!SEL)return err('Please choose your plan first.');
   var fb=$('fb').value.trim();
   if(fb.length<2)return err(ERRS.name);
   if(!IMG)return err(ERRS.img);
