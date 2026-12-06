@@ -223,6 +223,37 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
 .agree{display:flex;gap:10px;align-items:center;margin:4px 0 14px;color:#e6d4f5;font-size:14.5px;cursor:pointer}
 .agree input{width:18px;height:18px;accent-color:#ff46c8;margin:0;flex:none}
 @media(max-width:420px){.pl .a{font-size:20px}}
+.box.wide{max-width:1000px}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;align-items:start}
+.pc{position:relative;border:1.5px solid #3b2856;border-radius:16px;background:#12091ccc;padding:12px 14px 16px;transition:.15s}
+.pc:hover{transform:translateY(-3px)}
+.pc.p30{border-color:#ff5fb0;box-shadow:0 0 22px #ff46c833}
+.pc.plife{border-color:#f0a840;border-top-left-radius:0;border-top-right-radius:0;margin-top:20px}
+.pc .rec{position:absolute;left:-1.5px;right:-1.5px;top:-21px;height:20px;background:#f0a840;color:#2a1600;border-radius:12px 12px 0 0;font:700 10px Orbitron;letter-spacing:3px;display:grid;place-items:center}
+.ban{height:78px;border-radius:10px;background:url(img/bg.jpg) center 35%/cover;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 12px}
+.ban:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#3b1a5ccc,#7a2f6e99)}
+.p30 .ban:before{background:linear-gradient(90deg,#5a1a4acc,#b0417a99)}
+.plife .ban:before{background:linear-gradient(90deg,#4a2a14cc,#a06a3a99)}
+.ban img{position:relative;height:64px}
+.ban .bt{position:relative;margin-left:auto;text-align:right}
+.ban .bt b{display:block;font:900 24px Orbitron;letter-spacing:1px;color:#fff;text-shadow:0 2px 8px #0008}
+.ban .bt small{display:block;white-space:nowrap;font:700 6.5px Orbitron;letter-spacing:.3px;color:#fff}
+.pc h4{font:700 15px Orbitron;letter-spacing:2px;margin:12px 0 4px}
+.pc .pr{font:900 22px Orbitron}.pc .pr small{font:500 14px Rajdhani;color:#c9b0de;margin-left:4px}
+.pc .ch{display:block;width:100%;margin:14px 0 12px;padding:10px;border-radius:10px;border:1.5px solid #8a6cff;background:#56409a;color:#fff;font:700 12px Orbitron;letter-spacing:3px;cursor:pointer}
+.p30 .ch{border-color:#ff7ac0;background:#a8457f}
+.plife .ch{border-color:#f0a840;background:#8a5a24}
+.pc .ch:hover{filter:brightness(1.2)}
+.pc p{margin:0 0 8px;color:#d9c6ea;font-size:16px}
+.pc ul{list-style:none;padding:0;margin:0}.pc li{font-size:15.5px;padding-left:16px;position:relative;margin:4px 0;color:#eadcf6}
+.pc li:before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:50%;background:#a78bff}
+.p30 li:before{background:#ff6fb8}.plife li:before{background:#f0a840}
+.accept{text-align:center;color:#b9a3cf;font-size:15px;margin-top:18px}
+.selbar{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:#1e0830;margin:8px 0 4px}
+.selbar .ban{height:52px;width:120px;flex:none;padding:0 6px}.selbar .ban img{height:42px}
+.selbar b{font:700 15px Orbitron;letter-spacing:1px}.selbar span{display:block;color:#c9b0de;font-size:15px}
+.selbar a{margin-left:auto;color:var(--pink2);font-size:15px;cursor:pointer;text-decoration:underline}
+@media(max-width:760px){.pcards{grid-template-columns:1fr}.pc.plife{margin-top:28px}}
 </style>
 </head>
 <body>
@@ -236,16 +267,32 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
 
   <!-- 1: SUBMIT -->
   <div id="vSubmit" class="panel fade">
-    <h3>SEND YOUR RECEIPT</h3>
-    <div class="stp">STEP 1 &middot; CHOOSE YOUR PLAN</div>
-    <div class="plans" id="plans"></div>
-    <div class="stp">STEP 2 &middot; SCAN AND PAY</div>
+    <h3 id="vTitle">CHOOSE YOUR PLAN</h3>
+    <div id="planView">
+      <p class="muted" style="text-align:center">Pick a plan to see the QR code &middot; No refunds</p>
+      <div class="pcards">
+        <div class="pc p7"><div class="ban"><img src="img/logo.png" alt=""><div class="bt"><b>7 DAYS</b><small>THANK YOU FOR SUPPORTING DOOFTOOLS!</small></div></div>
+          <h4>7 DAYS</h4><div class="pr">&#8369;<span class="pv" data-k="7">99</span><small>/ 7 days</small></div><button class="ch" type="button" onclick="choose('7')">CHOOSE</button>
+          <p>Try the full version for a week.</p><ul><li>All games and fixes unlocked</li><li>Unlimited downloads</li><li>Customer support</li></ul></div>
+        <div class="pc p30"><div class="ban"><img src="img/logo.png" alt=""><div class="bt"><b>30 DAYS</b><small>THANK YOU FOR SUPPORTING DOOFTOOLS!</small></div></div>
+          <h4>30 DAYS</h4><div class="pr">&#8369;<span class="pv" data-k="30">149</span><small>/ 30 days</small></div><button class="ch" type="button" onclick="choose('30')">CHOOSE</button>
+          <p>Best for playing new releases all month long.</p><ul><li>Everything in 7 DAYS</li><li>Get the newest games first</li><li>Priority support</li></ul></div>
+        <div class="pc plife"><div class="rec">RECOMMENDED</div><div class="ban"><img src="img/logo.png" alt=""><div class="bt"><b>LIFETIME</b><small>THANK YOU FOR SUPPORTING DOOFTOOLS!</small></div></div>
+          <h4>LIFETIME &#11088;</h4><div class="pr">&#8369;<span class="pv" data-k="lifetime">299</span><small>one-time</small></div><button class="ch" type="button" onclick="choose('lifetime')">CHOOSE</button>
+          <p>Pay once, never expires.</p><ul><li>Everything in 30 DAYS</li><li>Never expires</li><li>All future updates free</li><li>Top priority support</li></ul></div>
+      </div>
+      <div class="accept">We accept MAYA &middot; GOTYME &middot; MARIBANK</div>
+    </div>
+    <div id="payView">
+    <div class="selbar"><div class="ban"><img src="img/logo.png" alt=""></div><div><b id="selName">30 DAYS</b><span id="selPrice">&#8369;149</span></div><a onclick="back()">Change plan</a></div>
+    <div class="plans hide" id="plans"></div>
+    <div class="stp">STEP 1 &middot; SCAN AND PAY</div>
     <div class="payamt" id="payAmt"></div>
     <p class="muted hide" id="priceLine">&#8369;99 &middot; 7 days &nbsp;|&nbsp; &#8369;149 &middot; 30 days &nbsp;|&nbsp; &#8369;299 &middot; lifetime</p>
     <div id="appBanner" class="hide" style="margin:10px 0;padding:12px 14px;border-radius:14px;border:1.5px solid #4dffb0;background:#0f2a22cc;color:#c9ffe6;font-weight:600;line-height:1.45"></div>
     <div id="payList"></div>
     <form class="f" id="form" onsubmit="submitPay(event)">
-      <div class="stp">STEP 3 &middot; SEND YOUR RECEIPT</div>
+      <div class="stp">STEP 2 &middot; SEND YOUR RECEIPT</div>
       <label for="fb">Your Facebook name</label>
       <input id="fb" maxlength="60" autocomplete="name" placeholder="e.g. Juan Dela Cruz" required>
       <label>Receipt screenshot <span style="font-weight:500;color:#b79bd1">(make sure the amount and reference no. are visible)</span></label>
@@ -260,6 +307,7 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
       <button class="btn main full" id="sendBtn" type="submit">SUBMIT RECEIPT</button>
       <div class="err" id="err"></div>
     </form>
+    </div>
     <p class="small">Already sent one? Enter your order code:</p>
     <div class="lookup"><input id="lk" placeholder="DF-XXXX-XXXX" maxlength="12"><button onclick="lookup()">CHECK</button></div>
   </div>
@@ -361,7 +409,7 @@ try{fetch(API+'?mode=pay_cfg').then(function(r){return r.json();}).then(function
 $('badMsg').textContent=REJECT_MSG;
 
 var IMG=null, CODE=null, POLL=null;
-function show(id){['vSubmit','vWait','vOk','vBad'].forEach(function(v){$(v).classList.toggle('hide',v!==id);});var e=$(id);e.classList.remove('fade');void e.offsetWidth;e.classList.add('fade');}
+function show(id){['vSubmit','vWait','vOk','vBad'].forEach(function(v){$(v).classList.toggle('hide',v!==id);});document.querySelector('.box').classList.toggle('wide',id==='vSubmit'&&!$('planView').classList.contains('hide'));var e=$(id);e.classList.remove('fade');void e.offsetWidth;e.classList.add('fade');}
 function err(m){$('err').textContent=m||'';}
 
 /* larawan -> pinaliit na JPEG (mas mabilis i-upload) */
@@ -432,7 +480,7 @@ function lookup(){
   CODE=c; ls('df_order',c); err(''); $('wCode').textContent=c; poll();
 }
 function newOrder(){ls('df_order',null);CODE=null;IMG=null;$('form').reset();$('prev').classList.add('hide');
-  $('dropTxt').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:32px;height:32px;color:var(--pink2)"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 20h16"/></svg><br><b>Tap to upload</b> or drag the image here';show('vSubmit');}
+  $('dropTxt').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:32px;height:32px;color:var(--pink2)"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 20h16"/></svg><br><b>Tap to upload</b> or drag the image here';back();show('vSubmit');}
 function showMsg(r){
   setTimeout(function(){if(APP.n&&$('oMsgWrap')&&!$('appDone')){$('oMsgWrap').insertAdjacentHTML('afterbegin','<div id="appDone" style="margin-bottom:12px;padding:12px;border-radius:14px;border:1.5px solid #4dffb0;background:#0f2a22cc;color:#c9ffe6;font-weight:700">'+(APP.tok?'&#10003; Your Dooftools app is updating by itself &mdash; just go back to the app.':'&#10003; Copy your token below and enter it in the Dooftools app. (The app also unlocks by itself in a few seconds.)')+'</div>');
     var dl=$('oMsgWrap').querySelector('.dl');if(dl){dl.classList.add('hide');if(dl.previousElementSibling)dl.previousElementSibling.classList.add('hide');}}},0);
@@ -476,7 +524,7 @@ var PLAN_TXT={'7':['7 DAYS',99],'30':['30 DAYS',149],'lifetime':['LIFETIME',299]
 function priceUpdate(pr){
   var a=String(pr||'').split(',').map(Number).filter(function(x){return x>0;}).sort(function(x,y){return x-y;});
   if(a.length>=3){PLAN_TXT['7'][1]=a[0];PLAN_TXT['30'][1]=a[1];PLAN_TXT.lifetime[1]=a[2];}
-  try{renderPlans();payTab(TAB);}catch(e){}
+  try{renderPlans();payTab(TAB);document.querySelectorAll('.pv').forEach(function(e){e.textContent=PLAN_TXT[e.getAttribute('data-k')][1];});if(SEL){$('selPrice').innerHTML='&#8369;'+PLAN_TXT[SEL][1];}}catch(e){}
   $('priceLine').innerHTML='&#8369;'+PLAN_TXT['7'][1]+' &middot; 7 days &nbsp;|&nbsp; &#8369;'+PLAN_TXT['30'][1]+' &middot; 30 days &nbsp;|&nbsp; &#8369;'+PLAN_TXT.lifetime[1]+' &middot; lifetime';
   if(APP.n){
     var p=PLAN_TXT[APP.plan];
@@ -490,6 +538,13 @@ if(APP.plan)SEL=APP.plan;
 priceUpdate('');
 renderPlans();payTab(0);
 (function(){if(APP.n){ls('df_order',null);return;}if(/[?&]new=1/.test(location.search)){ls('df_order',null);return;}var q=(location.search.match(/[?&]code=([^&]+)/)||[])[1];var c=q?decodeURIComponent(q).toUpperCase():ls('df_order');if(c){CODE=c;$('wCode').textContent=c;poll();}})();
+/* plan cards -> QR page */
+function choose(k){SEL=k;var p=PLAN_TXT[k];$('selName').textContent=p[0];$('selPrice').innerHTML='&#8369;'+p[1];$('vTitle').textContent='SCAN AND PAY';err('');
+  $('planView').classList.add('hide');$('payView').classList.remove('hide');document.querySelector('.box').classList.remove('wide');renderPlans();payTab(TAB);
+  try{$('vSubmit').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}
+function back(){SEL='';$('planView').classList.remove('hide');$('payView').classList.add('hide');$('vTitle').textContent='CHOOSE YOUR PLAN';err('');
+  document.querySelector('.box').classList.toggle('wide',!$('vSubmit').classList.contains('hide'));renderPlans();}
+if(APP.plan)choose(APP.plan);else back();
 </script>
 </body>
 </html>
