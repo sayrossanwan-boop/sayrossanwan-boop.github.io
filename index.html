@@ -199,7 +199,7 @@ footer a:hover{color:var(--tx)}
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="pill"><b>NEW</b> Version <span class="v">v2.5.0</span> is out<span class="xm"> — Auto-fix, Linux beta &amp; more</span></span>
+      <span class="pill"><b>NEW</b> Version <span class="v">v2.5.4</span> is out<span class="xm"> — Auto-fix, Linux beta &amp; more</span></span>
       <h1>YOUR STEAM GAMES, <span>ONE CLICK</span> AWAY</h1>
       <p class="lead">Dooftools adds games to your Steam library, applies fixes in one click and keeps everything organized — made by DOOFEN Gaming.</p>
       <div class="cta hcta">
@@ -361,11 +361,13 @@ footer a:hover{color:var(--tx)}
 var DOWNLOAD_URL = "/download/";   // diretsong download (GitHub release ng doofengaming)
 var FACEBOOK_URL = "https://www.facebook.com/share/14yycw4Sgj9/";
 var YOUTUBE_URL  = "https://youtube.com/@doofengamingstore";
-var VERSION = "v2.5.0";
+var VERSION = "v2.5.4";
 document.querySelectorAll('.dl').forEach(function(a){a.href=DOWNLOAD_URL;});
 document.getElementById('fb').href=FACEBOOK_URL;
 document.getElementById('yt').href=YOUTUBE_URL;
 document.querySelectorAll('.v').forEach(function(e){e.textContent=VERSION;});
+/* kusang kinukuha ang pinakabagong version mula sa GitHub release, para hindi na luma */
+fetch('https://api.github.com/repos/doofengaming/dooftools/releases/latest').then(function(r){return r.json()}).then(function(j){if(j&&/^v\d/.test(j.tag_name||''))document.querySelectorAll('.v').forEach(function(e){e.textContent=j.tag_name;});}).catch(function(){});
 
 var nav=document.getElementById('nav');
 function sc(){nav.classList.toggle('s',scrollY>20);} addEventListener('scroll',sc,{passive:true}); sc();
