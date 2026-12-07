@@ -457,6 +457,7 @@ dz.addEventListener('drop',function(e){if(e.dataTransfer.files[0])readImg(e.data
 var ERRS={name:'Please enter your Facebook name.',ref:'Please try again in a few seconds.',img:'Please upload a clear screenshot of your receipt.',
   toobig:'That image is too big. Please upload a screenshot.',dupref:'This receipt was already sent. Enter your order code below to check it, or message our page.',
   dupimg:'This receipt was already sent. Enter your order code below to check it, or message our page.',
+  dupname:'This receipt was already sent under a different FB name. Type the same FB name you used before, or message our page.',
   notreceipt:'This doesn\'t look like a payment receipt. Please upload a clear screenshot of your receipt.',
   busy:'Too many requests right now. Please try again in a few minutes.',server:'Something went wrong. Please try again.'};
 function submitPay(e){
