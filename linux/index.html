@@ -53,11 +53,11 @@ a{color:var(--pink2)}
   <div class="card">
     <h2>Install on Steam Deck</h2>
     <div class="step"><div class="n">1</div><div><b>Go to Desktop Mode</b><p>Press the STEAM button &rarr; Power &rarr; <b>Switch to Desktop</b>.</p></div></div>
-    <div class="step"><div class="n">2</div><div><b>Download</b><p>Open this page in the browser and press <b>DOWNLOAD FOR STEAM DECK</b>. The file <code>Dooftools-linux</code> goes to your Downloads folder.</p></div></div>
-    <div class="step"><div class="n">3</div><div><b>Allow it to run (one time only)</b><p>In Downloads, right-click <code>Dooftools-linux</code> &rarr; <b>Properties</b> &rarr; <b>Permissions</b> tab &rarr; check <b>"Is executable"</b> &rarr; OK.<br>Skip this and another app may open it instead (for example a "Could not open kernel" error).</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>Download</b><p>Open this page in the browser and press <b>DOWNLOAD FOR STEAM DECK</b>. The file <code>Dooftools-linux.tar.gz</code> goes to your Downloads folder.</p></div></div>
+    <div class="step"><div class="n">3</div><div><b>Extract it</b><p>In Downloads, right-click <code>Dooftools-linux.tar.gz</code> &rarr; <b>Extract</b> &rarr; <b>Extract archive here</b>. You get the file <code>Dooftools-linux</code>, already set to run.</p></div></div>
     <div class="step"><div class="n">4</div><div><b>Open it</b><p>Double-click <code>Dooftools-linux</code>. If it asks, choose <b>Execute</b>. After this, Dooftools is in your Menu and on your Desktop.</p></div></div>
     <div class="step"><div class="n">5</div><div><b>Press INSTALL when it asks</b><p>Dooftools sets up the add-on Steam needs (slsteam-moon). On Steam Deck no password is needed &mdash; just press INSTALL. Your games also show up in Game Mode.</p></div></div>
-    <p class="note">Other Linux (Arch, Fedora, Bazzite...): use the same STEAM DECK file. If double-click doesn't work, open a Terminal and run <code>cd ~/Downloads &amp;&amp; chmod +x Dooftools-linux &amp;&amp; ./Dooftools-linux</code></p>
+    <p class="note">Other Linux (Arch, Fedora, Bazzite...): use the same STEAM DECK file. Or open a Terminal and run <code>cd ~/Downloads &amp;&amp; tar xzf Dooftools-linux.tar.gz &amp;&amp; ./Dooftools-linux</code></p>
   </div>
 
   <div class="card">
@@ -70,7 +70,7 @@ a{color:var(--pink2)}
 <script>
 /* ===== Linux downloads (GitHub release ng doofengaming/dooftools) ===== */
 var LINUX_DEB = "https://github.com/doofengaming/dooftools/releases/latest/download/Dooftools-linux.deb";
-var LINUX_BIN = "https://github.com/doofengaming/dooftools/releases/latest/download/Dooftools-linux";
+var LINUX_BIN = "https://github.com/doofengaming/dooftools/releases/latest/download/Dooftools-linux.tar.gz";
 document.getElementById('dl_deb').href = LINUX_DEB;
 document.getElementById('dl_bin').href = LINUX_BIN;
 </script>
