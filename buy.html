@@ -476,6 +476,11 @@ function submitPay(e){
       clearTimeout(stepT);
       if(r&&r.ok){err('');CODE=r.code;ls('df_order',CODE);POLLSTART=Date.now();b.textContent='SENT!';
         setTimeout(function(){b.disabled=false;b.textContent='SUBMIT RECEIPT';waitView();},700);return;}
+      if(r&&(r.error==='dupimg'||r.error==='dupref')&&r.code){   /* v277: naipadala na dati -> ipakita ang order niya */
+        CODE=r.code;ls('df_order',CODE);POLLSTART=Date.now();b.disabled=false;b.textContent='SUBMIT RECEIPT';
+        err('');$('wCode').textContent=CODE;show('vWait');
+        var nt=$('dupNote');if(!nt){$('wCode').insertAdjacentHTML('afterend','<div id="dupNote" style="margin-top:10px;font-size:14px;color:#ffd38a">You already sent this receipt before &mdash; this is your order. Save this code.</div>');}
+        poll();return;}
       err(ERRS[(r&&r.error)]||ERRS.server);b.disabled=false;b.textContent='SUBMIT RECEIPT';
     })
     .catch(function(){clearTimeout(stepT);err('No connection. Please check your internet and try again.');b.disabled=false;b.textContent='SUBMIT RECEIPT';});
