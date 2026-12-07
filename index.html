@@ -35,6 +35,11 @@ nav.s{background:rgba(13,7,22,.82);backdrop-filter:blur(14px);border-bottom:1px 
 nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;font-family:Montserrat;font-weight:900;font-size:18px;letter-spacing:.02em}
 .brand img{width:38px}
+/* ===== Pasko: snow + Santa (alisin pagkatapos ng holidays) ===== */
+#xsnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#xsanta{position:fixed;left:0;top:0;width:190px;pointer-events:none;z-index:41;will-change:transform;opacity:0}
+#xsanta svg{display:block;width:100%;height:auto}
+@media(max-width:560px){#xsanta{width:135px}}
 .brand span{background:linear-gradient(90deg,var(--cyan),var(--pink2));-webkit-background-clip:text;color:transparent}
 .links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--mut)}
 .links a:hover{color:var(--tx)}
@@ -379,5 +384,59 @@ tb.forEach(function(b){b.onclick=function(){var i=+b.dataset.i;tb.forEach(functi
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(e){io.observe(e);});
 </script>
+<!-- ===== Pasko: snow + Santa (alisin pagkatapos ng holidays) ===== -->
+<canvas id="xsnow"></canvas><div id="xsanta"><svg viewBox="0 0 340 90" aria-hidden="true">
+<defs>
+<g id="rd" fill="#1c1030" stroke="#1c1030" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="22" cy="40" rx="17" ry="8"/>
+  <path d="M34 36 L42 22" stroke-width="7"/>
+  <ellipse cx="45" cy="19" rx="7" ry="4.5" transform="rotate(-15 45 19)"/>
+  <path d="M51 17 L54 17" stroke-width="5"/>
+  <path d="M41 15 L37 5 M38 9 L33 6 M39 11 L42 4 M44 14 L44 3 M44 8 L48 4" stroke-width="1.8" fill="none"/>
+  <path d="M33 44 L42 52 L46 50 M29 46 L36 56 M12 44 L4 52 L0 50 M16 46 L10 56" stroke-width="3" fill="none"/>
+  <path d="M6 37 L1 33" stroke-width="3"/>
+</g>
+</defs>
+<g filter="drop-shadow(0 0 2px rgba(255,255,255,.55))">
+<path d="M110 44 Q160 40 182 36 M175 44 Q230 42 250 50" stroke="#e9c46a" stroke-width="1.4" fill="none"/>
+<use href="#rd" x="230" y="6"/>
+<use href="#rd" x="175" y="2"/>
+<use href="#rd" x="120" y="6"/>
+<circle cx="285" cy="25" r="3.6" fill="#ff4646" style="filter:drop-shadow(0 0 4px #ff4646)"><animate attributeName="opacity" values="1;.45;1" dur="1.2s" repeatCount="indefinite"/></circle>
+<!-- sleigh -->
+<path d="M18 50 H92 Q104 50 106 38 L108 30 Q100 36 92 36 H30 Q22 36 20 28 L14 28 Q12 44 18 50 Z" fill="#c0283a"/>
+<path d="M8 64 H96 Q108 64 110 54" stroke="#e9c46a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M30 50 L26 64 M80 50 L84 64" stroke="#e9c46a" stroke-width="2.5"/>
+<!-- sack -->
+<path d="M24 36 Q20 14 34 12 Q44 12 44 24 L46 36 Z" fill="#8a5a3c"/>
+<!-- santa -->
+<path d="M52 36 Q50 20 62 18 Q74 18 74 30 L74 36 Z" fill="#d62839"/>
+<circle cx="64" cy="15" r="7" fill="#f1c9a5"/><circle cx="61.5" cy="13.5" r="1" fill="#2a1a2a"/><circle cx="66.5" cy="13.5" r="1" fill="#2a1a2a"/>
+<path d="M57 16 Q64 28 71 16 Z" fill="#fff"/>
+<path d="M57 11 Q60 0 72 4 L78 10 L74 12 Q68 5 66 9 Z" fill="#d62839"/>
+<circle cx="78" cy="11" r="2.6" fill="#fff"/>
+<path d="M56 9 H72" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<path d="M72 26 L96 30" stroke="#d62839" stroke-width="4" stroke-linecap="round"/>
+</g>
+</svg>
+</div>
+<script>(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.getElementById('xsnow'),x=c.getContext('2d'),sa=document.getElementById('xsanta'),W,H,D=1,F=[],SP=[];
+function rs(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
+var N=innerWidth<560?45:80;for(var i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.1+.6,s:Math.random()*.55+.25,d:Math.random()*6.28});
+var dir=1,t0=performance.now()+2500,DUR=15000,GAP=7000,y0=.16,lt=performance.now();
+function frame(now){var dt=Math.min(now-lt,50)/16.7;lt=now;x.clearRect(0,0,W,H);
+ x.fillStyle='rgba(255,255,255,.82)';for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s*dt;f.d+=.012*dt;f.x+=Math.sin(f.d)*.35*dt;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill()}
+ var k=(now-t0)/DUR,sw=sa.offsetWidth;
+ if(k>=0&&k<=1){var px=dir>0?-sw+(W+sw*2)*k:W+sw-(W+sw*2)*k,py=H*y0+Math.sin(k*Math.PI*3)*22-k*20;
+  sa.style.opacity=1;sa.style.transform='translate('+(px-sw/2)+'px,'+py+'px) scaleX('+dir+') rotate('+(Math.cos(k*Math.PI*3)*-3)+'deg)';
+  if(Math.random()<.6)SP.push({x:px-dir*sw*.45,y:py+sa.offsetHeight*.7,a:1,r:Math.random()*1.8+.8});
+ }else if(k>1){sa.style.opacity=0;dir=-dir;y0=.1+Math.random()*.18;t0=now+GAP}
+ for(var j=SP.length-1;j>=0;j--){var s=SP[j];s.a-=.018*dt;s.y+=.25*dt;if(s.a<=0){SP.splice(j,1);continue}x.fillStyle='rgba(255,214,120,'+s.a+')';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+document.addEventListener('visibilitychange',function(){lt=performance.now()});
+})();</script>
 </body>
 </html>
