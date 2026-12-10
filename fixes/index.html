@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Game Fixes — DOOFEN Gaming</title>
+<style>
+  :root{
+    --bg:#0d0716;--bg2:#160b24;--card:#1b0f2c;--line:rgba(255,255,255,.09);
+    --pink:#ff3fa4;--pink2:#ff7cc4;--cyan:#38e8ff;--gold:#ffb347;--green:#4dffb0;
+    --tx:#f4eefc;--mut:#b8a8cc;--r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Montserrat,system-ui,sans-serif;color:var(--tx);
+    background:radial-gradient(1200px 600px at 50% -10%,var(--bg2),var(--bg)) fixed,var(--bg);
+    min-height:100vh;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:30px 18px 70px}
+  header{text-align:center;padding:26px 0 10px}
+  .brand{font-weight:800;letter-spacing:.5px;font-size:13px;color:var(--pink2);text-transform:uppercase}
+  h1{margin:6px 0 6px;font-size:clamp(26px,5vw,40px);font-weight:800;
+     background:linear-gradient(90deg,#fff,var(--pink2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--mut);font-size:14.5px;max-width:560px;margin:0 auto;line-height:1.5}
+  .bar{display:flex;gap:10px;align-items:center;max-width:520px;margin:22px auto 6px}
+  .search{flex:1;position:relative}
+  .search input{
+    width:100%;padding:13px 16px 13px 42px;border-radius:14px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--tx);font:inherit;font-size:15px;outline:none}
+  .search input:focus{border-color:var(--pink);background:rgba(255,63,164,.06)}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.5}
+  .count{text-align:center;color:var(--mut);font-size:13px;margin:4px 0 22px;min-height:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .15s,border-color .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,63,164,.5);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .cover{position:relative;aspect-ratio:600/900;background:linear-gradient(145deg,#2a1540,#140a22);overflow:hidden}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:14px;font-weight:700;font-size:15px;color:var(--pink2);
+    background:linear-gradient(145deg,#2a1540,#140a22)}
+  .body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .name{font-size:14px;font-weight:700;line-height:1.3;min-height:36px}
+  .meta{font-size:11.5px;color:var(--mut);margin-top:-3px}
+  .dl{
+    margin-top:auto;display:flex;align-items:center;justify-content:center;gap:7px;
+    text-decoration:none;color:#1a0410;font-weight:800;font-size:13.5px;letter-spacing:.3px;
+    padding:11px;border-radius:12px;background:linear-gradient(90deg,var(--pink),var(--pink2));
+    transition:filter .15s,transform .05s}
+  .dl:hover{filter:brightness(1.08)}
+  .dl:active{transform:scale(.98)}
+  .dl svg{width:16px;height:16px}
+  .state{text-align:center;color:var(--mut);padding:60px 10px;font-size:15px}
+  .spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.12);
+    border-top-color:var(--pink);margin:0 auto 16px;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:40px;line-height:1.6}
+  .foot a{color:var(--pink2);text-decoration:none}
+  @media(max-width:520px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">DOOFEN Gaming</div>
+    <h1>Game Fixes</h1>
+    <p class="sub">Download the latest game fixes and bypasses. One click, instant download — no sign-up needed.</p>
+    <div class="bar">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="text" placeholder="Search a game..." autocomplete="off">
+      </div>
+    </div>
+    <div class="count" id="count"></div>
+  </header>
+
+  <div id="grid" class="grid"></div>
+  <div id="state" class="state"><div class="spin"></div>Loading fixes…</div>
+
+  <p class="foot">
+    These fixes are hosted by DOOFEN Gaming. Having trouble? Message us on
+    <a href="https://www.facebook.com/share/14yycw4Sgj9/" target="_blank" rel="noopener">Facebook</a>.<br>
+    New fixes are added regularly — bookmark this page.
+  </p>
+</div>
+
+<script>
+(function(){
+  var API="https://api.github.com/repos/doofengaming/fixes/releases/tags/fixes";
+  var CDN="https://cdn.cloudflare.steamstatic.com/steam/apps/";
+  var gridEl=document.getElementById("grid");
+  var stateEl=document.getElementById("state");
+  var countEl=document.getElementById("count");
+  var qEl=document.getElementById("q");
+  var items=[];
+
+  function bytes(n){
+    if(!n) return "";
+    var mb=n/1048576;
+    return mb>=1024?(mb/1024).toFixed(2)+" GB":mb.toFixed(1)+" MB";
+  }
+  function parse(name){
+    var base=name.replace(/\.(zip|rar|7z|exe|bat|iso)$/i,"");
+    var m=base.match(/^(\d{3,})(.*)$/);
+    var appid=m?m[1]:"";
+    var rest=m?m[2]:base;
+    rest=rest.replace(/^[\s._\-]+/,"").replace(/[._]+/g," ").replace(/\s*-\s*/g," ").replace(/\s+/g," ").trim();
+    if(!rest) rest=name;
+    return {appid:appid,title:rest};
+  }
+  // cover fallbacks per appid: vertical poster -> header -> capsule -> placeholder
+  function coverChain(appid){
+    if(!appid) return [];
+    return [
+      CDN+appid+"/library_600x900.jpg",
+      CDN+appid+"/header.jpg",
+      CDN+appid+"/capsule_616x353.jpg"
+    ];
+  }
+  function card(it){
+    var c=document.createElement("div");c.className="card";
+    var chain=coverChain(it.appid);
+    var cover=document.createElement("div");cover.className="cover";
+    if(chain.length){
+      var img=document.createElement("img");
+      img.loading="lazy";img.alt=it.title;img.src=chain[0];
+      var idx=0;
+      img.onerror=function(){
+        idx++;
+        if(idx<chain.length){img.src=chain[idx];}
+        else{
+          img.remove();
+          var ph=document.createElement("div");ph.className="ph";ph.textContent=it.title;
+          cover.appendChild(ph);
+        }
+      };
+      cover.appendChild(img);
+    }else{
+      var ph=document.createElement("div");ph.className="ph";ph.textContent=it.title;cover.appendChild(ph);
+    }
+    var body=document.createElement("div");body.className="body";
+    var nm=document.createElement("div");nm.className="name";nm.textContent=it.title;
+    var mt=document.createElement("div");mt.className="meta";mt.textContent=bytes(it.size);
+    var a=document.createElement("a");a.className="dl";a.href=it.url;a.setAttribute("download","");
+    a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>DOWNLOAD';
+    body.appendChild(nm);body.appendChild(mt);body.appendChild(a);
+    c.appendChild(cover);c.appendChild(body);
+    return c;
+  }
+  function render(list){
+    gridEl.innerHTML="";
+    if(!list.length){stateEl.style.display="";stateEl.innerHTML="No fixes found.";return;}
+    stateEl.style.display="none";
+    var frag=document.createDocumentFragment();
+    list.forEach(function(it){frag.appendChild(card(it));});
+    gridEl.appendChild(frag);
+  }
+  function applyFilter(){
+    var q=qEl.value.trim().toLowerCase();
+    var list=q?items.filter(function(it){return it.title.toLowerCase().indexOf(q)>-1;}):items;
+    countEl.textContent=list.length+(list.length===1?" fix":" fixes")+(q?" found":" available");
+    render(list);
+  }
+  qEl.addEventListener("input",applyFilter);
+
+  fetch(API,{headers:{"Accept":"application/vnd.github+json"}})
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+    .then(function(rel){
+      var assets=(rel&&rel.assets)||[];
+      items=assets.map(function(a){
+        var p=parse(a.name);
+        return {title:p.title,appid:p.appid,size:a.size,url:a.browser_download_url,name:a.name};
+      }).sort(function(x,y){return x.title.toLowerCase()<y.title.toLowerCase()?-1:1;});
+      if(!items.length){stateEl.innerHTML="No fixes available yet.";return;}
+      applyFilter();
+    })
+    .catch(function(){
+      stateEl.innerHTML="Couldn't load the fixes right now. Please refresh in a minute.";
+    });
+})();
+</script>
+</body>
+</html>
