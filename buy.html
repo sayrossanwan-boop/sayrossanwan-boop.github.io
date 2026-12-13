@@ -276,7 +276,7 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
 </head>
 <body>
 <nav><div class="wrap"><a href="/"><img src="img/logo.png" alt="DOOFEN"></a><a href="/"><b>DOOFTOOLS</b></a>
-  <div class="links"><a href="/#features">FEATURES</a><a href="/#pricing">FREE &amp; PRICING</a><a href="buy.html" style="color:var(--pink2)">BUY / ACTIVATE</a><a href="/gamelist/">GAME LIST</a></div></div></nav>
+  <div class="links"><a href="/#features">FEATURES</a><a href="/#pricing">FREE &amp; PRICING</a><a href="buy.html" style="color:var(--pink2)">BUY / ACTIVATE</a><a href="rules.html">RULES</a><a href="/gamelist/">GAME LIST</a></div></div></nav>
 
 <section class="wrap" style="padding-top:40px">
   <h2>GET YOUR <span>TOKEN</span></h2>
@@ -321,6 +321,7 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
       <input id="file" type="file" accept="image/*" class="hide">
       <div class="nore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>
         <div><b>NO REFUNDS.</b> All payments are final. Please check the Game List and pick the right plan before you pay.</div></div>
+      <label class="agree"><input type="checkbox" id="agreeRules"> I have read and agree to the <a href="rules.html" target="_blank" onclick="return openRules(event)" class="rlink">Store Rules</a>.</label>
       <label class="agree"><input type="checkbox" id="agree"> I understand that payments are non-refundable.</label>
       <button class="btn main full" id="sendBtn" type="submit">SUBMIT RECEIPT</button>
       <div class="err" id="err"></div>
@@ -463,6 +464,7 @@ function submitPay(e){
   var fb=$('fb').value.trim();
   if(fb.length<2)return err(ERRS.name);
   if(!IMG)return err(ERRS.img);
+  if(!$('agreeRules').checked)return err('Please read and agree to the Store Rules first.');
   if(!$('agree').checked)return err('Please tick the box to confirm that payments are non-refundable.');
   var b=$('sendBtn'); b.disabled=true; b.textContent='UPLOADING...';
   var stepT=setTimeout(function(){b.textContent='CHECKING YOUR RECEIPT...';},1500);
@@ -566,6 +568,52 @@ function choose(k){SEL=k;var p=PLAN_TXT[k];$('selName').textContent=p[0];$('selP
 function back(){SEL='';$('planView').classList.remove('hide');$('payView').classList.add('hide');$('vTitle').textContent='CHOOSE YOUR PLAN';err('');
   document.querySelector('.box').classList.toggle('wide',!$('vSubmit').classList.contains('hide'));renderPlans();}
 if(APP.plan)choose(APP.plan);else back();
+</script>
+
+<style>
+.rlink{color:var(--cyan);font-weight:800;text-decoration:underline}
+#rulesOv{position:fixed;inset:0;background:rgba(6,2,14,.8);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+#rulesOv.show{display:flex}
+#rulesOv .rm{background:linear-gradient(180deg,#230a3a,#190628);border:1.5px solid var(--line);border-radius:18px;max-width:460px;width:100%;max-height:84vh;overflow:auto;padding:20px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#rulesOv h2{font-family:Orbitron;font-weight:900;margin:0 0 2px;font-size:17px;letter-spacing:1px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+#rulesOv .cap{color:#b79bd1;font-size:12.5px;margin-bottom:12px}
+#rulesOv .r{margin:12px 0}
+#rulesOv .r .n{font-weight:800;color:#fff;font-size:14px}
+#rulesOv .r .n .tag{font-size:10px;color:#1a0010;background:var(--pink);padding:2px 8px;border-radius:20px;font-weight:900;margin-left:6px;vertical-align:middle;letter-spacing:.5px}
+#rulesOv .r p{margin:5px 0 0;color:#cdb6e6;font-size:12.5px;line-height:1.55}
+#rulesOv .r p b{color:#fff}
+#rulesOv .rc{display:block;width:100%;margin-top:14px;border:0;border-radius:12px;padding:14px;font-weight:900;font-family:Orbitron;letter-spacing:1px;background:linear-gradient(90deg,var(--cyan),var(--pink));color:#12041e;cursor:pointer}
+</style>
+<div id="rulesOv" onclick="if(event.target===this)closeRules()">
+  <div class="rm">
+    <h2>DOOFEN GAMING — STORE RULES</h2>
+    <div class="cap">Please read before you buy. Strict kami dito para protektado ang lahat.</div>
+    <div class="r"><div class="n">1. Reset Token <span class="tag">STRICT</span></div>
+      <p>A reset token is given <b>only with proof</b> that you formatted / reinstalled your PC. Accepted proof: a short screen recording of the reset, OR a screenshot of your Windows <b>Original Install Date</b> (run <b>systeminfo</b>), OR Settings &rarr; System &rarr; Recovery after a reset &mdash; the date must be recent. One reset per legit format. Your order / FB name must match your purchase. <b>No proof = no reset.</b></p></div>
+    <div class="r"><div class="n">2. One Token = One Person</div>
+      <p>Your token is for you only. Sharing, reselling, or lending it is not allowed. Violation = <b>permanent ban, no refund</b>.</p></div>
+    <div class="r"><div class="n">3. One Active Device</div>
+      <p>Your token is tied to your PC. A new PC or device needs a reset request (with format proof if it was a reformat).</p></div>
+    <div class="r"><div class="n">4. No Refunds</div>
+      <p>All sales are final. Tokens are digital and can't be refunded once released or used &mdash; unless it genuinely did not work and could not be fixed.</p></div>
+    <div class="r"><div class="n">5. Proof of Purchase</div>
+      <p>Keep your order ID / receipt / the FB name you used. It is required for any support or token-recovery request.</p></div>
+    <div class="r"><div class="n">6. No Chargebacks / Scams</div>
+      <p>Chargebacks, fake receipts, or scam attempts = permanent ban and may be reported.</p></div>
+    <div class="r"><div class="n">7. No Cracking or Leaking</div>
+      <p>Do not crack, leak, or redistribute Dooftools or its files. Violation = instant ban.</p></div>
+    <div class="r"><div class="n">8. Respect</div>
+      <p>Be respectful to admin and staff. Harassment or spam = warning, then ban.</p></div>
+    <div class="r"><div class="n">9. Plans &amp; Expiry</div>
+      <p>Trial / 7-day / 30-day plans expire on schedule. Premium games are removed when your plan ends and restored when you renew.</p></div>
+    <div class="r"><div class="n">10. Final Say</div>
+      <p>The admin's decision is final on all disputes.</p></div>
+    <button class="rc" onclick="closeRules()">I've read the rules</button>
+  </div>
+</div>
+<script>
+function openRules(e){if(e){e.preventDefault();}document.getElementById('rulesOv').classList.add('show');return false;}
+function closeRules(){document.getElementById('rulesOv').classList.remove('show');}
 </script>
 </body>
 </html>
