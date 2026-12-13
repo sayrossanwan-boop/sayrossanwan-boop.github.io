@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your Drive - DOOFEN Gaming Store</title>
+<meta name="description" content="Pick your games, we load them on an external hard drive, ready to play. FREE nationwide shipping via J&T.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doofengaming.com/hdd.html">
+<meta property="og:title" content="Build Your Drive - DOOFEN Gaming Store">
+<meta property="og:description" content="Pick your games, we load them on a drive. FREE shipping via J&T.">
+<meta property="og:image" content="https://doofengaming.com/img/og-home.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--ink:#12041e;--card:#1e0830cc;--line:#6a3b88;--green:#4dffb0}
+@font-face{font-family:Orbitron;font-weight:700;src:url(Orbitron-Bold.woff)}
+@font-face{font-family:Orbitron;font-weight:900;src:url(Orbitron-Black.woff)}
+@font-face{font-family:Rajdhani;font-weight:500;src:url(Rajdhani-Medium.woff)}
+@font-face{font-family:Rajdhani;font-weight:600;src:url(Rajdhani-SemiBold.woff)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:18px;color:#f6e8fa;
+  background:#170b2b url(img/bg.jpg) center/cover fixed;line-height:1.45}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#1a0b3add,#2a0d3ee6 55%,#170b2bf2);z-index:-1}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:#170b2bcc;backdrop-filter:blur(10px);border-bottom:1.5px solid #ff46c855}
+nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+nav img{width:42px;height:42px;object-fit:contain}
+nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav .links{margin-left:auto;display:flex;gap:22px;font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:1px}
+nav .links a{opacity:.85;transition:opacity .2s,color .2s}
+nav .links a:hover{opacity:1;color:var(--pink2)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:1px;
+  padding:14px 24px;border-radius:14px;border:1.5px solid var(--pink2);background:#1e0830;color:#fff;cursor:pointer;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 24px #ff46c866}
+.btn:active{transform:scale(.95)}
+.btn.main{background:linear-gradient(180deg,#ff46c8,#d81e98);border-color:#ff9be6;box-shadow:0 0 22px #ff46c877}
+.btn.green{background:linear-gradient(180deg,#2ee59a,#18b877);border-color:#8dffd0;color:#062018;box-shadow:0 0 22px #4dffb066}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn.sm{padding:10px 16px;font-size:12px}
+/* hero */
+.hero{padding:48px 0 6px;text-align:center}
+h1{font-family:Orbitron;font-weight:900;font-size:clamp(30px,6vw,56px);letter-spacing:3px;margin:8px 0 10px;
+  background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px #ff46c855)}
+.hero p{font-size:19px;color:#e3cdf2;max-width:620px;margin:0 auto 14px}
+.shipbar{display:inline-flex;align-items:center;gap:10px;margin-top:4px;padding:9px 18px;border-radius:999px;
+  border:1.5px solid var(--green);background:#0f2a22cc;color:#c9ffe6;font-weight:600;font-size:15px;box-shadow:0 0 22px #4dffb033}
+.shipbar svg{width:18px;height:18px;color:var(--green)}
+/* stepper */
+.steps{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
+.step{flex:1;min-width:150px;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:#1e0830aa;color:#c9b0de;font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:1px;transition:.2s}
+.step .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#12041e;border:1.5px solid var(--line);font-size:13px;flex:none}
+.step.on{border-color:var(--cyan);color:#fff;box-shadow:0 0 16px #4fd8ff33}
+.step.on .n{background:var(--cyan);color:#062018;border-color:var(--cyan)}
+.step.done{border-color:var(--green);color:#cfe}
+.step.done .n{background:var(--green);color:#062018;border-color:var(--green)}
+.step.done .n:after{content:"\2713"}
+.step.done .n span{display:none}
+/* layout: content + cart */
+.layout{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start;padding-bottom:60px}
+.content{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:24px;min-height:300px}
+.content h2{font-family:Orbitron;font-weight:900;font-size:24px;letter-spacing:1px;margin:0 0 4px;text-align:center}
+.content .sub{text-align:center;color:#c9b0de;margin:0 0 22px;font-size:16px}
+.back{color:var(--cyan);font-size:15px;cursor:pointer;display:inline-block;margin-bottom:12px}
+.back:hover{color:var(--pink2)}
+/* capacity cards */
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.cap{position:relative;border:1.5px solid var(--line);border-radius:16px;background:#12091ccc;padding:20px 18px;cursor:pointer;text-align:center;transition:.18s}
+.cap:hover{transform:translateY(-3px);border-color:var(--pink2)}
+.cap.sel{border-color:var(--pink);box-shadow:0 0 22px #ff46c855;background:linear-gradient(180deg,#ff46c81a,#12091ccc)}
+.cap .sz{font-family:Orbitron;font-weight:900;font-size:26px;color:#fff}
+.cap .pr{font-family:Orbitron;font-weight:900;font-size:20px;color:var(--pink2);margin:8px 0 6px}
+.cap .fit{color:#c9b0de;font-size:14px}
+.cap .pop{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 12px;border-radius:999px;font:900 10px Orbitron;letter-spacing:1.5px;color:#062018;background:linear-gradient(180deg,#8dffd0,#2ee59a);box-shadow:0 0 14px #4dffb099}
+/* games toolbar */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.search{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;background:#12041e;border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
+.search input{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:16px;padding:12px 0;outline:none}
+.search svg{width:18px;height:18px;color:#b79bd1;flex:none}
+.filters{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.filt{font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#12041e;color:#d9c1ea;cursor:pointer;transition:.15s}
+.filt.on{border-color:var(--pink2);background:linear-gradient(180deg,#ff46c8,#d81e98);color:#fff}
+/* games grid */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-height:620px;overflow:auto;padding:2px 4px 2px 2px}
+.g{border:1.5px solid var(--line);border-radius:14px;background:#12091ccc;padding:14px;display:flex;flex-direction:column;transition:.15s}
+.g.in{border-color:var(--green);box-shadow:0 0 16px #4dffb033}
+.g .pl{font-family:Orbitron;font-weight:700;font-size:9px;letter-spacing:1.5px;color:var(--cyan);margin-bottom:6px}
+.g h4{font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;margin:0 0 4px;line-height:1.25}
+.g .sz{color:#b79bd1;font-size:14px;margin-bottom:10px}
+.g button{margin-top:auto;width:100%;padding:10px;border-radius:10px;font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;cursor:pointer;border:1.5px solid var(--green);background:linear-gradient(180deg,#2ee59a,#18b877);color:#062018;transition:.15s}
+.g button.rm{background:#2a0a1a;border-color:#ff6b8a;color:#ffd3dd}
+.g button:hover{filter:brightness(1.1)}
+.empty{text-align:center;color:#b79bd1;padding:40px 10px}
+/* cart */
+.cart{position:sticky;top:80px;background:#1a0a2e;border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.cart .hd{display:flex;align-items:center;gap:10px;padding:16px 18px;background:linear-gradient(90deg,#1f6a4a,#14402f);font-family:Orbitron;font-weight:900;font-size:16px;letter-spacing:1px}
+.cart .hd svg{width:20px;height:20px}
+.cart .hd .cnt{margin-left:auto;font-size:12px;padding:4px 10px;border-radius:999px;background:#0f2a22;border:1.5px solid var(--green);color:var(--green)}
+.cart .bd{padding:18px}
+.cline{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cline .ic{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#2a0d3e,#3a1560);display:grid;place-items:center;font-size:22px;flex:none}
+.cline b{font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:.5px;display:block}
+.cline span{color:#c9b0de;font-size:14px}
+.cline .chg{color:var(--cyan);font-size:13px;cursor:pointer}
+.usegb{font-family:Orbitron;font-weight:900;font-size:30px;color:#fff;margin:4px 0 2px}
+.usegb small{font-family:Rajdhani;font-weight:600;font-size:15px;color:#b79bd1}
+.bar{height:10px;border-radius:999px;background:#12041e;border:1px solid var(--line);overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));width:0;transition:width .3s}
+.bar.full i{background:linear-gradient(90deg,#ff9a4d,#ff4d6d)}
+.rem{display:flex;justify-content:space-between;color:#c9b0de;font-size:14px;margin-bottom:12px}
+.sel{border-top:1px solid #6a3b8855;padding-top:12px;margin-top:4px}
+.sel .shd{display:flex;justify-content:space-between;font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:1px;margin-bottom:8px}
+.sel .shd .add{color:var(--pink2);cursor:pointer}
+.slist{max-height:180px;overflow:auto;margin:0 0 8px}
+.si{display:flex;align-items:center;gap:8px;font-size:14.5px;padding:5px 0;color:#eadcf6}
+.si .x{margin-left:auto;cursor:pointer;color:#ff8fa8;font-weight:900;padding:0 4px}
+.si .sg{color:#b79bd1;font-size:13px}
+.subt{border-top:1px solid #6a3b8855;padding-top:12px;margin-top:4px}
+.subt .r{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.subt .r b{font-family:Orbitron;font-weight:900;font-size:16px}
+.subt .r .amt{font-family:Orbitron;font-weight:900;font-size:22px;color:#fff}
+.subt .r span{color:#c9b0de;font-size:14px}
+.subt .ship{color:var(--green);font-size:14px}
+.cart .bd .btn{width:100%;margin-top:14px}
+.warn{color:#ffcf80;font-size:13.5px;margin-top:8px;text-align:center}
+.hint{color:#c9b0de;font-size:13.5px;text-align:center;margin-top:10px}
+/* review step */
+.rev .cline{margin-bottom:16px}
+.rev .sline{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #6a3b8833;font-size:16px}
+.rev .sline .sg{margin-left:auto;color:#b79bd1;font-size:14px}
+.rev .sline .x{cursor:pointer;color:#ff8fa8;font-weight:900;padding:0 6px}
+.note{margin:16px 0 0;padding:14px 16px;border-radius:14px;border:1.5px dashed var(--pink2);background:#ff46c80d;color:#e6d4f5;font-size:15px;line-height:1.5}
+.note b{color:var(--pink2)}
+.summary{background:#12041e;border:1.5px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;color:#f1e6fa;line-height:1.5;margin:14px 0 10px;max-height:260px;overflow:auto}
+.cpy{display:block;width:100%;font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:1px;padding:12px;border-radius:12px;border:1.5px solid var(--pink2);background:#1e0830;color:#fff;cursor:pointer}
+.hide{display:none!important}
+footer{padding:36px 0 56px;text-align:center;color:#9d84b5;font-size:15px;border-top:1.5px solid #ff46c833}
+footer .fl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+footer .fl a:hover{color:var(--pink2)}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.cart{position:static}.games{max-height:none}}
+@media(max-width:640px){nav .links{display:none}.step{min-width:0;flex:1;padding:10px;font-size:11px}.step .lbl{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="/"><img src="img/logo.png" alt="DOOFEN"></a><a href="/"><b>DOOFEN GAMING</b></a>
+  <div class="links"><a href="/#features">FEATURES</a><a href="buy.html">DOOFTOOLS</a><a href="hdd.html" style="color:var(--pink2)">BUILD YOUR DRIVE</a><a href="rules.html">RULES</a><a href="/gamelist/">GAME LIST</a></div></div></nav>
+
+<div class="hero wrap">
+  <h1>BUILD YOUR DRIVE</h1>
+  <p>Ikaw ang bahala kung anong laro &mdash; kami na ang maglo-load sa hard drive. Saksak lang sa PC o console, laro ka na agad. Walang download, walang abala.</p>
+  <div class="shipbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7zM7 19a2 2 0 100-4 2 2 0 000 4zM18 19a2 2 0 100-4 2 2 0 000 4z"/></svg>FREE nationwide shipping via J&amp;T</div>
+</div>
+
+<div class="wrap">
+  <div class="steps">
+    <div class="step on" id="st1"><span class="n"><span>1</span></span><span class="lbl">Capacity</span></div>
+    <div class="step" id="st2"><span class="n"><span>2</span></span><span class="lbl">Pick Games</span></div>
+    <div class="step" id="st3"><span class="n"><span>3</span></span><span class="lbl">Review Cart</span></div>
+  </div>
+
+  <div class="layout">
+    <div class="content">
+      <!-- STEP 1: CAPACITY -->
+      <div id="vCap">
+        <h2>CHOOSE YOUR CAPACITY</h2>
+        <p class="sub">Mas malaki ang drive, mas marami kang kasyang laro. May konting space na nakareserba para smooth lang gumana.</p>
+        <div class="caps" id="caps"></div>
+      </div>
+
+      <!-- STEP 2: GAMES -->
+      <div id="vGames" class="hide">
+        <span class="back" onclick="go(1)">&larr; Palitan ang capacity</span>
+        <h2>PICK YOUR GAMES</h2>
+        <p class="sub">Dagdagan mo lang ng gusto mong laruin &mdash; kasya 'yan hangga't may space pa.</p>
+        <div class="tools">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Hanapin ang laro mo..." oninput="renderGames()"></div>
+          <button class="btn green sm" onclick="fillDrive()">&#10022; Fill my drive</button>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="games" id="gamesGrid"></div>
+      </div>
+
+      <!-- STEP 3: REVIEW -->
+      <div id="vRev" class="hide rev">
+        <span class="back" onclick="go(2)">&larr; Bumalik sa games</span>
+        <h2>REVIEW YOUR CART</h2>
+        <p class="sub">Tingnan mo muna ang drive at mga laro mo bago mag-checkout.</p>
+        <div class="cline"><span class="ic">💽</span><div><b id="rvName">500 GB External HDD</b><span id="rvPrice">&#8369;0</span></div></div>
+        <div id="rvList"></div>
+        <div class="note"><b>Malapit na:</b> bubuksan natin dito ang online checkout (QR Ph o COD). Sa ngayon, i-copy mo lang muna ang order mo sa ibaba at i-message sa aming page &mdash; aayusin ka namin agad.</div>
+        <div class="summary" id="rvSummary"></div>
+        <button class="cpy" onclick="copySummary(this)">COPY ORDER DETAILS</button>
+      </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart" id="cart">
+      <div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zM18 20a1 1 0 100-2 1 1 0 000 2z"/></svg>My Cart<span class="cnt" id="cCnt">0 games</span></div>
+      <div class="bd">
+        <div id="cartEmpty"><p class="hint">Pumili ka muna ng drive para makapagsimula tayo.</p></div>
+        <div id="cartBody" class="hide">
+          <div class="cline"><span class="ic">💽</span><div><b id="cName">500 GB HDD</b><span class="chg" onclick="go(1)">Palitan</span></div></div>
+          <div class="usegb" id="cUse">0 GB <small id="cCap">/ 450 GB</small></div>
+          <div class="bar" id="cBar"><i></i></div>
+          <div class="rem"><span id="cRem">450 GB remaining</span><span id="cResv">10% reserved</span></div>
+          <div class="sel">
+            <div class="shd"><span>Selected games <span id="cSelCnt">0</span></span><span class="add" onclick="go(2)">+ Add games</span></div>
+            <div class="slist" id="cSlist"></div>
+          </div>
+          <div class="subt">
+            <div class="r"><b>Subtotal</b><span class="amt" id="cSub">&#8369;0</span></div>
+            <div class="r"><span>Drive + selected games included</span></div>
+            <div class="r"><span>Shipping</span><span class="ship">FREE via J&amp;T</span></div>
+          </div>
+          <button class="btn green" id="cGo" onclick="go(3)">Review My Cart &rarr;</button>
+          <div class="warn hide" id="cWarn"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fl"><a href="/">Home</a><a href="buy.html">Dooftools</a><a href="hdd.html">Build Your Drive</a><a href="/gamelist/">Game list</a><a href="rules.html">Rules</a><a href="/discord">Discord</a></div>
+  <div>&copy; DOOFEN Gaming Store &middot; DTI-registered &middot; doofengaming.com</div>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT DITO
+   ------------------------------------------------------------
+   1) CAPACITIES — ang mga HDD capacity + presyo
+        gb     : laki ng drive sa GB (hal. 500, 1000=1TB, 2000=2TB)
+        label  : ipapakitang pangalan (hal. "500 GB", "1 TB")
+        price  : number lang, walang ₱ at walang comma (hal. 1999)
+        popular: true para sa "MOST POPULAR" badge (isa lang ideally)
+   2) RESERVE_PCT — ilang % ng drive ang nakareserba sa system (hal. 10)
+   3) GAMES — ang catalog
+        title : pangalan ng game
+        gb    : laki sa GB
+        plat  : "PC" / "PS" (PS4/PS5) / "Both"
+   Mag-add lang ng bagong { ... } sa listahan para dumami.
+   ============================================================ */
+var CAPACITIES = [
+  { gb:500,  label:"500 GB", price:1999, popular:false },   // PLACEHOLDER prices
+  { gb:1000, label:"1 TB",   price:2999, popular:true  },
+  { gb:2000, label:"2 TB",   price:3999, popular:false }
+];
+var RESERVE_PCT = 10;
+var GAMES = [
+  {title:"Grand Theft Auto V", gb:110, plat:"Both"},
+  {title:"Red Dead Redemption 2", gb:120, plat:"Both"},
+  {title:"Elden Ring", gb:60, plat:"Both"},
+  {title:"God of War (2018)", gb:70, plat:"Both"},
+  {title:"God of War Ragnarök", gb:120, plat:"Both"},
+  {title:"Cyberpunk 2077", gb:70, plat:"Both"},
+  {title:"Marvel's Spider-Man Remastered", gb:75, plat:"Both"},
+  {title:"Marvel's Spider-Man 2", gb:140, plat:"PS"},
+  {title:"Hogwarts Legacy", gb:85, plat:"Both"},
+  {title:"The Witcher 3: Wild Hunt", gb:50, plat:"Both"},
+  {title:"Forza Horizon 5", gb:110, plat:"PC"},
+  {title:"Resident Evil 4 Remake", gb:67, plat:"Both"},
+  {title:"Resident Evil Village", gb:50, plat:"Both"},
+  {title:"Call of Duty: Black Ops Cold War", gb:100, plat:"Both"},
+  {title:"Need for Speed Heat", gb:40, plat:"Both"},
+  {title:"EA Sports FC 25", gb:100, plat:"Both"},
+  {title:"NBA 2K24", gb:150, plat:"Both"},
+  {title:"Tekken 8", gb:100, plat:"Both"},
+  {title:"Mortal Kombat 1", gb:140, plat:"Both"},
+  {title:"Assassin's Creed Valhalla", gb:90, plat:"Both"},
+  {title:"Horizon Zero Dawn", gb:70, plat:"Both"},
+  {title:"Horizon Forbidden West", gb:140, plat:"Both"},
+  {title:"Ghost of Tsushima", gb:75, plat:"Both"},
+  {title:"Sekiro: Shadows Die Twice", gb:25, plat:"Both"},
+  {title:"Dark Souls III", gb:30, plat:"Both"},
+  {title:"Dragon Ball: Sparking! ZERO", gb:25, plat:"Both"},
+  {title:"Naruto X Boruto: Ultimate Ninja Storm Connections", gb:30, plat:"Both"},
+  {title:"Far Cry 6", gb:60, plat:"Both"},
+  {title:"Watch Dogs: Legion", gb:45, plat:"Both"},
+  {title:"It Takes Two", gb:50, plat:"Both"},
+  {title:"Minecraft", gb:2, plat:"PC"},
+  {title:"Stardew Valley", gb:1, plat:"PC"},
+  {title:"Hollow Knight", gb:9, plat:"PC"},
+  {title:"Spider-Man: Miles Morales", gb:75, plat:"Both"},
+  {title:"Call of Duty: Modern Warfare III", gb:150, plat:"Both"},
+  {title:"Mortal Kombat 11", gb:50, plat:"Both"}
+];
+/* ============================================================ */
+
+var PESO="₱";
+function money(n){return PESO+Number(n).toLocaleString('en-PH');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function $(i){return document.getElementById(i);}
+
+/* give each game a stable id by index */
+GAMES.forEach(function(g,i){g.id="g"+i;});
+var CAP=null;           // chosen capacity object
+var PICK={};            // id -> true
+var FILT="All";
+var STEP=1;
+
+function usableGB(){return CAP?Math.round(CAP.gb*(100-RESERVE_PCT)/100):0;}
+function usedGB(){return GAMES.reduce(function(s,g){return s+(PICK[g.id]?g.gb:0);},0);}
+function pickedGames(){return GAMES.filter(function(g){return PICK[g.id];});}
+function estFit(gb){var u=Math.round(gb*(100-RESERVE_PCT)/100);var avg=65;return Math.max(1,Math.round(u/avg));}
+
+/* ---- STEP 1: capacities ---- */
+$('caps').innerHTML = CAPACITIES.map(function(c,i){
+  return '<div class="cap'+(CAP&&CAP.gb===c.gb?' sel':'')+'" onclick="chooseCap('+i+')">'
+    + (c.popular?'<div class="pop">MOST POPULAR</div>':'')
+    + '<div class="sz">'+esc(c.label)+'</div>'
+    + '<div class="pr">'+money(c.price)+'</div>'
+    + '<div class="fit">Fits ~'+estFit(c.gb)+' AAA games</div>'
+    + '</div>';
+}).join('');
+function chooseCap(i){
+  CAP=CAPACITIES[i];
+  document.querySelectorAll('.cap').forEach(function(el,k){el.classList.toggle('sel',k===i);});
+  updateCart();
+  go(2);
+}
+
+/* ---- STEP 2: games ---- */
+var FILTERS=["All","PC","PS"];
+$('filters').innerHTML = FILTERS.map(function(f){
+  var lbl = f==="PS"?"PS4 / PS5":f;
+  return '<button class="filt'+(f===FILT?' on':'')+'" onclick="setFilt(\''+f+'\')">'+esc(lbl)+'</button>';
+}).join('');
+function setFilt(f){FILT=f;document.querySelectorAll('.filt').forEach(function(b){b.classList.toggle('on',b.textContent===(f==="PS"?"PS4 / PS5":f));});renderGames();}
+function matchFilt(g){if(FILT==="All")return true;if(FILT==="PC")return g.plat==="PC"||g.plat==="Both";if(FILT==="PS")return g.plat==="PS"||g.plat==="Both";return true;}
+function renderGames(){
+  var q=($('q').value||'').toLowerCase().trim();
+  var list=GAMES.filter(function(g){return matchFilt(g)&&(!q||g.title.toLowerCase().indexOf(q)>=0);});
+  if(!list.length){$('gamesGrid').innerHTML='<div class="empty">Walang nahanap na game.</div>';return;}
+  $('gamesGrid').innerHTML=list.map(function(g){
+    var inc=!!PICK[g.id];
+    var pl=g.plat==="Both"?"PC · PS4/PS5":(g.plat==="PS"?"PS4 / PS5":"PC");
+    return '<div class="g'+(inc?' in':'')+'">'
+      + '<div class="pl">'+esc(pl)+'</div>'
+      + '<h4>'+esc(g.title)+'</h4>'
+      + '<div class="sz">'+g.gb+' GB</div>'
+      + '<button class="'+(inc?'rm':'')+'" onclick="toggle(\''+g.id+'\')">'+(inc?'&#10003; ADDED — REMOVE':'ADD')+'</button>'
+      + '</div>';
+  }).join('');
+}
+function toggle(id){
+  var g=GAMES.filter(function(x){return x.id===id;})[0];
+  if(!PICK[id]){
+    if(usedGB()+g.gb>usableGB()){flashWarn('Puno na ang '+CAP.label+' mo — mag-alis ka muna ng laro o kumuha ng mas malaking drive.');return;}
+    PICK[id]=true;
+  } else { delete PICK[id]; }
+  renderGames(); updateCart();
+}
+function fillDrive(){
+  // add games (current filter) by smallest first until no more fit
+  var list=GAMES.filter(matchFilt).filter(function(g){return !PICK[g.id];}).sort(function(a,b){return a.gb-b.gb;});
+  var added=0;
+  for(var i=0;i<list.length;i++){ if(usedGB()+list[i].gb<=usableGB()){PICK[list[i].id]=true;added++;} }
+  renderGames(); updateCart();
+  if(!added)flashWarn('Wala nang kasya — puno na ang drive o masyadong malalaki ang natitirang laro.');
+}
+var warnT;
+function flashWarn(m){var w=$('cWarn');w.textContent=m;w.classList.remove('hide');clearTimeout(warnT);warnT=setTimeout(function(){w.classList.add('hide');},3500);}
+
+/* ---- CART ---- */
+function updateCart(){
+  var picks=pickedGames();
+  $('cCnt').textContent=picks.length+' game'+(picks.length===1?'':'s');
+  $('cSelCnt').textContent=picks.length;
+  if(!CAP){$('cartEmpty').classList.remove('hide');$('cartBody').classList.add('hide');return;}
+  $('cartEmpty').classList.add('hide');$('cartBody').classList.remove('hide');
+  $('cName').textContent=CAP.label+' HDD';
+  var u=usedGB(), cap=usableGB(), rem=cap-u, pct=cap?Math.min(100,Math.round(u/cap*100)):0;
+  $('cUse').innerHTML=u+' GB <small>/ '+cap+' GB</small>';
+  $('cBar').querySelector('i').style.width=pct+'%';
+  $('cBar').classList.toggle('full',pct>=100);
+  $('cRem').textContent=rem+' GB remaining';
+  $('cResv').textContent=RESERVE_PCT+'% reserved';
+  $('cSlist').innerHTML = picks.length
+    ? picks.map(function(g){return '<div class="si">'+esc(g.title)+' <span class="sg">'+g.gb+' GB</span><span class="x" onclick="toggle(\''+g.id+'\')">&times;</span></div>';}).join('')
+    : '<p class="hint" style="margin:4px 0">Wala ka pang napiling laro.</p>';
+  $('cSub').innerHTML=money(CAP.price);
+  $('cGo').disabled = picks.length===0;
+}
+
+/* ---- navigation ---- */
+function go(step){
+  if(step===2&&!CAP){return;}
+  if(step===3&&(!CAP||!pickedGames().length)){return;}
+  STEP=step;
+  $('vCap').classList.toggle('hide',step!==1);
+  $('vGames').classList.toggle('hide',step!==2);
+  $('vRev').classList.toggle('hide',step!==3);
+  [1,2,3].forEach(function(n){
+    var el=$('st'+n);
+    el.classList.toggle('on',n===step);
+    el.classList.toggle('done',n<step);
+  });
+  if(step===2)renderGames();
+  if(step===3)renderReview();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---- STEP 3: review ---- */
+function renderReview(){
+  var picks=pickedGames();
+  $('rvName').textContent=CAP.label+' External HDD';
+  $('rvPrice').innerHTML=money(CAP.price)+' &middot; FREE shipping';
+  $('rvList').innerHTML = '<div style="font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:1px;color:var(--pink2);margin:6px 0 4px">'+picks.length+' GAMES ('+usedGB()+' GB / '+usableGB()+' GB)</div>'
+    + picks.map(function(g){return '<div class="sline">'+esc(g.title)+'<span class="sg">'+g.gb+' GB</span><span class="x" onclick="rmReview(\''+g.id+'\')">&times;</span></div>';}).join('');
+  var lines=[
+    'DOOFEN — BUILD YOUR DRIVE ORDER',
+    '--------------------------------',
+    'Drive: '+CAP.label+' External HDD',
+    'Presyo: '+money(CAP.price)+' (FREE shipping via J&T)',
+    'Space: '+usedGB()+' GB / '+usableGB()+' GB used',
+    '',
+    picks.length+' GAMES:',
+  ].concat(picks.map(function(g){return '  - '+g.title+' ('+g.gb+' GB)';}));
+  $('rvSummary').textContent=lines.join('\n');
+  window._ord=lines.join('\n');
+}
+function rmReview(id){delete PICK[id];updateCart();if(!pickedGames().length){go(2);}else renderReview();}
+function copySummary(btn){
+  var t=window._ord||'';
+  function done(){var o=btn.textContent;btn.textContent='COPIED!';setTimeout(function(){btn.textContent=o;},1700);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb(t);done();});}
+  else{fb(t);done();}
+}
+function fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);}
+
+updateCart();
+</script>
+</body>
+</html>
