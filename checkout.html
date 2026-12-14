@@ -292,7 +292,7 @@ function render(){
   var vRight = VOUCH ? '<span class="applied">'+esc(VOUCH.label)+' &minus;'+money(discount())+'</span>' : '<span>Select or enter code</span>';
   var shipRow = PAY==='qr'
     ? '<div class="pdr free"><span>Shipping (QR / online)</span><span>FREE</span></div>'
-    : '<div class="pdr free"><span>Shipping</span><span>FREE</span></div><div class="pdr"><span>COD fee</span><span>'+money(COD_FEE)+'</span></div>';
+    : '<div class="pdr"><span>Shipping (COD fee)</span><span>'+money(COD_FEE)+'</span></div>';
   var discRow = VOUCH ? '<div class="pdr disc"><span>Voucher ('+esc(VOUCH.label)+')</span><span>&minus;'+money(discount())+'</span></div>' : '';
   main.innerHTML=
     '<div class="card">'+addrCardHTML()+'</div>'
@@ -398,7 +398,7 @@ function placeOrder(){
   var lines=['DOOFEN — BUILD YOUR DRIVE ORDER','--------------------------------',
     'Drive: '+CAP.label+' External HDD','Merchandise: '+money(merch()),
     'Payment: '+payTxt]
-    .concat(PAY==='qr'?['Shipping: FREE']:['Shipping: FREE','COD fee: '+money(COD_FEE)])
+    .concat(PAY==='qr'?['Shipping: FREE']:['Shipping (COD fee): '+money(COD_FEE)])
     .concat(VOUCH?['Voucher: '+VOUCH.label+' (−'+money(discount())+')']:[])
     .concat(['TOTAL: '+money(total()),'Space: '+Math.round(usedGB())+' GB / '+usableGB()+' GB','',
     'CUSTOMER','Name: '+ADDR.name,'Contact: (+63) '+ADDR.phone,'Facebook: '+ADDR.fb])
