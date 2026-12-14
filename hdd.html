@@ -292,7 +292,7 @@ footer .fl a:hover{color:var(--pink2)}
       <div class="fld"><label>Full Name</label><input id="coName" maxlength="70" placeholder="Your full name"></div>
       <div class="fld"><label>Phone Number</label><div class="phone"><span>(+63)</span><input id="coPhone" maxlength="15" inputmode="tel" placeholder="9XX XXX XXXX"></div></div>
       <button type="button" class="fld addrpick" onclick="openAddrPick()">
-        <div class="fldrow"><label>Region, Province, City, Barangay</label><span class="chev">&rsaquo;</span></div>
+        <div class="fldrow"><label>Area, Province, City, Barangay</label><span class="chev">&rsaquo;</span></div>
         <div class="addrval" id="addrVal"><span class="phd">Tap to select your area</span></div>
       </button>
       <div class="fld"><label>Postal Code</label><input id="coZip" maxlength="10" inputmode="numeric" placeholder="Auto-filled"></div>
@@ -576,15 +576,15 @@ function loadPH(){
     PHADDR=j; PHLOADING=false; if($('ap').classList.contains('on'))renderAP();
   }).catch(function(){PHLOADING=false;});
 }
-var apLevel=0, SEL={g:'',gn:'',p:'',pn:'',c:'',cn:'',b:'',zip:''};
-var AP_TITLES=['Select Region','Select Province','Select City / Municipality','Select Barangay'];
+var apLevel=0, SEL={g:'',gn:'',p:'',pn:'',c:'',cn:'',b:'',zip:'',skipProv:false};
+var AP_TITLES=['Select Area','Select Province','Select City / Municipality','Select Barangay'];
 function openAddrPick(){loadPH(); apLevel=0; renderAP(); $('apBg').classList.add('on'); $('ap').classList.add('on');}
 function closeAddrPick(){$('apBg').classList.remove('on'); $('ap').classList.remove('on');}
-function apUp(){ if(apLevel>0){apLevel--; renderAP();} }
+function apUp(){ if(apLevel===2&&SEL.skipProv){apLevel=0;} else if(apLevel>0){apLevel--;} renderAP(); }
 function renderAP(){
   $('apTitle').textContent=AP_TITLES[apLevel];
   $('apBack').style.visibility=apLevel>0?'visible':'hidden';
-  var crumb=[]; if(apLevel>0)crumb.push(SEL.gn); if(apLevel>1)crumb.push(SEL.pn); if(apLevel>2)crumb.push(SEL.cn);
+  var crumb=[]; if(apLevel>0)crumb.push(SEL.gn); if(apLevel>1&&!SEL.skipProv)crumb.push(SEL.pn); if(apLevel>2)crumb.push(SEL.cn);
   $('apCrumb').textContent=crumb.join('  ›  ');
   $('apSearch').value='';
   var rows=$('apRows'); rows.innerHTML='';
@@ -602,13 +602,22 @@ function renderAP(){
 }
 function apFilter(){var q=$('apSearch').value.toLowerCase();var ch=$('apRows').children;for(var i=0;i<ch.length;i++){ch[i].style.display=ch[i].textContent.toLowerCase().indexOf(q)>=0?'':'none';}}
 function apPick(code,name,zip){
-  if(apLevel===0){SEL.g=code;SEL.gn=name;apLevel=1;renderAP();}
+  if(apLevel===0){
+    SEL.g=code;SEL.gn=name;
+    var provs=(PHADDR&&PHADDR.p[code])||[];
+    if(provs.length===1){SEL.p=provs[0][0];SEL.pn=provs[0][1];SEL.skipProv=true;apLevel=2;}
+    else{SEL.skipProv=false;apLevel=1;}
+    renderAP();
+  }
   else if(apLevel===1){SEL.p=code;SEL.pn=name;apLevel=2;renderAP();}
   else if(apLevel===2){SEL.c=code;SEL.cn=name;SEL.zip=zip||'';apLevel=3;renderAP();}
   else {SEL.b=name; finalizeAddr();}
 }
 function finalizeAddr(){
-  $('addrVal').innerHTML=esc(SEL.gn)+'<br>'+esc(SEL.pn)+'<br>'+esc(SEL.cn)+'<br>'+esc(SEL.b);
+  var lines=[SEL.gn];
+  if(!SEL.skipProv && SEL.pn!==SEL.gn)lines.push(SEL.pn);
+  lines.push(SEL.cn); lines.push(SEL.b);
+  $('addrVal').innerHTML=lines.map(esc).join('<br>');
   $('coZip').value=SEL.zip||'';
   closeAddrPick();
 }
@@ -624,7 +633,7 @@ function openCheckout(){
   payTab('qr');
   $('coForm').classList.remove('hide'); $('coDone').classList.add('hide'); $('coErr').textContent='';
   ['coName','coPhone','coStreet','coZip','coFb'].forEach(function(id){$(id).value='';});
-  SEL={g:'',gn:'',p:'',pn:'',c:'',cn:'',b:'',zip:''}; apLevel=0;
+  SEL={g:'',gn:'',p:'',pn:'',c:'',cn:'',b:'',zip:'',skipProv:false}; apLevel=0;
   $('addrVal').innerHTML='<span class="phd">Tap to select your area</span>'; closeAddrPick();
   $('agN').checked=false;
   $('coBg').classList.add('on'); $('co').classList.add('on'); document.body.style.overflow='hidden';
@@ -648,7 +657,8 @@ function submitCheckout(){
     'Drive: '+CAP.label+' External HDD','Price: '+money(CAP.price)+' (FREE shipping via J&T)',
     'Payment: '+pay,'Space: '+usedGB()+' GB / '+usableGB()+' GB','',
     'CUSTOMER','Name: '+name,'Contact: (+63) '+ph,'Facebook: '+fbn,
-    'ADDRESS','  Street: '+st,'  Barangay: '+br,'  City/Municipality: '+ci,'  Province: '+pr,'  Area: '+region]
+    'ADDRESS','  Street: '+st,'  Barangay: '+br,'  City/Municipality: '+ci]
+    .concat(SEL.skipProv?[]:['  Province: '+pr]).concat(['  Area: '+region])
     .concat(zp?['  ZIP: '+zp]:[])
     .concat(['',picks.length+' GAMES:'])
     .concat(picks.map(function(g){return '  - '+g.title+' ('+g.gb+' GB)';}));
