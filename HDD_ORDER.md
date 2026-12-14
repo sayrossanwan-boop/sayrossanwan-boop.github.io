@@ -82,6 +82,22 @@ Gaming Store website / HDD-selling work. Keep it short — core only.
     update). Apps Script isn't true real-time (~a few seconds per round-trip);
     for truly instant push-refresh we'd need the 'hdd' FCM to refresh the app
     (Android rebuild) or a realtime backend (Firebase).
+- **In-app receipt upload (Dec 15)** — replaces the old "send receipt on FB"
+  step; mirrors the Dooftools buy.html payment flow:
+  - QR Ph pay screen now says *"upload a screenshot of your receipt"* with a
+    **📷 UPLOAD RECEIPT** button. On pick: image → FileReader → canvas downscale
+    to max 1600px JPEG (q0.8) → preview + **SUBMIT RECEIPT**.
+  - SUBMIT posts `mode=hdd_receipt&ref=<code>&mime=image/jpeg&data=<base64>` to
+    the DOOFEN Orders web app. Only **after** a successful upload does the page
+    flip to **"Waiting for confirmation"** (buyer isn't put in waiting before
+    paying). COD skips this (no receipt).
+  - Apps Script `hddReceipt_()` saves the image to a private Drive folder
+    *"DOOFEN Order Receipts"* and writes the file link into the new **Receipt**
+    column (col V) of the Orders sheet. Deployed as **web app v4**.
+  - **DOOFEN Controller → ORDERS tab** now shows **🧾 VIEW RECEIPT** on each
+    card (opens the uploaded image); QR orders with no receipt yet show
+    *"No receipt uploaded yet"*. So owner can check the proof of payment before
+    tapping ✓ APPROVE.
 - Secrets (KEY, ADMIN_KEY, FCM_SA, SHEET_ID, webhooks, tokens) are **never** put
   in chat, URLs, or the public website repo. Owner pastes credentials himself.
 
