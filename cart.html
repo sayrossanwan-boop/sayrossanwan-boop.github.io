@@ -8,11 +8,11 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Poppins:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--line:#6a3b88;--gold:#ffcf3a;--gold2:#ffe07a;--goldink:#241a00;--ease:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box}
-body{margin:0;padding-bottom:78px;min-height:100dvh;display:flex;flex-direction:column;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:18px;color:#f6e8fa;background:#170b2b}
+body{margin:0;padding-bottom:78px;min-height:100dvh;display:flex;flex-direction:column;font-family:Poppins,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:17px;color:#f6e8fa;background:#170b2b}
 body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#1a0b3add,#2a0d3ee6 55%,#170b2bf2);z-index:-1}
 a{color:inherit;text-decoration:none}
 nav{position:sticky;top:0;z-index:5;background:#170b2bcc;backdrop-filter:blur(10px);border-bottom:1.5px solid #ff46c855}
@@ -20,41 +20,49 @@ nav .wrap{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:14p
 nav img{width:42px;height:42px;object-fit:contain}
 nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .wrap2{max-width:860px;width:100%;margin:0 auto;padding:16px 18px 10px;flex:1;display:flex;flex-direction:column}
-.back{display:inline-block;color:var(--cyan);font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:1px;margin-bottom:12px}
-.back:hover{color:var(--pink2)}
-.card{background:#1a0a2e99;border:1.5px solid var(--line);border-radius:18px;padding:20px 18px;box-shadow:0 14px 40px #0006;flex:1;display:flex;flex-direction:column}
+.card{background:#1a0a2ecc;border:1px solid #ffffff14;border-radius:20px;padding:20px 18px;flex:1;display:flex;flex-direction:column;
+  box-shadow:0 22px 54px -20px #000f,0 10px 24px -12px #000b,0 1px 0 #ffffff14 inset}
 .cart-top{flex:1}
 .cart-bottom{margin-top:auto}
 .cart-head{display:flex;align-items:center;gap:10px;margin:0 0 16px}
 .cart-head .chead-ic{font-size:24px}
-.cart-head h2{margin:0;font-family:Orbitron;font-weight:900;font-size:24px;letter-spacing:1px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cart-head h2{margin:0;font-family:Poppins;font-weight:800;font-size:25px;letter-spacing:-.3px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .srow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.srow .ic{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,#2a0d3e,#3a1560);display:grid;place-items:center;font-size:26px;flex:none;border:1px solid var(--line)}
-.srow b{font-family:Orbitron;font-weight:700;font-size:17px;letter-spacing:.5px}
+.srow .ic{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#34134e,#471a6e);display:grid;place-items:center;font-size:26px;flex:none;border:1px solid #ffffff1f;box-shadow:0 10px 22px -8px #000d,0 2px 0 #00000055,0 1px 0 #ffffff26 inset}
+.srow b{font-family:Poppins;font-weight:700;font-size:18px;letter-spacing:-.2px}
 .cd-links{font-size:13.5px;color:var(--cyan);margin-top:4px}
 .cd-links span{cursor:pointer}
 .cd-links span:hover{color:var(--pink2)}
-.cd-price{font-family:Orbitron;font-weight:800;font-size:18px;color:var(--gold2);flex:none;margin-left:8px}
-.usegb{font-family:Orbitron;font-weight:900;font-size:34px;color:#fff;margin:10px 0 2px}
-.usegb small{font-family:Rajdhani;font-weight:600;font-size:17px;color:#b79bd1}
+.cd-price{font-family:Poppins;font-weight:800;font-size:19px;color:var(--gold2);flex:none;margin-left:8px}
+.usegb{font-family:Poppins;font-weight:800;font-size:36px;letter-spacing:-1px;color:#fff;margin:10px 0 2px}
+.usegb small{font-family:Poppins;font-weight:600;font-size:16px;letter-spacing:0;color:#b79bd1}
 .bar{height:12px;border-radius:999px;background:#12041e;border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));width:0;transition:width .5s var(--ease)}
 .bar.full i{background:linear-gradient(90deg,#ff9a4d,#ff4d6d)}
 .rem{display:flex;justify-content:space-between;color:#c9b0de;font-size:14.5px;margin-bottom:10px}
 .rem .over{color:#ff8fa8}
-.shd{display:flex;justify-content:space-between;align-items:center;font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:.5px;margin:10px 0 4px;border-top:1px solid #6a3b8855;padding-top:14px}
-.shd .addmore{color:var(--cyan);cursor:pointer;font-weight:600;font-family:Rajdhani;font-size:15px}
+.shd{display:flex;justify-content:space-between;align-items:center;font-family:Poppins;font-weight:700;font-size:15px;margin:12px 0 8px;border-top:1px solid #ffffff14;padding-top:16px}
+.shd .addmore{color:var(--cyan);cursor:pointer;font-weight:600;font-family:Poppins;font-size:14px}
 .shd .addmore:hover{color:var(--pink2)}
-.slist .si{display:flex;align-items:center;gap:10px;font-size:16px;padding:11px 0;color:#eadcf6;border-bottom:1px solid #6a3b8833}
-.slist .si .sg{color:#b79bd1;font-size:14px}
-.slist .si .x{margin-left:auto;cursor:pointer;color:#ff8fa8;font-weight:900;font-size:26px;line-height:1;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;flex:none;transition:background .2s,transform .15s}
-.slist .si .x:hover{background:#ff46c822;transform:scale(1.12)}
+.slist{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+.slist .si{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff12;
+  box-shadow:0 10px 22px -12px #000c,0 2px 6px -3px #0008,0 1px 0 #ffffff12 inset}
+.sthumb{width:52px;height:68px;border-radius:10px;overflow:hidden;background:linear-gradient(145deg,#2a1540,#140a22);flex:none;position:relative;
+  box-shadow:0 6px 14px -5px #000d,0 2px 0 #00000055,0 1px 0 #ffffff26 inset}
+.sthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sthumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px;font-family:Poppins;font-weight:700;font-size:7px;color:#c9b0de;line-height:1.15}
+.sinfo{flex:1;min-width:0}
+.sname{font-family:Poppins;font-weight:600;font-size:15.5px;color:#f3ecf9;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slist .si .sg{color:#b79bd1;font-size:13px;margin-top:2px}
+.slist .si .x{margin-left:auto;cursor:pointer;color:#ff8fa8;font-weight:700;font-size:22px;line-height:1;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;flex:none;background:#ffffff08;border:1px solid #ffffff12;transition:background .2s,transform .15s;box-shadow:0 3px 8px -3px #0009}
+.slist .si .x:hover{background:#ff46c824;transform:scale(1.1)}
 .slist .si .x:active{transform:scale(.9)}
-.cart-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0 6px;border-top:1px solid #6a3b8855;font-size:17px;margin-top:8px}
-.cart-row b{font-family:Orbitron;font-weight:800;font-size:24px;color:#fff}
-.cart-row.sub{padding:0;border-top:0;margin-top:2px;color:#b79bd1;font-size:14px}
-.btn{display:block;width:100%;margin-top:14px;padding:16px;border-radius:14px;border:1px solid #fff0c2;font-family:Orbitron;font-weight:800;font-size:15px;letter-spacing:1px;cursor:pointer;text-align:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--goldink);box-shadow:0 0 22px #ffcf3a66;transition:transform .15s var(--pop),box-shadow .2s}
-.btn:hover{box-shadow:0 0 30px #ffcf3a99}.btn:active{transform:scale(.98)}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0 6px;border-top:1px solid #ffffff14;font-size:16px;margin-top:8px}
+.cart-row b{font-family:Poppins;font-weight:800;font-size:25px;letter-spacing:-.5px;color:#fff}
+.cart-row.sub{padding:0;border-top:0;margin-top:2px;color:#b79bd1;font-size:13.5px}
+.btn{display:block;width:100%;margin-top:14px;padding:17px;border-radius:15px;border:0;font-family:Poppins;font-weight:700;font-size:16px;letter-spacing:.3px;cursor:pointer;text-align:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--goldink);
+  box-shadow:0 12px 26px -8px #ffcf3a88,0 4px 0 #c89418,0 6px 14px -4px #0007,0 1px 0 #fff7d6 inset;transition:transform .13s var(--pop),box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 16px 30px -8px #ffcf3a99,0 5px 0 #c89418,0 1px 0 #fff7d6 inset}.btn:active{transform:translateY(2px);box-shadow:0 4px 10px -4px #ffcf3a88,0 1px 0 #c89418,0 1px 0 #fff7d6 inset}
 .btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
 .cart-clear{text-align:center;color:#ff8fa8;font-size:14.5px;margin-top:14px;cursor:pointer}
 .cart-clear:hover{text-decoration:underline}
@@ -78,7 +86,6 @@ nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;bac
 <nav><div class="wrap"><a href="/"><img src="img/logo.png" alt="DOOFEN"></a><a href="/"><b>DOOFEN GAMING</b></a></div></nav>
 
 <div class="wrap2">
-  <a class="back" href="hdd.html">&larr; BACK TO SHOP</a>
   <div class="card" id="cartCard"></div>
 </div>
 
@@ -122,7 +129,11 @@ function render(){
   h+='<div class="bar'+(CAP&&pct>=100?' full':'')+'"><i style="width:'+(CAP?pct:0)+'%"></i></div>';
   h+='<div class="rem"><span>'+(CAP?(overCap()?'<span class="over">Over by '+(u-cap)+' GB</span>':rem+' GB remaining'):'Pick a drive to see what fits')+'</span><span>'+(CAP?RESERVE_PCT+'% reserved':'')+'</span></div>';
   h+='<div class="shd"><span>'+picks.length+' games</span><a class="addmore" href="hdd.html">+ Add more games</a></div>';
-  h+='<div class="slist">'+(picks.length?picks.map(function(g){return '<div class="si">'+esc(g.title)+' <span class="sg">'+g.gb+' GB</span><span class="x" onclick="removeGame(\''+g.id+'\')">&times;</span></div>';}).join(''):'<p style="color:#b79bd1;margin:6px 0">No games selected yet.</p>')+'</div>';
+  h+='<div class="slist">'+(picks.length?picks.map(function(g){
+      var chain=g.img?[g.img].concat(coverChain(g.steam)):coverChain(g.steam);
+      var cov=chain.length?'<img loading="lazy" alt="'+esc(g.title)+'" src="'+chain[0]+'" data-chain="'+esc(JSON.stringify(chain))+'" data-i="0" onerror="nextCover(this)">':'<div class="ph">'+esc(g.title)+'</div>';
+      return '<div class="si"><div class="sthumb">'+cov+'</div><div class="sinfo"><div class="sname">'+esc(g.title)+'</div><div class="sg">'+g.gb+' GB</div></div><span class="x" onclick="removeGame(\''+g.id+'\')">&times;</span></div>';
+    }).join(''):'<p style="color:#b79bd1;margin:6px 0">No games selected yet.</p>')+'</div>';
   h+='</div><div class="cart-bottom"><div class="cart-row"><span>Subtotal</span><b>'+(CAP?money(CAP.price):'&#8369;0')+'</b></div>';
   h+='<div class="cart-row sub"><span>Shipping</span><span>FREE via J&amp;T &middot; COD available</span></div>';
   h+='<button class="btn" onclick="goCheckout()"'+((CAP&&picks.length)?'':' disabled')+'>CHECKOUT &rarr;</button>';
