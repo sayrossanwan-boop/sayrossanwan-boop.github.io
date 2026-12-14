@@ -41,13 +41,29 @@ Gaming Store website / HDD-selling work. Keep it short — core only.
   pop-up is the main one now).
 - Bottom nav (5 tabs): Shop · Guides · My orders · Support (FB Messenger) · My Cart.
 
-## Orders backend
+## Orders backend — GATED FLOW (Dec 15, LIVE)
 - Orders run on a **separate** Google Apps Script (DOOFEN Orders), **NOT** the
-  live Dooftools payment server — keep them independent.
-- `ORDER_API` in hdd.html POSTs the order; customer gets an **order code**.
-- Tracking: customer types the code on hdd.html → status timeline
-  (NEW → CONFIRMED → PREPARING → DELIVERY → DELIVERED).
-- Controller app has an **ORDERS tab** + **FCM push** for new orders.
+  live Dooftools payment server — keep them independent. Project id
+  `1715JmDVls5UdDVUW9YgXE0g2qTBFXLmCjge3kTA74-d5aitw5eiMF4cj`; /exec deployment
+  id `AKfycbyXx_Gra7WT_9_bknv9_YaKczjGcXyiiqBfrDk4yflQYnvJK7f1XpAgKgsC0iXQ7sSxPQ`.
+- **Code is HELD until the owner approves** (buyer never sees it on submit):
+  - `hdd_submit` creates the row **status WAITING** and returns `{ok,ref:code}`
+    (ref = the order code; value is just a reference, not a secret).
+  - checkout.html shows a **"Waiting for confirmation"** screen — QR Ph image to
+    scan (QR orders) or a review message (COD) — and **polls `mode=track&code=ref`
+    every ~6s**. Reveals the order code only when status becomes **APPROVED**;
+    shows a declined screen on **REJECTED**.
+  - Order ref is saved on the device (`doofen_order_v1`); a **VIEW MY ORDER**
+    banner/button on checkout.html + hdd.html lets the buyer return to it.
+  - COD is gated the same as QR Ph (both wait for approve).
+- **Admin modes** (owner-only, `pw=ORDERS_ADMIN_KEY`): `admin_orders_list`,
+  `admin_orders_set` (code,status), `admin_orders_del`. Public: `track` (by code).
+- **DOOFEN Controller → ORDERS tab** (in `DOOFEN_Admin.html`, OTA via Drive):
+  WAITING orders show **✓ APPROVE** (→ APPROVED, releases code to buyer) + **✕
+  Reject** (→ REJECTED); after approve, a fulfilment status select
+  (Preparing → Out for delivery → Delivered). FCM push alerts on new orders.
+  Owner can also approve manually by setting the Status cell (col C) in the
+  DOOFEN Orders Sheet (Orders tab) to APPROVED/REJECTED.
 - Secrets (KEY, ADMIN_KEY, FCM_SA, SHEET_ID, webhooks, tokens) are **never** put
   in chat, URLs, or the public website repo. Owner pastes credentials himself.
 
