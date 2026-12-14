@@ -12,17 +12,19 @@
 <style>
 :root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--line:#6a3b88;--gold:#ffcf3a;--gold2:#ffe07a;--goldink:#241a00;--ease:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box}
-body{margin:0;padding-bottom:78px;min-height:100vh;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:18px;color:#f6e8fa;background:#170b2b}
+body{margin:0;padding-bottom:78px;min-height:100dvh;display:flex;flex-direction:column;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:18px;color:#f6e8fa;background:#170b2b}
 body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#1a0b3add,#2a0d3ee6 55%,#170b2bf2);z-index:-1}
 a{color:inherit;text-decoration:none}
 nav{position:sticky;top:0;z-index:5;background:#170b2bcc;backdrop-filter:blur(10px);border-bottom:1.5px solid #ff46c855}
 nav .wrap{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:14px;height:64px;padding:0 18px}
 nav img{width:42px;height:42px;object-fit:contain}
 nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.wrap2{max-width:860px;margin:0 auto;padding:16px 18px 10px}
+.wrap2{max-width:860px;width:100%;margin:0 auto;padding:16px 18px 10px;flex:1;display:flex;flex-direction:column}
 .back{display:inline-block;color:var(--cyan);font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:1px;margin-bottom:12px}
 .back:hover{color:var(--pink2)}
-.card{background:#1a0a2e99;border:1.5px solid var(--line);border-radius:18px;padding:20px 18px;box-shadow:0 14px 40px #0006}
+.card{background:#1a0a2e99;border:1.5px solid var(--line);border-radius:18px;padding:20px 18px;box-shadow:0 14px 40px #0006;flex:1;display:flex;flex-direction:column}
+.cart-top{flex:1}
+.cart-bottom{margin-top:auto}
 .cart-head{display:flex;align-items:center;gap:10px;margin:0 0 16px}
 .cart-head .chead-ic{font-size:24px}
 .cart-head h2{margin:0;font-family:Orbitron;font-weight:900;font-size:24px;letter-spacing:1px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -62,7 +64,7 @@ nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;bac
 .empty .ic{font-size:54px}
 .empty p{color:#cdb6e6;margin:14px 0 20px}
 /* bottom nav */
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:60px;display:flex;background:#140726f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1.5px solid var(--line);box-shadow:0 -8px 28px #0009}
+.bnav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;height:60px;display:flex;background:#140726f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1.5px solid var(--line);border-bottom:0;box-shadow:0 -8px 28px #0009}
 .bn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9b84b8;background:none;border:0;font-family:Orbitron,inherit;font-size:9.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;position:relative;transition:color .2s}
 .bn svg{width:22px;height:22px}
 .bn:hover{color:var(--pink2)}.bn.on{color:var(--cyan)}
@@ -112,7 +114,7 @@ function render(){
     c.innerHTML='<div class="empty"><div class="ic">🛒</div><p>Wala pang laman ang cart mo.<br>Pumili ng drive at mga games para magsimula.</p><a class="btn" href="hdd.html" style="max-width:280px;margin:0 auto">GO TO SHOP →</a></div>';
     return;
   }
-  var h='<div class="cart-head"><span class="chead-ic">🛒</span><h2>My Cart</h2></div>';
+  var h='<div class="cart-top"><div class="cart-head"><span class="chead-ic">🛒</span><h2>My Cart</h2></div>';
   h+='<div class="srow"><span class="ic">💽</span><div style="flex:1;min-width:0"><b>'+(CAP?esc(CAP.label)+' External HDD':'No drive yet')+'</b>'
     +'<div class="cd-links"><a href="hdd.html">Change drive</a> &middot; <a href="hdd.html">Change capacity</a></div></div>'
     +'<span class="cd-price">'+(CAP?money(CAP.price):'&#8369;0')+'</span></div>';
@@ -121,11 +123,11 @@ function render(){
   h+='<div class="rem"><span>'+(CAP?(overCap()?'<span class="over">Over by '+(u-cap)+' GB</span>':rem+' GB remaining'):'Pick a drive to see what fits')+'</span><span>'+(CAP?RESERVE_PCT+'% reserved':'')+'</span></div>';
   h+='<div class="shd"><span>'+picks.length+' games</span><a class="addmore" href="hdd.html">+ Add more games</a></div>';
   h+='<div class="slist">'+(picks.length?picks.map(function(g){return '<div class="si">'+esc(g.title)+' <span class="sg">'+g.gb+' GB</span><span class="x" onclick="removeGame(\''+g.id+'\')">&times;</span></div>';}).join(''):'<p style="color:#b79bd1;margin:6px 0">No games selected yet.</p>')+'</div>';
-  h+='<div class="cart-row"><span>Subtotal</span><b>'+(CAP?money(CAP.price):'&#8369;0')+'</b></div>';
+  h+='</div><div class="cart-bottom"><div class="cart-row"><span>Subtotal</span><b>'+(CAP?money(CAP.price):'&#8369;0')+'</b></div>';
   h+='<div class="cart-row sub"><span>Shipping</span><span>FREE via J&amp;T &middot; COD available</span></div>';
   h+='<button class="btn" onclick="goCheckout()"'+((CAP&&picks.length)?'':' disabled')+'>CHECKOUT &rarr;</button>';
   if(picks.length)h+='<div class="cart-clear" onclick="clearGames()">Clear selected games</div>';
-  h+='<div class="cart-chat">Questions before you buy? Chat with us: <a href="https://www.facebook.com/share/14yycw4Sgj9/" target="_blank" rel="noopener">Facebook</a></div>';
+  h+='<div class="cart-chat">Questions before you buy? Chat with us: <a href="https://www.facebook.com/share/14yycw4Sgj9/" target="_blank" rel="noopener">Facebook</a></div></div>';
   c.innerHTML=h;
 }
 render();
