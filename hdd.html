@@ -190,10 +190,31 @@ section{padding:18px 0}
 .co input,.co textarea{width:100%;padding:12px 14px;margin-bottom:8px;border-radius:12px;border:1px solid var(--line);background:#12041e;color:#fff;font:inherit;font-size:16px;outline:none;transition:border-color .2s}
 .co input:focus,.co textarea:focus{border-color:var(--pink2)}
 .co textarea{min-height:76px;resize:vertical}
-.co select{width:100%;padding:12px 36px 12px 14px;margin-bottom:8px;border-radius:12px;border:1px solid var(--line);background:#12041e;color:#fff;font:inherit;font-size:16px;outline:none;cursor:pointer;transition:border-color .2s;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23ff7ad9' stroke-width='2'><path d='M1 1l5 5 5-5'/></svg>");background-repeat:no-repeat;background-position:right 13px center}
-.co select:focus{border-color:var(--pink2)}
-.co select:disabled{opacity:.45;cursor:not-allowed}
-.co select option{background:#1a0a2e;color:#fff}
+.co select,.ap select{width:100%;padding:12px 36px 12px 14px;margin-bottom:4px;border-radius:12px;border:1px solid var(--line);background:#12041e;color:#fff;font:inherit;font-size:16px;outline:none;cursor:pointer;transition:border-color .2s;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23ff7ad9' stroke-width='2'><path d='M1 1l5 5 5-5'/></svg>");background-repeat:no-repeat;background-position:right 13px center}
+.co select:focus,.ap select:focus{border-color:var(--pink2)}
+.co select:disabled,.ap select:disabled{opacity:.45;cursor:not-allowed}
+.co select option,.ap select option{background:#1a0a2e;color:#fff}
+/* labeled fields (Shopee-style) */
+.fld{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #ffffff14;padding:13px 2px}
+.coInner .fld:first-of-type{border-top:0}
+.fld>label{display:block;font-family:Rajdhani;font-weight:600;font-size:13px;color:#b79bd1;margin:0 0 4px;letter-spacing:.3px}
+.fld input{width:100%;border:0;background:none;color:#fff;font:inherit;font-size:16px;padding:2px 0;outline:none;margin:0}
+.fld input::placeholder{color:#6f5a86}
+.phone{display:flex;align-items:center;gap:8px}
+.phone span{color:#e6d4f5;font-size:16px;font-weight:600}
+.addrpick{cursor:pointer}
+.fldrow{display:flex;align-items:center;gap:10px}
+.fldrow label{flex:1;margin:0}
+.addrpick .chev{color:#b79bd1;font-size:24px;line-height:1}
+.addrval{color:#fff;font-size:16px;margin-top:5px;line-height:1.45}
+.addrval .phd{color:#6f5a86}
+.apBg{position:fixed;inset:0;z-index:60;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.apBg.on{opacity:1;pointer-events:auto}
+.ap{position:fixed;z-index:61;left:50%;bottom:0;transform:translate(-50%,100%);width:min(520px,100vw);background:#1a0a2e;border-radius:18px 18px 0 0;box-shadow:0 -20px 60px #000c;transition:transform .32s var(--ease);max-height:88vh;overflow:auto}
+.ap.on{transform:translate(-50%,0)}
+.apInner{padding:20px 22px 26px}
+.apHead{display:flex;align-items:center;justify-content:space-between;font-family:Orbitron;font-weight:900;font-size:16px;letter-spacing:1px;margin-bottom:10px}
+.aplbl{display:block;font-family:Rajdhani;font-weight:600;font-size:13px;color:#b79bd1;margin:12px 0 4px}
 .coptabs{display:flex;gap:8px;margin-bottom:12px}
 .coptab{flex:1;font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:#12041e;color:#d9c1ea;cursor:pointer;transition:.2s}
 .coptab.on{border-color:#fff0c2;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--goldink)}
@@ -259,15 +280,15 @@ footer .fl a:hover{color:var(--pink2)}
       <div class="coship">FREE shipping nationwide via J&amp;T</div>
 
       <div class="colbl">DELIVERY DETAILS</div>
-      <input id="coName" maxlength="70" placeholder="Full name">
-      <input id="coPhone" maxlength="20" inputmode="tel" placeholder="Contact number (e.g. 0917 123 4567)">
-      <input id="coStreet" maxlength="90" placeholder="House no. &amp; street (type manually)">
-      <select id="coRegion" onchange="onRegion()"><option value="">Region…</option></select>
-      <select id="coProv" onchange="onProv()" disabled><option value="">Province…</option></select>
-      <select id="coCity" onchange="onCity()" disabled><option value="">City / Municipality…</option></select>
-      <select id="coBrgy" disabled><option value="">Barangay…</option></select>
-      <input id="coZip" maxlength="10" inputmode="numeric" placeholder="ZIP code (auto)">
-      <input id="coFb" maxlength="60" placeholder="Facebook name (so we can message you)">
+      <div class="fld"><label>Full Name</label><input id="coName" maxlength="70" placeholder="Your full name"></div>
+      <div class="fld"><label>Phone Number</label><div class="phone"><span>(+63)</span><input id="coPhone" maxlength="15" inputmode="tel" placeholder="9XX XXX XXXX"></div></div>
+      <button type="button" class="fld addrpick" onclick="openAddrPick()">
+        <div class="fldrow"><label>Region, Province, City, Barangay</label><span class="chev">&rsaquo;</span></div>
+        <div class="addrval" id="addrVal"><span class="phd">Tap to select your area</span></div>
+      </button>
+      <div class="fld"><label>Postal Code</label><input id="coZip" maxlength="10" inputmode="numeric" placeholder="Auto-filled"></div>
+      <div class="fld"><label>Street Name, Building, House No.</label><input id="coStreet" maxlength="90" placeholder="e.g. 264 Rizal St, Purok 2"></div>
+      <div class="fld"><label>Facebook Name</label><input id="coFb" maxlength="60" placeholder="So we can message you"></div>
 
       <div class="colbl">PAYMENT</div>
       <div class="coptabs">
@@ -297,6 +318,24 @@ footer .fl a:hover{color:var(--pink2)}
       <button class="cpy" type="button" onclick="copyCO(this)">COPY ORDER AGAIN</button>
       <a class="btn gold" style="width:100%;margin-top:10px" target="_blank" rel="noopener" href="https://www.facebook.com/share/14yycw4Sgj9/">OPEN OUR FACEBOOK PAGE</a>
     </div>
+  </div>
+</div>
+
+<!-- ADDRESS PICKER -->
+<div class="apBg" id="apBg" onclick="closeAddrPick()"></div>
+<div class="ap" id="ap">
+  <div class="apInner">
+    <div class="apHead"><span>SELECT ADDRESS</span><button type="button" class="coX" style="position:static" onclick="closeAddrPick()">&times;</button></div>
+    <label class="aplbl">Region</label>
+    <select id="coRegion" onchange="onRegion()"><option value="">Region…</option></select>
+    <label class="aplbl">Province</label>
+    <select id="coProv" onchange="onProv()" disabled><option value="">Province…</option></select>
+    <label class="aplbl">City / Municipality</label>
+    <select id="coCity" onchange="onCity()" disabled><option value="">City / Municipality…</option></select>
+    <label class="aplbl">Barangay</label>
+    <select id="coBrgy" disabled><option value="">Barangay…</option></select>
+    <div class="coerr" id="apErr"></div>
+    <button class="btn gold" style="width:100%;margin-top:6px" type="button" onclick="confirmAddr()">CONFIRM</button>
   </div>
 </div>
 
@@ -549,6 +588,14 @@ function onCity(){resetSel('coBrgy','Barangay…');
     (PHADDR.c[pc]||[]).some(function(c){if(c[0]===cv){zip=c[2];return true;}}); }
   $('coZip').value=zip||'';}
 function selText(id){var s=$(id);return s.value?s.options[s.selectedIndex].text:'';}
+function openAddrPick(){loadPH(); if(PHADDR && $('coRegion').options.length<=1)fillRegions(); $('apErr').textContent=''; $('apBg').classList.add('on'); $('ap').classList.add('on');}
+function closeAddrPick(){$('apBg').classList.remove('on'); $('ap').classList.remove('on');}
+function confirmAddr(){
+  if(!$('coRegion').value||!$('coProv').value||!$('coCity').value||!$('coBrgy').value){$('apErr').textContent='Please complete region down to barangay.';return;}
+  $('apErr').textContent='';
+  $('addrVal').innerHTML=esc(selText('coRegion'))+'<br>'+esc(selText('coProv'))+'<br>'+esc(selText('coCity'))+'<br>'+esc(selText('coBrgy'));
+  closeAddrPick();
+}
 
 function openCheckout(){
   if(!CAP||!pickedGames().length)return;
@@ -561,6 +608,7 @@ function openCheckout(){
   $('coForm').classList.remove('hide'); $('coDone').classList.add('hide'); $('coErr').textContent='';
   ['coName','coPhone','coStreet','coZip','coFb'].forEach(function(id){$(id).value='';});
   if(PHADDR)fillRegions(); resetSel('coProv','Province…'); resetSel('coCity','City / Municipality…'); resetSel('coBrgy','Barangay…');
+  $('addrVal').innerHTML='<span class="phd">Tap to select your area</span>'; closeAddrPick();
   $('agN').checked=false;
   $('coBg').classList.add('on'); $('co').classList.add('on'); document.body.style.overflow='hidden';
 }
@@ -585,7 +633,7 @@ function submitCheckout(){
   var lines=['DOOFEN — BUILD YOUR DRIVE ORDER','--------------------------------',
     'Drive: '+CAP.label+' External HDD','Price: '+money(CAP.price)+' (FREE shipping via J&T)',
     'Payment: '+pay,'Space: '+usedGB()+' GB / '+usableGB()+' GB','',
-    'CUSTOMER','Name: '+name,'Contact: '+ph,'Facebook: '+fbn,
+    'CUSTOMER','Name: '+name,'Contact: (+63) '+ph,'Facebook: '+fbn,
     'ADDRESS','  Street: '+st,'  Barangay: '+br,'  City/Municipality: '+ci,'  Province: '+pr,'  Region: '+region]
     .concat(zp?['  ZIP: '+zp]:[])
     .concat(['',picks.length+' GAMES:'])
