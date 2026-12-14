@@ -77,6 +77,20 @@ nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;bac
 .empty{text-align:center;padding:40px 10px}
 .empty .ic{font-size:54px}
 .empty p{color:#cdb6e6;margin:14px 0 20px}
+/* sticky checkout bar (always visible) */
+.cartbar{position:fixed;left:0;right:0;bottom:60px;z-index:42;display:none;background:#160c2bf6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -12px 28px -10px #000e;padding:11px 16px;padding-bottom:11px}
+.cartbar.on{display:block;animation:cbup .3s var(--ease)}
+@keyframes cbup{from{transform:translateY(16px);opacity:.4}to{transform:none;opacity:1}}
+.cartbar .cbin{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.cbtot{flex:1;min-width:0}
+.cbtot .cbl{color:#9b84b8;font-size:12px;font-weight:500}
+.cbtot .cbv{font-family:Poppins;font-weight:800;font-size:23px;letter-spacing:-.5px;color:#ffe07a;line-height:1.05}
+.cbtot .cbs{color:#8577a0;font-size:11.5px}
+.cbbtn{flex:none;border:0;border-radius:14px;padding:15px 30px;font-family:Poppins;font-weight:700;font-size:16px;color:var(--goldink);cursor:pointer;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 12px 26px -8px #ffcf3a88,0 4px 0 #c89418,0 1px 0 #fff7d6 inset;transition:transform .13s var(--pop)}
+.cbbtn:hover{transform:translateY(-1px)}.cbbtn:active{transform:translateY(2px)}
+.cbbtn:disabled{opacity:.5;box-shadow:none;cursor:not-allowed}
+body.hasbar{padding-bottom:150px}
 /* bottom nav */
 .bnav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;height:60px;display:flex;background:#140726f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1.5px solid var(--line);border-bottom:0;box-shadow:0 -8px 28px #0009}
 .bn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9b84b8;background:none;border:0;font-family:Orbitron,inherit;font-size:9.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;position:relative;transition:color .2s}
@@ -93,6 +107,13 @@ nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;bac
 
 <div class="wrap2">
   <div class="card" id="cartCard"></div>
+</div>
+
+<div class="cartbar" id="cartBar">
+  <div class="cbin">
+    <div class="cbtot"><div class="cbl">Total</div><div class="cbv" id="cbTotal">&#8369;0</div><div class="cbs">FREE via J&amp;T &middot; COD available</div></div>
+    <button class="cbbtn" id="cbCheckout" onclick="goCheckout()">CHECKOUT &rarr;</button>
+  </div>
 </div>
 
 <nav class="bnav" id="bnav">
@@ -125,6 +146,7 @@ function render(){
   var c=$('cartCard');
   if(!CAP && !picks.length){
     c.innerHTML='<div class="empty"><div class="ic">🛒</div><p>Wala pang laman ang cart mo.<br>Pumili ng drive at mga games para magsimula.</p><a class="btn" href="hdd.html" style="max-width:280px;margin:0 auto">GO TO SHOP →</a></div>';
+    updateBar(0);
     return;
   }
   var h='<div class="cart-top"><div class="cart-head"><span class="chead-ic">🛒</span><h2>My Cart</h2></div>';
@@ -140,12 +162,16 @@ function render(){
       var cov=chain.length?'<img loading="lazy" alt="'+esc(g.title)+'" src="'+chain[0]+'" data-chain="'+esc(JSON.stringify(chain))+'" data-i="0" onerror="nextCover(this)">':'<div class="ph">'+esc(g.title)+'</div>';
       return '<div class="si"><div class="sthumb">'+cov+'</div><div class="sinfo"><div class="sname">'+esc(g.title)+'</div><div class="sg">'+g.gb+' GB</div></div><span class="x" onclick="removeGame(\''+g.id+'\')">&times;</span></div>';
     }).join(''):'<p style="color:#b79bd1;margin:6px 0">No games selected yet.</p>')+'</div>';
-  h+='</div><div class="cart-bottom"><div class="cart-row"><span>Subtotal</span><b>'+(CAP?money(CAP.price):'&#8369;0')+'</b></div>';
-  h+='<div class="cart-row sub"><span>Shipping</span><span>FREE via J&amp;T &middot; COD available</span></div>';
-  h+='<button class="btn" onclick="goCheckout()"'+((CAP&&picks.length)?'':' disabled')+'>CHECKOUT &rarr;</button>';
+  h+='</div>';
   if(picks.length)h+='<div class="cart-clear" onclick="clearGames()">Clear selected games</div>';
-  h+='<div class="cart-chat">Questions before you buy? Chat with us: <a href="https://www.facebook.com/share/14yycw4Sgj9/" target="_blank" rel="noopener">Facebook</a></div></div>';
+  h+='<div class="cart-chat">Questions before you buy? Chat with us: <a href="https://www.facebook.com/share/14yycw4Sgj9/" target="_blank" rel="noopener">Facebook</a></div>';
   c.innerHTML=h;
+  updateBar(picks.length);
+}
+function updateBar(n){
+  var show=!!(CAP&&n), bar=$('cartBar');
+  if(bar){ bar.classList.toggle('on',show); $('cbTotal').innerHTML=CAP?money(CAP.price):'&#8369;0'; var b=$('cbCheckout'); if(b)b.disabled=!show; }
+  document.body.classList.toggle('hasbar',show);
 }
 render();
 </script>
