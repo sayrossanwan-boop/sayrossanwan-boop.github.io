@@ -317,89 +317,76 @@ footer .fl a:hover{color:var(--pink2)}
 .trk-step.now:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px #ffcf3a}
 .trk-cancel{text-align:center;color:#ff9a9a;font-weight:700;padding:16px;border:1px solid #ff787855;border-radius:12px;background:#2a0606}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-/* ===== PC Checker pop-up ===== */
-.pc-ov{position:fixed;inset:0;z-index:120;display:none;align-items:flex-start;justify-content:center;padding:18px 14px;background:#0a0416cc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto}
+/* ===== PC Checker pop-up (clean) ===== */
+.pc-ov{position:fixed;inset:0;z-index:120;display:none;align-items:flex-start;justify-content:center;padding:20px 14px;background:#0c0718d9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:auto}
 .pc-ov.on{display:flex;animation:pcfade .3s ease}
 @keyframes pcfade{from{opacity:0}to{opacity:1}}
-.pc-modal{position:relative;width:100%;max-width:540px;margin:auto;background:#1b0b2f;border:1.5px solid var(--pink);border-radius:22px;overflow:hidden;animation:pcpop .42s var(--pop);
-  box-shadow:0 2px 0 #ffffff14 inset, 0 1px 0 #ffffff26, 0 10px 18px #0007, 0 34px 60px -14px #000f, 0 0 46px #ff46c84d, 0 44px 90px -30px #ff46c866}
-@keyframes pcpop{from{opacity:0;transform:translateY(30px) scale(.95)}to{opacity:1;transform:none}}
-.pc-head{position:relative;padding:20px 18px 14px;text-align:center;border-bottom:1px solid #ffffff14;background:linear-gradient(180deg,#300e4e,#1b0b2f);box-shadow:0 6px 18px -6px #0008}
-.pc-head h2{font-family:Orbitron;font-weight:900;font-size:clamp(22px,6vw,30px);letter-spacing:2px;margin:2px 0 6px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px #ff46c866)}
-.pc-head p{font-size:15px;color:#e3cdf2;margin:0;max-width:440px;margin-inline:auto}
-.pc-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:11px;border:1px solid #ff8a9c;background:linear-gradient(180deg,#ff2d46,#d10d28);color:#fff;cursor:pointer;display:grid;place-items:center;
-  box-shadow:0 6px 16px #ff1f3d8c,0 2px 5px #0009,0 1px 0 #ffffff40 inset;transition:transform .15s var(--pop),box-shadow .2s}
-.pc-x:hover{transform:scale(1.08)}.pc-x:active{transform:scale(.9)}
-.pc-x svg{width:17px;height:17px}
-.pc-body{padding:16px 16px 18px;max-height:64vh;overflow:auto}
-.pc-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:480px){.pc-g2{grid-template-columns:1fr}}
-.pc-fld{display:flex;flex-direction:column;gap:6px}
-.pc-fld label{font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;color:#c9b0de;display:flex;align-items:center;gap:7px}
-.pc-fld .ic{width:17px;height:17px;color:var(--cyan)}
-.pc-fld input{width:100%;background:#12041e;border:1.5px solid var(--line);border-radius:12px;color:#fff;font:inherit;font-size:16px;padding:12px;outline:none;box-shadow:0 2px 6px #00000055 inset;transition:border-color .2s,box-shadow .2s}
-.pc-fld input:focus{border-color:var(--pink2);box-shadow:0 0 14px #ff46c833,0 2px 6px #00000055 inset}
-.pc-fld .hint{font-size:12.5px;color:#9b84b8}
+.pc-modal{position:relative;width:100%;max-width:500px;margin:auto;background:#1a1130;border:1px solid #ffffff1f;border-radius:22px;overflow:hidden;animation:pcpop .4s var(--pop);box-shadow:0 1px 0 #ffffff14 inset,0 20px 50px -18px #000e,0 40px 80px -40px #0009}
+@keyframes pcpop{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.pc-head{position:relative;padding:26px 22px 18px;text-align:center}
+.pc-badge{width:52px;height:52px;margin:0 auto 12px;border-radius:15px;display:grid;place-items:center;background:#4fd8ff14;border:1px solid #4fd8ff30;box-shadow:0 8px 20px -8px #4fd8ff40}
+.pc-badge svg{width:26px;height:26px;color:var(--cyan)}
+.pc-head h2{font-family:Orbitron;font-weight:700;font-size:20px;letter-spacing:1.5px;margin:0 0 6px;color:#fff}
+.pc-head p{font-size:14.5px;color:#a394bd;margin:0;max-width:370px;margin-inline:auto;line-height:1.4}
+.pc-x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:10px;border:1px solid #ffffff1f;background:#ffffff08;color:#a394bd;cursor:pointer;display:grid;place-items:center;transition:.18s}
+.pc-x:hover{background:#ff5a6e1a;border-color:#ff5a6e55;color:#ff9aa6}
+.pc-x svg{width:16px;height:16px}
+.pc-body{padding:4px 20px 22px}
+.pc-hr{height:1px;background:#ffffff12;margin:0 0 18px}
+.pc-g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:470px){.pc-g2{grid-template-columns:1fr}}
+.pc-fld{display:flex;flex-direction:column;gap:7px}
+.pc-fld.full{grid-column:1/-1}
+.pc-fld label{font-family:Orbitron;font-weight:700;font-size:10px;letter-spacing:1.2px;color:#8577a0;text-transform:uppercase}
+.pc-inp,.pc-ddb{width:100%;background:#120a20;border:1px solid #ffffff1f;border-radius:13px;color:#f3ecf9;font:inherit;font-size:16px;padding:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.pc-inp::placeholder{color:#6f6388}
+.pc-inp:focus{border-color:#4fd8ff66;box-shadow:0 0 0 3px #4fd8ff1f}
 .pc-dd{position:relative}
-.pc-ddb{width:100%;display:flex;align-items:center;gap:10px;background:#12041e;border:1.5px solid var(--line);border-radius:12px;color:#fff;font:inherit;font-size:16px;padding:12px;cursor:pointer;text-align:left;box-shadow:0 2px 6px #00000055 inset;transition:border-color .2s,box-shadow .2s}
-.pc-ddb:hover{border-color:var(--pink2)}
-.pc-dd.open .pc-ddb{border-color:var(--pink2);box-shadow:0 0 14px #ff46c833}
-.pc-ddb .lab{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d9c1ea}
-.pc-ddb.has .lab{color:#fff}
-.pc-ddb .chev{width:16px;height:16px;color:var(--cyan);transition:transform .25s var(--ease)}
+.pc-ddb{display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left}
+.pc-ddb:hover{border-color:#ffffff33}
+.pc-dd.open .pc-ddb{border-color:#4fd8ff66;box-shadow:0 0 0 3px #4fd8ff1f}
+.pc-ddb .lab{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#7a6e95}
+.pc-ddb.has .lab{color:#f3ecf9}
+.pc-ddb .chev{width:15px;height:15px;color:#a394bd;transition:transform .25s var(--ease)}
 .pc-dd.open .pc-ddb .chev{transform:rotate(180deg)}
-.pc-panel{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);max-height:280px;overflow:auto;background:#160826;border:1.5px solid var(--pink2);border-radius:14px;box-shadow:0 18px 44px #000d,0 0 24px #ff46c83a;padding:6px;display:none}
-.pc-dd.open .pc-panel{display:block;animation:pcdd .2s var(--ease)}
-@keyframes pcdd{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.pc-grp{font-family:Orbitron;font-weight:900;font-size:9.5px;letter-spacing:1.5px;color:var(--cyan);padding:9px 10px 4px;text-transform:uppercase;opacity:.9}
-.pc-opt{padding:10px 12px;border-radius:9px;color:#e8d6f5;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background .15s,color .15s}
-.pc-opt:hover{background:linear-gradient(90deg,#ff46c8,#8e1f6e);color:#fff}
-.pc-opt.sel{background:#2a1540;color:var(--pink2);font-weight:600}
-.pc-opt .vr{font-family:Orbitron;font-weight:700;font-size:10px;color:#9b84b8}
-.pc-opt:hover .vr{color:#ffd9f1}
-.pc-go{margin-top:16px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:Orbitron;font-weight:900;font-size:15px;letter-spacing:1px;padding:16px 20px;border-radius:14px;border:1.5px solid #fff0c2;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--goldink);cursor:pointer;
-  box-shadow:0 10px 22px -6px #ffcf3a99,0 4px 0 #b9860f,0 6px 14px #0007,0 1px 0 #fff7d6 inset;transition:transform .12s var(--pop),box-shadow .2s}
-.pc-go:hover{transform:translateY(-2px);box-shadow:0 14px 28px -6px #ffcf3aaa,0 6px 0 #b9860f,0 10px 18px #0008,0 1px 0 #fff7d6 inset}
-.pc-go:active{transform:translateY(2px);box-shadow:0 4px 10px -4px #ffcf3a99,0 1px 0 #b9860f,0 1px 0 #fff7d6 inset}
-.pc-go svg{width:20px;height:20px}
-.pc-skip{display:block;width:100%;margin-top:10px;background:none;border:0;color:#9b84b8;font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:1px;cursor:pointer;padding:8px}
-.pc-skip:hover{color:var(--pink2)}
-.pc-err{display:none;margin-top:12px;background:#3a0e14;border:1px solid #7a2530;border-radius:12px;padding:11px 14px;font-size:14px;color:#ffb3bd}
-.pc-sum{display:none;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 2px}
-.pc-sum.on{display:flex}
-.pc-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;font-family:Orbitron;font-weight:900;font-size:12px;letter-spacing:.5px;border:1.5px solid;box-shadow:0 4px 10px #0006}
-.pc-chip.ok{color:var(--ok);background:var(--okd);border-color:#2a7f4a}
-.pc-chip.warn{color:var(--warn);background:var(--warnd);border-color:#7a6410}
-.pc-chip.bad{color:var(--bad);background:var(--badd);border-color:#7a2530}
-.pc-chip b{font-size:15px}
-.pc-spec{display:none;text-align:center;color:#c9b0de;font-size:13px;margin:8px 0 0}
-.pc-spec span{color:#f6e8fa;font-weight:600}
-.pc-rf{display:none;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px}
-.pc-rf.on{display:flex}
-.pc-rfb{font-family:Orbitron;font-weight:700;font-size:10.5px;letter-spacing:1px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#12041e;color:#d9c1ea;cursor:pointer;transition:transform .2s var(--pop),border-color .2s,background .2s,color .2s}
-.pc-rfb:hover{transform:translateY(-1px);border-color:var(--pink2)}
-.pc-rfb.on{border-color:var(--pink2);background:linear-gradient(180deg,#ff46c8,#d81e98);color:#fff}
-.pc-list{display:flex;flex-direction:column;gap:9px;margin-top:8px}
-.pc-row{display:flex;align-items:center;gap:11px;background:#160826;border:1.5px solid #2c1646;border-radius:14px;padding:9px 11px 9px 9px;box-shadow:0 10px 22px #0000007a,0 2px 5px #0008}
-.pc-row.ok{border-left:4px solid var(--ok)}.pc-row.warn{border-left:4px solid var(--warn)}.pc-row.bad{border-left:4px solid var(--bad)}
-.pc-th{position:relative;width:44px;height:60px;border-radius:8px;overflow:hidden;background:linear-gradient(145deg,#2a1540,#140a22);flex:none;box-shadow:0 4px 10px #0007}
-.pc-th img{width:100%;height:100%;object-fit:cover;display:block}
-.pc-th .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px;font-family:Orbitron;font-weight:700;font-size:7px;color:#c9b0de;line-height:1.1}
-.pc-mid{flex:1;min-width:0}
-.pc-mid .t{font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:.3px;color:#fff;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pc-mid .rsn{font-size:12.5px;color:#b79bd1;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pc-mid .gb{font-size:11.5px;color:#8f77ad}
-.pc-tag{flex:none;font-family:Orbitron;font-weight:900;font-size:10.5px;letter-spacing:.3px;padding:5px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 8px #0006}
-.pc-tag.ok{color:var(--ok);background:var(--okd)}.pc-tag.warn{color:var(--warn);background:var(--warnd)}.pc-tag.bad{color:var(--bad);background:var(--badd)}
-.pc-note{display:none;background:#241a3a;border:1px dashed var(--line);border-radius:12px;padding:10px 13px;margin:14px 0 0;font-size:13px;color:#c9b0de}
-.pc-note b{color:#ffe9a8}
+.pc-panel{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 8px);max-height:260px;overflow:auto;background:#1c1234;border:1px solid #ffffff1f;border-radius:14px;box-shadow:0 20px 44px -16px #000e;padding:6px;display:none}
+.pc-dd.open .pc-panel{display:block;animation:pcdd .18s var(--ease)}
+@keyframes pcdd{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.pc-grp{font-family:Orbitron;font-weight:700;font-size:9px;letter-spacing:1.4px;color:#8577a0;padding:10px 11px 5px;text-transform:uppercase}
+.pc-opt{padding:11px 12px;border-radius:10px;color:#d8cceb;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background .13s,color .13s}
+.pc-opt:hover{background:#ffffff0e;color:#fff}
+.pc-opt.sel{background:#4fd8ff14;color:var(--cyan)}
+.pc-opt .vr{font-family:Orbitron;font-weight:700;font-size:10px;color:#8577a0}
+.pc-go{margin-top:18px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:1px;padding:16px 20px;border-radius:14px;border:0;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--goldink);cursor:pointer;box-shadow:0 10px 22px -8px #ffcf3a80,0 2px 0 #c89418;transition:transform .14s var(--pop),box-shadow .2s}
+.pc-go:hover{transform:translateY(-1px);box-shadow:0 14px 26px -8px #ffcf3a90,0 2px 0 #c89418}
+.pc-go:active{transform:translateY(1px)}
+.pc-go svg{width:19px;height:19px}
+.pc-skip{display:block;width:100%;margin-top:12px;background:none;border:0;color:#8577a0;font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;cursor:pointer;padding:8px;transition:color .2s}
+.pc-skip:hover{color:var(--cyan)}
+.pc-err{display:none;margin-top:12px;background:#2e1116;border:1px solid #ff5a6e3a;border-radius:12px;padding:11px 14px;font-size:14px;color:#ff9aa6}
+/* verdict badge on game cards */
+.vbadge{position:absolute;left:7px;bottom:7px;z-index:3;display:inline-flex;align-items:center;gap:5px;font-family:Orbitron;font-weight:900;font-size:9px;letter-spacing:.3px;padding:4px 8px;border-radius:999px;box-shadow:0 3px 9px #0009}
+.vbadge .vdot{width:6px;height:6px;border-radius:50%;background:#ffffff99}
+.vbadge.ok{background:#17b45e;color:#fff}
+.vbadge.playable{background:#2f9bd6;color:#fff}
+.vbadge.laggy{background:#e3a318;color:#241a00}
+.vbadge.bad{background:#d8384a;color:#fff}
+/* results bar in shop */
+.pcbar{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#4fd8ff0d;border:1px solid #4fd8ff2b}
+.pcbar.on{display:flex}
+.pcbar .ttl{font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:.5px;color:#cdebff;display:flex;align-items:center;gap:8px}
+.pcbar .ttl svg{width:16px;height:16px;color:var(--cyan);flex:none}
+.pcbar .leg{display:flex;gap:11px;flex-wrap:wrap;font-family:Orbitron;font-weight:700;font-size:9.5px;letter-spacing:.3px;color:#b9a9d4}
+.pcbar .leg i{display:inline-flex;align-items:center;gap:5px;font-style:normal}
+.pcbar .leg i b{width:8px;height:8px;border-radius:50%;display:inline-block}
+.pcbar .act{margin-left:auto;display:flex;gap:8px}
+.pcbar .act button{font-family:Orbitron;font-weight:700;font-size:10px;letter-spacing:.5px;padding:8px 12px;border-radius:999px;cursor:pointer;border:1px solid #ffffff22;background:#ffffff0a;color:#e4d8f2;transition:filter .2s}
+.pcbar .act .chg{border-color:#4fd8ff55;color:#9fe6ff}
+.pcbar .act button:hover{filter:brightness(1.25)}
 /* re-open FAB */
-.pc-fab{position:fixed;right:14px;bottom:72px;z-index:45;display:flex;align-items:center;gap:8px;padding:11px 15px 11px 13px;border-radius:999px;border:1.5px solid var(--cyan);
-  background:linear-gradient(180deg,#1a3850,#160826);color:#dff4ff;font-family:Orbitron;font-weight:900;font-size:11px;letter-spacing:.5px;cursor:pointer;
-  box-shadow:0 10px 24px -6px #000d,0 4px 0 #0e2535,0 0 20px #4fd8ff44,0 1px 0 #ffffff22 inset;transition:transform .14s var(--pop),box-shadow .2s}
-.pc-fab:hover{transform:translateY(-2px);box-shadow:0 14px 30px -6px #000d,0 6px 0 #0e2535,0 0 26px #4fd8ff66,0 1px 0 #ffffff22 inset}
-.pc-fab:active{transform:translateY(2px);box-shadow:0 4px 12px -4px #000d,0 1px 0 #0e2535}
-.pc-fab svg{width:20px;height:20px;color:var(--cyan)}
+.pc-fab{position:fixed;right:14px;bottom:72px;z-index:45;display:flex;align-items:center;gap:8px;padding:11px 15px 11px 13px;border-radius:999px;border:1px solid #4fd8ff40;background:#171026f0;color:#dff4ff;font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:.5px;cursor:pointer;box-shadow:0 12px 26px -10px #000e,0 2px 0 #0e2535;transition:transform .14s var(--pop);backdrop-filter:blur(6px)}
+.pc-fab:hover{transform:translateY(-2px)}
+.pc-fab svg{width:19px;height:19px;color:var(--cyan)}
 </style>
 </head>
 <body>
@@ -426,6 +413,12 @@ footer .fl a:hover{color:var(--pink2)}
       <button class="btn gold sm" onclick="fillDrive()">&#10022; Fill my drive</button>
     </div>
     <div class="filters" id="filters"></div>
+    <div class="pcbar" id="pcBar">
+      <span class="ttl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>For your PC:</span>
+      <span class="ttl" id="pcBarSpec" style="color:#fff"></span>
+      <span class="leg"><i><b style="background:#17b45e"></b>Smooth</i><i><b style="background:#2f9bd6"></b>Playable</i><i><b style="background:#e3a318"></b>Laggy</i><i><b style="background:#d8384a"></b>Won't run</i></span>
+      <span class="act"><button class="chg" id="pcBarChange" type="button">Change</button><button id="pcBarClear" type="button">Clear</button></span>
+    </div>
     <div class="games" id="gamesGrid"></div>
   </section>
 </div>
@@ -595,7 +588,7 @@ function renderGames(){
       ? '<img loading="lazy" alt="'+esc(g.title)+'" src="'+chain[0]+'" data-chain="'+esc(JSON.stringify(chain))+'" data-i="0" onerror="nextCover(this)">'
       : '<div class="ph">'+esc(g.title)+'</div>';
     return '<div class="g'+(inc?' in':'')+'" id="card_'+g.id+'">'
-      + '<div class="cover">'+cov+(g.genre?'<span class="plbadge">'+esc(g.genre)+'</span>':'')+'<button class="rmx" type="button" aria-label="Remove" onclick="toggle(\''+g.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+      + '<div class="cover">'+cov+((window.PC_ON&&window.PC_VERDICT&&window.PC_VERDICT[g.id])?'<span class="vbadge '+window.PC_VERDICT[g.id].v+'"><span class="vdot"></span>'+window.PC_VERDICT[g.id].tag+'</span>':'')+(g.genre?'<span class="plbadge">'+esc(g.genre)+'</span>':'')+'<button class="rmx" type="button" aria-label="Remove" onclick="toggle(\''+g.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
       + '<div class="body"><h4>'+esc(g.title)+'</h4><div class="sz">'+g.gb+' GB</div>'
       + '<button class="'+(inc?'rm':'')+'" onclick="toggle(\''+g.id+'\')">'+(inc?'&#10003; ADDED':'+ ADD')+'</button></div></div>';
   }).join('');
@@ -870,106 +863,75 @@ if(location.hash==='#checkout')setTimeout(function(){try{if(CAP)openCheckout();}
 </script>
 
 <!-- PC Checker re-open button -->
-<button class="pc-fab" id="pcFab" type="button" aria-label="Open PC Checker">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>PC Checker
-</button>
+<button class="pc-fab" id="pcFab" type="button" aria-label="Open PC Checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>PC Checker</button>
 
 <!-- PC Checker pop-up -->
 <div class="pc-ov" id="pcOv">
   <div class="pc-modal">
     <div class="pc-head">
-      <button class="pc-x" id="pcX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <h2>🖥️ PC CHECKER</h2>
-      <p>Type your PC specs and we'll check if each game runs — <b>Smooth</b>, <b>Playable</b> or <b>Won't run</b>.</p>
+      <button class="pc-x" id="pcX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="pc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+      <h2>PC CHECKER</h2>
+      <p>Pick your specs and see which games run smooth, playable, laggy, or won't run.</p>
     </div>
     <div class="pc-body">
+      <div class="pc-hr"></div>
       <div class="pc-g2">
-        <div class="pc-fld" style="grid-column:1/-1">
-          <label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>GPU / Graphics card</label>
-          <div class="pc-dd" id="pcDD">
-            <button class="pc-ddb" id="pcDDb" type="button"><span class="lab" id="pcLab">— Select your GPU —</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="pc-panel" id="pcPanel"></div>
-          </div>
-          <span class="hint">No dedicated GPU (laptop)? Pick "Integrated".</span>
-        </div>
-        <div class="pc-fld">
-          <label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>CPU / Processor</label>
-          <input id="pcCpu" type="text" placeholder="e.g. Ryzen 5 5600, i5-12400" autocomplete="off">
-          <span class="hint">Type your processor.</span>
-        </div>
-        <div class="pc-fld">
-          <label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 7v10M10 7v10M14 7v10M18 7v10"/></svg>RAM (GB)</label>
-          <input id="pcRam" type="number" inputmode="numeric" min="2" max="256" placeholder="e.g. 16">
-          <span class="hint">How much RAM you have.</span>
-        </div>
-        <div class="pc-fld">
-          <label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M9 16h6"/></svg>Free Storage (GB)</label>
-          <input id="pcSto" type="number" inputmode="numeric" min="1" max="20000" placeholder="e.g. 240">
-          <span class="hint">Free space on your drive.</span>
-        </div>
+        <div class="pc-fld full"><label>Graphics card (GPU)</label><div class="pc-dd" id="pcGpuDD"><button class="pc-ddb" id="pcGpuBtn" type="button"><span class="lab" id="pcGpuLab">Select your GPU</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button><div class="pc-panel" id="pcGpuPanel"></div></div></div>
+        <div class="pc-fld full"><label>Processor (CPU)</label><div class="pc-dd" id="pcCpuDD"><button class="pc-ddb" id="pcCpuBtn" type="button"><span class="lab" id="pcCpuLab">Select your CPU</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button><div class="pc-panel" id="pcCpuPanel"></div></div></div>
+        <div class="pc-fld"><label>RAM (GB)</label><input class="pc-inp" id="pcRam" type="number" inputmode="numeric" min="2" max="256" placeholder="e.g. 16"></div>
+        <div class="pc-fld"><label>Free storage (GB)</label><input class="pc-inp" id="pcSto" type="number" inputmode="numeric" min="1" max="20000" placeholder="e.g. 240"></div>
       </div>
       <button class="pc-go" id="pcGo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 6"/></svg>CHECK ALL GAMES</button>
       <div class="pc-err" id="pcErr"></div>
-      <button class="pc-skip" id="pcSkip" type="button">Maybe later — browse games &rarr;</button>
-      <div class="pc-sum" id="pcSum"></div>
-      <div class="pc-spec" id="pcSpec"></div>
-      <div class="pc-rf" id="pcRf">
-        <button class="pc-rfb on" data-f="all" type="button">All</button>
-        <button class="pc-rfb" data-f="ok" type="button">✅ Smooth</button>
-        <button class="pc-rfb" data-f="warn" type="button">🟡 Playable</button>
-        <button class="pc-rfb" data-f="bad" type="button">🔴 Won't run</button>
-      </div>
-      <div class="pc-list" id="pcList"></div>
-      <div class="pc-note" id="pcNote"><b>Note:</b> GTA VI uses the store's given specs (no official minimum yet). Other games are <b>estimated</b> from install size and genre, so real results may vary slightly. Use as a guide, not a guarantee.</div>
+      <button class="pc-skip" id="pcSkip" type="button">Maybe later &mdash; browse games</button>
     </div>
   </div>
 </div>
 
 <script>
 (function(){
-var PC_GROUPS=[
- ["NVIDIA GeForce RTX 50",[["RTX 5090",32,700],["RTX 5080",16,540],["RTX 5070 Ti",16,430],["RTX 5070",12,360],["RTX 5060 Ti",16,260],["RTX 5060",8,220]]],
- ["NVIDIA GeForce RTX 40",[["RTX 4090",24,560],["RTX 4080 / Super",16,440],["RTX 4070 Ti / Super",12,330],["RTX 4070 / Super",12,290],["RTX 4060 Ti",8,225],["RTX 4060",8,190],["RTX 4050 (laptop)",6,150]]],
- ["NVIDIA GeForce RTX 30",[["RTX 3090 / Ti",24,360],["RTX 3080 / Ti",10,330],["RTX 3070 / Ti",8,245],["RTX 3060 Ti",8,210],["RTX 3060",12,170],["RTX 3050",8,120]]],
- ["NVIDIA GeForce RTX 20",[["RTX 2080 / Super / Ti",8,260],["RTX 2070 / Super",8,200],["RTX 2060 Super",8,170],["RTX 2060",6,150]]],
- ["NVIDIA GeForce GTX 16",[["GTX 1660 Ti / Super",6,120],["GTX 1660",6,110],["GTX 1650 Super",4,95],["GTX 1650",4,72]]],
- ["NVIDIA GeForce GTX 10",[["GTX 1080 Ti",11,175],["GTX 1080",8,150],["GTX 1070 / Ti",8,130],["GTX 1060 6GB",6,88],["GTX 1060 3GB",3,80],["GTX 1050 Ti",4,58],["GTX 1050",2,48]]],
- ["AMD Radeon RX 9000 / 7000",[["RX 9070 XT",16,420],["RX 9070",16,360],["RX 7900 XTX",24,470],["RX 7900 XT",20,400],["RX 7800 XT",16,340],["RX 7700 XT",12,290],["RX 7600",8,180]]],
- ["AMD Radeon RX 6000",[["RX 6900 XT",16,360],["RX 6800 XT",16,330],["RX 6800",16,300],["RX 6700 XT",12,240],["RX 6650 XT",8,200],["RX 6600 XT",8,190],["RX 6600",8,160],["RX 6500 XT",4,90]]],
- ["AMD Radeon RX 500 / 5000",[["RX 5700 XT",8,205],["RX 5600 XT",6,155],["RX 5500 XT",8,110],["RX 590",8,100],["RX 580",8,90],["RX 570",4,78]]],
+function g(id){return document.getElementById(id);}
+var GPU_GROUPS=[
+ ["GeForce RTX 50",[["RTX 5090",32,700],["RTX 5080",16,540],["RTX 5070 Ti",16,430],["RTX 5070",12,360],["RTX 5060 Ti",16,260],["RTX 5060",8,220]]],
+ ["GeForce RTX 40",[["RTX 4090",24,560],["RTX 4080 / Super",16,440],["RTX 4070 Ti / Super",12,330],["RTX 4070 / Super",12,290],["RTX 4060 Ti",8,225],["RTX 4060",8,190],["RTX 4050 (laptop)",6,150]]],
+ ["GeForce RTX 30",[["RTX 3090 / Ti",24,360],["RTX 3080 / Ti",10,330],["RTX 3070 / Ti",8,245],["RTX 3060 Ti",8,210],["RTX 3060",12,170],["RTX 3050",8,120]]],
+ ["GeForce RTX 20",[["RTX 2080 / Super / Ti",8,260],["RTX 2070 / Super",8,200],["RTX 2060 Super",8,170],["RTX 2060",6,150]]],
+ ["GeForce GTX 16",[["GTX 1660 Ti / Super",6,120],["GTX 1660",6,110],["GTX 1650 Super",4,95],["GTX 1650",4,72]]],
+ ["GeForce GTX 10",[["GTX 1080 Ti",11,175],["GTX 1080",8,150],["GTX 1070 / Ti",8,130],["GTX 1060 6GB",6,88],["GTX 1060 3GB",3,80],["GTX 1050 Ti",4,58],["GTX 1050",2,48]]],
+ ["Radeon RX 9000 / 7000",[["RX 9070 XT",16,420],["RX 9070",16,360],["RX 7900 XTX",24,470],["RX 7900 XT",20,400],["RX 7800 XT",16,340],["RX 7700 XT",12,290],["RX 7600",8,180]]],
+ ["Radeon RX 6000",[["RX 6900 XT",16,360],["RX 6800 XT",16,330],["RX 6800",16,300],["RX 6700 XT",12,240],["RX 6650 XT",8,200],["RX 6600 XT",8,190],["RX 6600",8,160],["RX 6500 XT",4,90]]],
+ ["Radeon RX 500 / 5000",[["RX 5700 XT",8,205],["RX 5600 XT",6,155],["RX 5500 XT",8,110],["RX 590",8,100],["RX 580",8,90],["RX 570",4,78]]],
  ["Intel Arc",[["Arc B580",12,210],["Arc A770",16,190],["Arc A750",8,170],["Arc A580",8,150],["Arc A380",6,80]]],
- ["Integrated (no dedicated GPU)",[["AMD Radeon 780M (iGPU)",4,110],["AMD Radeon 680M (iGPU)",4,85],["Intel Iris Xe (iGPU)",2,45],["AMD Vega 8 (iGPU)",2,40],["Intel UHD / HD (iGPU)",1,15]]],
+ ["Integrated (laptop, no GPU)",[["Radeon 780M",4,110],["Radeon 680M",4,85],["Intel Iris Xe",2,45],["AMD Vega 8",2,40],["Intel UHD / HD",1,15]]],
  ["Not sure",[["Not sure / not listed",0,-1]]]
 ];
-var PCSEL={value:'',score:0,vram:0};
-function g(id){return document.getElementById(id);}
-var panel=g('pcPanel');
-PC_GROUPS.forEach(function(grp){
-  var h=document.createElement('div');h.className='pc-grp';h.textContent=grp[0];panel.appendChild(h);
-  grp[1].forEach(function(it){
-    var o=document.createElement('div');o.className='pc-opt';
-    o.innerHTML='<span>'+it[0]+'</span>'+(it[1]>0?'<span class="vr">'+it[1]+'GB</span>':'');
-    o.addEventListener('click',function(){
-      PCSEL={value:it[0],score:it[2],vram:it[1]};
-      g('pcLab').textContent=it[0];g('pcDDb').classList.add('has');
-      [].forEach.call(panel.querySelectorAll('.pc-opt'),function(x){x.classList.toggle('sel',x===o);});
-      g('pcDD').classList.remove('open');
+var CPU_GROUPS=[
+ ["Intel Core Ultra",[["Core Ultra 9",24],["Core Ultra 7",16],["Core Ultra 5",12]]],
+ ["Intel Core",[["Core i9",20],["Core i7",16],["Core i5",12],["Core i3",8]]],
+ ["Intel entry",[["Pentium / Celeron",4]]],
+ ["AMD Ryzen",[["Ryzen 9",20],["Ryzen 7",16],["Ryzen 5",12],["Ryzen 3",8]]],
+ ["AMD entry",[["Athlon",4]]],
+ ["Other",[["Not sure / older CPU",0]]]
+];
+var SEL_GPU={value:'',score:0,vram:0},SEL_CPU={value:'',threads:0};
+function buildDD(panelId,btnId,labId,ddId,groups,onPick,showVram){
+  var panel=g(panelId);
+  groups.forEach(function(grp){
+    var h=document.createElement('div');h.className='pc-grp';h.textContent=grp[0];panel.appendChild(h);
+    grp[1].forEach(function(it){
+      var o=document.createElement('div');o.className='pc-opt';
+      o.innerHTML='<span>'+it[0]+'</span>'+(showVram&&it[1]>0?'<span class="vr">'+it[1]+'GB</span>':'');
+      o.addEventListener('click',function(){onPick(it);g(labId).textContent=it[0];g(btnId).classList.add('has');[].forEach.call(panel.querySelectorAll('.pc-opt'),function(x){x.classList.toggle('sel',x===o);});g(ddId).classList.remove('open');});
+      panel.appendChild(o);
     });
-    panel.appendChild(o);
   });
-});
-g('pcDDb').addEventListener('click',function(e){e.stopPropagation();g('pcDD').classList.toggle('open');});
-document.addEventListener('click',function(e){if(!g('pcDD').contains(e.target))g('pcDD').classList.remove('open');});
+  g(btnId).addEventListener('click',function(e){e.stopPropagation();document.querySelectorAll('.pc-dd.open').forEach(function(d){if(d.id!==ddId)d.classList.remove('open');});g(ddId).classList.toggle('open');});
+}
+buildDD('pcGpuPanel','pcGpuBtn','pcGpuLab','pcGpuDD',GPU_GROUPS,function(it){SEL_GPU={value:it[0],score:it[2],vram:it[1]};},true);
+buildDD('pcCpuPanel','pcCpuBtn','pcCpuLab','pcCpuDD',CPU_GROUPS,function(it){SEL_CPU={value:it[0],threads:it[1]};},false);
+document.addEventListener('click',function(e){document.querySelectorAll('.pc-dd').forEach(function(d){if(!d.contains(e.target))d.classList.remove('open');});});
 
-function parseCPU(s){s=(s||'').toLowerCase().trim();if(!s)return{threads:0,known:false};
-  var m=s.match(/(\d{1,2})\s*(?:t|thread|threads)\b/);if(m)return{threads:+m[1],known:true};
-  m=s.match(/(\d{1,2})\s*(?:c|core|cores)\b/);if(m)return{threads:+m[1]*2,known:true};
-  if(/i9|ryzen\s*9|ultra\s*9|threadripper/.test(s))return{threads:16,known:true,fuzzy:true};
-  if(/i7|ryzen\s*7|ultra\s*7/.test(s))return{threads:12,known:true,fuzzy:true};
-  if(/i5|ryzen\s*5|ultra\s*5/.test(s))return{threads:12,known:true,fuzzy:true};
-  if(/i3|ryzen\s*3/.test(s))return{threads:6,known:true,fuzzy:true};
-  if(/pentium|celeron|athlon/.test(s))return{threads:2,known:true,fuzzy:true};
-  return{threads:0,known:false};}
 function reqFor(gm){
   if(/grand theft auto vi/i.test(gm.title))return{smooth:190,min:150,vram:6,ram:16,threads:10};
   var gb=gm.gb,heavy=/Open World|RPG|Shooter/i.test(gm.genre),light=/Indie/i.test(gm.genre);
@@ -978,49 +940,48 @@ function reqFor(gm){
 }
 function evaluate(gm,sp){
   var req=reqFor(gm);
-  if(sp.sto>0&&sp.sto<gm.gb)return{v:'bad',tag:"Won't fit",rsn:'Not enough storage — needs ~'+gm.gb+' GB, you have '+sp.sto+' GB'};
-  var reasons=[],level='ok';function worse(l){if(l==='bad')level='bad';else if(l==='warn'&&level!=='bad')level='warn';}
-  if(sp.gScore>0){if(sp.gScore<req.min){worse('bad');reasons.push('GPU too weak');}else if(sp.gScore<req.smooth){worse('warn');reasons.push('GPU — may need lower settings');}}
-  if(sp.gVram>0){var hf=req.vram>=6?(sp.gVram<req.vram-1):(sp.gVram<req.vram-2);if(hf){worse('bad');reasons.push('VRAM low ('+req.vram+'GB rec)');}else if(sp.gVram<req.vram){worse('warn');reasons.push('VRAM tight — low textures');}}
-  if(sp.ram>0){if(sp.ram<req.ram-4){worse('bad');reasons.push('RAM low ('+req.ram+'GB rec)');}else if(sp.ram<req.ram){worse('warn');reasons.push('RAM tight ('+req.ram+'GB rec)');}}
-  if(sp.cpu.known){if(sp.cpu.threads<req.threads-2){worse('bad');reasons.push('CPU short on cores');}else if(sp.cpu.threads<req.threads){worse('warn');reasons.push('CPU just enough');}}
-  var tag=level==='ok'?'Smooth':level==='warn'?'Playable':"Won't run";
-  var rsn=level==='ok'?'Runs great — should be smooth 👌':level==='warn'?'Playable but may lag — '+reasons.slice(0,2).join(', '):(reasons.slice(0,2).join(', ')||"Will struggle to run");
-  return{v:level,tag:tag,rsn:rsn};
+  if(sp.sto>0&&sp.sto<gm.gb)return{v:'bad',tag:"WON'T FIT"};
+  var sev=0;function bump(s){if(s>sev)sev=s;}
+  if(sp.gScore>0){if(sp.gScore>=req.smooth){}else if(sp.gScore>=(req.smooth+req.min)/2)bump(1);else if(sp.gScore>=req.min)bump(2);else bump(3);}
+  if(sp.gVram>0){if(sp.gVram>=req.vram){}else if(sp.gVram>=req.vram-1)bump(1);else bump(req.vram>=6?3:2);}
+  if(sp.ram>0){if(sp.ram>=req.ram){}else if(sp.ram>=req.ram-4)bump(1);else bump(3);}
+  if(sp.threads>0){if(sp.threads>=req.threads){}else if(sp.threads>=req.threads-2)bump(1);else bump(2);}
+  return [{v:'ok',tag:'SMOOTH'},{v:'playable',tag:'PLAYABLE'},{v:'laggy',tag:'LAGGY'},{v:'bad',tag:"WON'T RUN"}][sev];
 }
-var PC_LAST=[],pcFilt='all';
-function cover(gm){var chain=gm.img?[gm.img].concat(coverChain(gm.steam)):coverChain(gm.steam);if(!chain.length)return'<div class="ph">'+esc(gm.title)+'</div>';return'<img loading="lazy" alt="'+esc(gm.title)+'" src="'+chain[0]+'" data-chain=\''+JSON.stringify(chain)+'\' data-i="0" onerror="nextCover(this)">';}
-function ord(v){return v==='bad'?2:v==='warn'?1:0;}
-function pcRender(){var list=g('pcList');var rows=PC_LAST.filter(function(r){return pcFilt==='all'||r.res.v===pcFilt;});
-  if(!rows.length){list.innerHTML='<div class="pc-note" style="display:block">No games in this category.</div>';return;}
-  list.innerHTML=rows.map(function(r){var gm=r.g,res=r.res;return'<div class="pc-row '+res.v+'"><div class="pc-th">'+cover(gm)+'</div><div class="pc-mid"><div class="t">'+esc(gm.title)+'</div><div class="rsn">'+esc(res.rsn)+'</div><div class="gb">'+gm.gb+' GB • '+esc(gm.genre)+'</div></div><span class="pc-tag '+res.v+'">'+(res.v==='ok'?'✅ ':res.v==='warn'?'🟡 ':'🔴 ')+res.tag+'</span></div>';}).join('');}
-function pcRun(){
-  var ram=+g('pcRam').value||0,sto=+g('pcSto').value||0,cpu=parseCPU(g('pcCpu').value);var err=g('pcErr');err.style.display='none';
-  if(!PCSEL.value){err.textContent='⚠️ Please select a GPU first.';err.style.display='block';return;}
-  if(!ram){err.textContent='⚠️ Enter your RAM (GB).';err.style.display='block';return;}
-  if(!sto){err.textContent='⚠️ Enter your free storage (GB).';err.style.display='block';return;}
-  var unknown=PCSEL.score<0;var sp={gScore:unknown?0:PCSEL.score,gVram:PCSEL.vram,ram:ram,sto:sto,cpu:cpu};
-  PC_LAST=GAMES.map(function(gm){return{g:gm,res:evaluate(gm,sp)};});
-  PC_LAST.sort(function(a,b){return ord(a.res.v)-ord(b.res.v)||a.g.title.localeCompare(b.g.title);});
-  var ok=PC_LAST.filter(r=>r.res.v==='ok').length,w=PC_LAST.filter(r=>r.res.v==='warn').length,b=PC_LAST.filter(r=>r.res.v==='bad').length;
-  g('pcSum').className='pc-sum on';g('pcSum').innerHTML='<span class="pc-chip ok"><b>'+ok+'</b> ✅ Smooth</span><span class="pc-chip warn"><b>'+w+'</b> 🟡 Playable</span><span class="pc-chip bad"><b>'+b+'</b> 🔴 Won\'t run</span>';
-  var cpuTxt=cpu.known?(g('pcCpu').value.trim()+(cpu.fuzzy?' (est.)':'')):'unknown';
-  g('pcSpec').style.display='block';g('pcSpec').innerHTML='Specs: <span>'+esc(PCSEL.value)+'</span> • <span>'+esc(cpuTxt)+'</span> • <span>'+ram+'GB RAM</span> • <span>'+sto+'GB free</span>'+(unknown?' — <span style="color:#ffb3bd">GPU can\'t be scored, judged by storage/RAM only</span>':'');
-  g('pcRf').className='pc-rf on';g('pcNote').style.display='block';pcFilt='all';
-  [].forEach.call(document.querySelectorAll('.pc-rfb'),function(x){x.classList.toggle('on',x.dataset.f==='all');});
-  pcRender();g('pcSum').scrollIntoView({behavior:'smooth',block:'nearest'});
-  try{localStorage.setItem('doofen_pc_v1',JSON.stringify({gpu:PCSEL.value,cpu:g('pcCpu').value,ram:ram,sto:sto}));}catch(e){}
-}
-g('pcGo').addEventListener('click',pcRun);
-[].forEach.call(document.querySelectorAll('.pc-rfb'),function(btn){btn.addEventListener('click',function(){pcFilt=btn.dataset.f;[].forEach.call(document.querySelectorAll('.pc-rfb'),function(x){x.classList.toggle('on',x===btn);});pcRender();});});
 function openPC(){g('pcOv').classList.add('on');document.body.style.overflow='hidden';}
 function closePC(){g('pcOv').classList.remove('on');document.body.style.overflow='';}
 g('pcX').addEventListener('click',closePC);
 g('pcSkip').addEventListener('click',closePC);
 g('pcFab').addEventListener('click',openPC);
 g('pcOv').addEventListener('click',function(e){if(e.target===g('pcOv'))closePC();});
+
+function runCheck(){
+  var ram=+g('pcRam').value||0,sto=+g('pcSto').value||0;var err=g('pcErr');err.style.display='none';
+  if(!SEL_GPU.value){err.textContent='Please select a GPU first.';err.style.display='block';return;}
+  if(!SEL_CPU.value){err.textContent='Please select a CPU.';err.style.display='block';return;}
+  if(!ram){err.textContent='Enter your RAM (GB).';err.style.display='block';return;}
+  if(!sto){err.textContent='Enter your free storage (GB).';err.style.display='block';return;}
+  var ug=SEL_GPU.score<0;var sp={gScore:ug?0:SEL_GPU.score,gVram:SEL_GPU.vram,ram:ram,sto:sto,threads:SEL_CPU.threads};
+  var map={};GAMES.forEach(function(gm){map[gm.id]=evaluate(gm,sp);});
+  window.PC_VERDICT=map;window.PC_ON=true;
+  window.PC_SPEC=SEL_GPU.value+' · '+SEL_CPU.value+' · '+ram+'GB · '+sto+'GB free';
+  try{localStorage.setItem('doofen_pc_v1',JSON.stringify({gpu:SEL_GPU.value,cpu:SEL_CPU.value,ram:ram,sto:sto}));}catch(e){}
+  closePC();
+  var bar=g('pcBar');if(bar){bar.classList.add('on');g('pcBarSpec').textContent=window.PC_SPEC;}
+  if(typeof renderGames==='function')renderGames();
+  var sec=g('gamesSec');if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+}
+g('pcGo').addEventListener('click',runCheck);
+// results bar buttons
+(function(){var c=g('pcBarClear');if(c)c.addEventListener('click',function(){window.PC_ON=false;g('pcBar').classList.remove('on');if(typeof renderGames==='function')renderGames();});
+var ch=g('pcBarChange');if(ch)ch.addEventListener('click',openPC);})();
+
 // restore last specs
-try{var s=JSON.parse(localStorage.getItem('doofen_pc_v1')||'null');if(s){var found=PC_GROUPS.some(function(grp){return grp[1].some(function(it){if(it[0]===s.gpu){PCSEL={value:it[0],score:it[2],vram:it[1]};return true;}return false;});});if(found){g('pcLab').textContent=s.gpu;g('pcDDb').classList.add('has');[].forEach.call(panel.querySelectorAll('.pc-opt'),function(x){if(x.querySelector('span').textContent===s.gpu)x.classList.add('sel');});}g('pcCpu').value=s.cpu||'';if(s.ram)g('pcRam').value=s.ram;if(s.sto)g('pcSto').value=s.sto;}}catch(e){}
+try{var s=JSON.parse(localStorage.getItem('doofen_pc_v1')||'null');if(s){
+  GPU_GROUPS.some(function(grp){return grp[1].some(function(it){if(it[0]===s.gpu){SEL_GPU={value:it[0],score:it[2],vram:it[1]};g('pcGpuLab').textContent=it[0];g('pcGpuBtn').classList.add('has');[].forEach.call(g('pcGpuPanel').querySelectorAll('.pc-opt'),function(x){if(x.querySelector('span').textContent===s.gpu)x.classList.add('sel');});return true;}return false;});});
+  CPU_GROUPS.some(function(grp){return grp[1].some(function(it){if(it[0]===s.cpu){SEL_CPU={value:it[0],threads:it[1]};g('pcCpuLab').textContent=it[0];g('pcCpuBtn').classList.add('has');[].forEach.call(g('pcCpuPanel').querySelectorAll('.pc-opt'),function(x){if(x.querySelector('span').textContent===s.cpu)x.classList.add('sel');});return true;}return false;});});
+  if(s.ram)g('pcRam').value=s.ram;if(s.sto)g('pcSto').value=s.sto;
+}}catch(e){}
 // auto pop-up ONCE per visit (session)
 try{if(!sessionStorage.getItem('doofen_pc_seen')){sessionStorage.setItem('doofen_pc_seen','1');setTimeout(openPC,650);}}catch(e){setTimeout(openPC,650);}
 })();
