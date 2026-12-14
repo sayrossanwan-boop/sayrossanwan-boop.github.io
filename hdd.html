@@ -95,7 +95,9 @@ section{padding:18px 0}
 .search:focus-within{border-color:var(--pink2);box-shadow:0 0 16px #ff46c833}
 .search input{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:16px;padding:12px 0;outline:none}
 .search svg{width:18px;height:18px;color:#b79bd1;flex:none}
-.filters{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.filters{display:flex;gap:7px;margin-bottom:14px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.filters::-webkit-scrollbar{display:none}
+.filt{flex:0 0 auto}
 .filt{font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#12041e;color:#d9c1ea;cursor:pointer;transition:transform .2s var(--pop),border-color .2s,background .3s,color .2s}
 .filt:hover{transform:translateY(-1px);border-color:var(--pink2)}
 .filt.on{border-color:var(--pink2);background:linear-gradient(180deg,#ff46c8,#d81e98);color:#fff}
@@ -365,12 +367,13 @@ footer .fl a:hover{color:var(--pink2)}
 .pc-skip:hover{color:var(--cyan)}
 .pc-err{display:none;margin-top:12px;background:#2e1116;border:1px solid #ff5a6e3a;border-radius:12px;padding:11px 14px;font-size:14px;color:#ff9aa6}
 /* verdict badge on game cards */
-.vbadge{position:absolute;left:7px;bottom:7px;z-index:3;display:inline-flex;align-items:center;gap:5px;font-family:Orbitron;font-weight:900;font-size:9px;letter-spacing:.3px;padding:4px 8px;border-radius:999px;box-shadow:0 3px 9px #0009}
-.vbadge .vdot{width:6px;height:6px;border-radius:50%;background:#ffffff99}
-.vbadge.ok{background:#17b45e;color:#fff}
-.vbadge.playable{background:#2f9bd6;color:#fff}
-.vbadge.laggy{background:#e3a318;color:#241a00}
-.vbadge.bad{background:#d8384a;color:#fff}
+.vbadge{position:absolute;left:7px;bottom:7px;z-index:3;display:inline-flex;align-items:center;gap:5px;font-family:Orbitron;font-weight:900;font-size:9px;letter-spacing:.3px;padding:5px 9px;border-radius:999px;
+  box-shadow:0 2px 0 rgba(0,0,0,.42), 0 5px 12px -2px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.35) inset}
+.vbadge .vdot{width:6px;height:6px;border-radius:50%;background:#ffffffcc;box-shadow:0 0 5px #ffffff88}
+.vbadge.ok{background:linear-gradient(180deg,#2ad178,#149b50);color:#fff;text-shadow:0 1px 1px #0005}
+.vbadge.playable{background:linear-gradient(180deg,#45b2ea,#2384c0);color:#fff;text-shadow:0 1px 1px #0005}
+.vbadge.laggy{background:linear-gradient(180deg,#ffcf3a,#dd9512);color:#241a00}
+.vbadge.bad{background:linear-gradient(180deg,#ff5668,#c92a3c);color:#fff;text-shadow:0 1px 1px #0005}
 /* results bar in shop */
 .pcbar{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#4fd8ff0d;border:1px solid #4fd8ff2b}
 .pcbar.on{display:flex}
@@ -907,12 +910,18 @@ var GPU_GROUPS=[
  ["Not sure",[["Not sure / not listed",0,-1]]]
 ];
 var CPU_GROUPS=[
- ["Intel Core Ultra",[["Core Ultra 9",24],["Core Ultra 7",16],["Core Ultra 5",12]]],
- ["Intel Core",[["Core i9",20],["Core i7",16],["Core i5",12],["Core i3",8]]],
- ["Intel entry",[["Pentium / Celeron",4]]],
- ["AMD Ryzen",[["Ryzen 9",20],["Ryzen 7",16],["Ryzen 5",12],["Ryzen 3",8]]],
- ["AMD entry",[["Athlon",4]]],
- ["Other",[["Not sure / older CPU",0]]]
+ ["Intel Core Ultra (2024-2025)",[["Core Ultra 9 285K",24],["Core Ultra 7 265K",20],["Core Ultra 5 245K",14],["Core Ultra 9 185H",16],["Core Ultra 7 155H",16],["Core Ultra 5 125H",14]]],
+ ["Intel Core 14th / 13th gen",[["Core i9-14900K",32],["Core i7-14700K",28],["Core i5-14600K",20],["Core i5-14400",16],["Core i9-13900K",32],["Core i7-13700K",24],["Core i5-13600K",20],["Core i5-13400",16]]],
+ ["Intel Core 12th gen",[["Core i9-12900K",24],["Core i7-12700K",20],["Core i5-12600K",16],["Core i5-12400",12],["Core i3-12100",8]]],
+ ["Intel Core 10th / 11th gen",[["Core i9-11900K",16],["Core i7-11700",16],["Core i5-11400",12],["Core i7-10700",16],["Core i5-10400",12],["Core i3-10100",8]]],
+ ["Intel Core 7th-9th gen",[["Core i7-9700",8],["Core i5-9400",6],["Core i7-8700",12],["Core i5-8400",6],["Core i7-7700",8],["Core i5-7400",4]]],
+ ["Intel Core 4th-6th gen",[["Core i7-6700",8],["Core i5-6500",4],["Core i7-4790",8],["Core i5-4460",4]]],
+ ["Intel entry",[["Pentium Gold",4],["Celeron",2]]],
+ ["AMD Ryzen 9000 / 7000",[["Ryzen 9 9950X",32],["Ryzen 9 9900X",24],["Ryzen 7 9800X3D",16],["Ryzen 7 9700X",16],["Ryzen 5 9600X",12],["Ryzen 9 7950X",32],["Ryzen 9 7900X",24],["Ryzen 7 7800X3D",16],["Ryzen 7 7700",16],["Ryzen 5 7600",12]]],
+ ["AMD Ryzen 5000",[["Ryzen 9 5950X",32],["Ryzen 9 5900X",24],["Ryzen 7 5800X3D",16],["Ryzen 7 5800X",16],["Ryzen 7 5700X",16],["Ryzen 5 5600X",12],["Ryzen 5 5600",12],["Ryzen 5 5600G",12],["Ryzen 5 5500",12],["Ryzen 3 5300G",8]]],
+ ["AMD Ryzen 3000 / 2000",[["Ryzen 9 3900X",24],["Ryzen 7 3700X",16],["Ryzen 5 3600",12],["Ryzen 5 3600X",12],["Ryzen 5 3400G",8],["Ryzen 3 3100",8],["Ryzen 3 3300X",8],["Ryzen 7 2700",16],["Ryzen 5 2600",12],["Ryzen 5 1600",12],["Ryzen 3 1200",4]]],
+ ["AMD entry",[["Athlon 3000G",4]]],
+ ["Not sure (pick by tier)",[["Intel Core i9 / Ryzen 9",20],["Intel Core i7 / Ryzen 7",16],["Intel Core i5 / Ryzen 5",12],["Intel Core i3 / Ryzen 3",8],["Pentium / Celeron / Athlon",4],["Not sure / older CPU",0]]]
 ];
 var SEL_GPU={value:'',score:0,vram:0},SEL_CPU={value:'',threads:0};
 function buildDD(panelId,btnId,labId,ddId,groups,onPick,showVram){
