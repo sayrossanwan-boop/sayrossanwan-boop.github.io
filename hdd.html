@@ -15,7 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--ink:#12041e;--card:#1e0830cc;--line:#6a3b88;--green:#4dffb0}
+:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--ink:#12041e;--card:#1e0830cc;--line:#6a3b88;--green:#4dffb0;
+  --ease:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.56,.64,1)}
 @font-face{font-family:Orbitron;font-weight:700;src:url(Orbitron-Bold.woff)}
 @font-face{font-family:Orbitron;font-weight:900;src:url(Orbitron-Black.woff)}
 @font-face{font-family:Rajdhani;font-weight:500;src:url(Rajdhani-Medium.woff)}
@@ -26,11 +27,12 @@ body{margin:0;padding-bottom:88px;font-family:Rajdhani,'Segoe UI',system-ui,sans
   background:#170b2b url(img/bg.jpg) center/cover fixed;line-height:1.45}
 body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#1a0b3add,#2a0d3ee6 55%,#170b2bf2);z-index:-1}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
 /* nav */
 nav{position:sticky;top:0;z-index:5;background:#170b2bcc;backdrop-filter:blur(10px);border-bottom:1.5px solid #ff46c855}
 nav .wrap{max-width:1140px;display:flex;align-items:center;gap:14px;height:64px}
-nav img{width:42px;height:42px;object-fit:contain}
+nav img{width:42px;height:42px;object-fit:contain;transition:transform .3s var(--pop)}
+nav a:hover img{transform:rotate(-6deg) scale(1.08)}
 nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 nav .links{margin-left:auto;display:flex;gap:22px;font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:1px}
 nav .links a{opacity:.85;transition:opacity .2s,color .2s}
@@ -38,169 +40,156 @@ nav .links a:hover{opacity:1;color:var(--pink2)}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:1px;
   padding:14px 24px;border-radius:14px;border:1.5px solid var(--pink2);background:#1e0830;color:#fff;cursor:pointer;
-  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,filter .2s}
+  transition:transform .25s var(--pop),box-shadow .25s var(--ease),filter .2s,background .2s}
 .btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 24px #ff46c866}
-.btn:active{transform:scale(.95)}
+.btn:active{transform:scale(.94)}
 .btn.main{background:linear-gradient(180deg,#ff46c8,#d81e98);border-color:#ff9be6;box-shadow:0 0 22px #ff46c877}
 .btn.green{background:linear-gradient(180deg,#2ee59a,#18b877);border-color:#8dffd0;color:#062018;box-shadow:0 0 22px #4dffb066}
 .btn[disabled]{opacity:.5;pointer-events:none}
 .btn.sm{padding:10px 16px;font-size:12px}
 /* hero */
-.hero{padding:44px 0 6px;text-align:center}
-h1{font-family:Orbitron;font-weight:900;font-size:clamp(30px,6vw,54px);letter-spacing:3px;margin:8px 0 10px;
+.hero{padding:42px 0 10px;text-align:center}
+h1{font-family:Orbitron;font-weight:900;font-size:clamp(30px,6vw,52px);letter-spacing:3px;margin:8px 0 10px;
   background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 14px #ff46c855)}
-.hero p{font-size:19px;color:#e3cdf2;max-width:620px;margin:0 auto 14px}
+.hero p{font-size:18px;color:#e3cdf2;max-width:620px;margin:0 auto 14px}
 .shipbar{display:inline-flex;align-items:center;gap:10px;margin-top:4px;padding:9px 18px;border-radius:999px;
   border:1.5px solid var(--green);background:#0f2a22cc;color:#c9ffe6;font-weight:600;font-size:15px;box-shadow:0 0 22px #4dffb033}
 .shipbar svg{width:18px;height:18px;color:var(--green)}
-/* stepper */
-.steps{display:flex;gap:8px;margin:26px 0 18px;flex-wrap:wrap}
-.step{flex:1;min-width:140px;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:#1e0830aa;color:#c9b0de;font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:1px;transition:.2s}
-.step .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#12041e;border:1.5px solid var(--line);font-size:13px;flex:none}
-.step.on{border-color:var(--cyan);color:#fff;box-shadow:0 0 16px #4fd8ff33}
-.step.on .n{background:var(--cyan);color:#062018;border-color:var(--cyan)}
-.step.done{border-color:var(--green);color:#cfe}
-.step.done .n{background:var(--green);color:#062018;border-color:var(--green)}
-.step.done .n:after{content:"\2713"}
-.step.done .n span{display:none}
-/* content */
-.content{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:24px;min-height:300px;margin-bottom:24px}
-.content h2{font-family:Orbitron;font-weight:900;font-size:24px;letter-spacing:1px;margin:0 0 4px;text-align:center}
-.content .sub{text-align:center;color:#c9b0de;margin:0 0 22px;font-size:16px}
-.back{color:var(--cyan);font-size:15px;cursor:pointer;display:inline-block;margin-bottom:12px}
-.back:hover{color:var(--pink2)}
-/* capacity cards */
-.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.cap{position:relative;border:1.5px solid var(--line);border-radius:16px;background:#12091ccc;padding:20px 18px;cursor:pointer;text-align:center;transition:.18s}
-.cap:hover{transform:translateY(-3px);border-color:var(--pink2)}
-.cap.sel{border-color:var(--pink);box-shadow:0 0 22px #ff46c855;background:linear-gradient(180deg,#ff46c81a,#12091ccc)}
-.cap .sz{font-family:Orbitron;font-weight:900;font-size:26px;color:#fff}
-.cap .pr{font-family:Orbitron;font-weight:900;font-size:20px;color:var(--pink2);margin:8px 0 6px}
-.cap .fit{color:#c9b0de;font-size:14px}
-.cap .pop{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 12px;border-radius:999px;font:900 10px Orbitron;letter-spacing:1.5px;color:#062018;background:linear-gradient(180deg,#8dffd0,#2ee59a);box-shadow:0 0 14px #4dffb099}
+/* section */
+section{padding:18px 0}
+.shead{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
+.shead .num{font-family:Orbitron;font-weight:900;font-size:13px;letter-spacing:1px;color:#062018;background:linear-gradient(180deg,var(--cyan),#2bb6e0);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+.shead h2{font-family:Orbitron;font-weight:900;font-size:22px;letter-spacing:1px;margin:0}
+.shead .hint{margin-left:auto;color:#c9b0de;font-size:14px}
+/* reveal on load */
+.reveal{opacity:0;transform:translateY(14px);animation:rise .6s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+/* capacity cards (compact, top) */
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cap{position:relative;border:1.5px solid var(--line);border-radius:14px;background:#12091ccc;padding:16px 14px;cursor:pointer;text-align:center;
+  transition:transform .25s var(--pop),border-color .2s,box-shadow .25s,background .3s}
+.cap:hover{transform:translateY(-4px);border-color:var(--pink2)}
+.cap.sel{border-color:var(--pink);box-shadow:0 0 24px #ff46c866;background:linear-gradient(180deg,#ff46c822,#12091ccc)}
+.cap .sz{font-family:Orbitron;font-weight:900;font-size:22px;color:#fff}
+.cap .pr{font-family:Orbitron;font-weight:900;font-size:17px;color:var(--pink2);margin:6px 0 4px}
+.cap .fit{color:#c9b0de;font-size:13px}
+.cap .pop{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 11px;border-radius:999px;font:900 9px Orbitron;letter-spacing:1.5px;color:#062018;background:linear-gradient(180deg,#8dffd0,#2ee59a);box-shadow:0 0 14px #4dffb099}
+.cap .chk{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--pink);display:grid;place-items:center;opacity:0;transform:scale(.4);transition:.25s var(--pop)}
+.cap .chk:after{content:"\2713";color:#fff;font-size:12px;font-weight:900}
+.cap.sel .chk{opacity:1;transform:scale(1)}
 /* games toolbar */
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.search{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;background:#12041e;border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
+.search{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;background:#12041e;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--pink2);box-shadow:0 0 16px #ff46c833}
 .search input{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:16px;padding:12px 0;outline:none}
 .search svg{width:18px;height:18px;color:#b79bd1;flex:none}
 .filters{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-.filt{font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#12041e;color:#d9c1ea;cursor:pointer;transition:.15s}
+.filt{font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#12041e;color:#d9c1ea;cursor:pointer;transition:transform .2s var(--pop),border-color .2s,background .3s,color .2s}
+.filt:hover{transform:translateY(-1px);border-color:var(--pink2)}
 .filt.on{border-color:var(--pink2);background:linear-gradient(180deg,#ff46c8,#d81e98);color:#fff}
 /* games grid */
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.g{border:1.5px solid var(--line);border-radius:14px;background:#12091ccc;padding:14px;display:flex;flex-direction:column;transition:.15s}
-.g.in{border-color:var(--green);box-shadow:0 0 16px #4dffb033}
+.g{border:1.5px solid var(--line);border-radius:14px;background:#12091ccc;padding:14px;display:flex;flex-direction:column;
+  transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.g:hover{transform:translateY(-3px);border-color:var(--pink2)}
+.g.in{border-color:var(--green);box-shadow:0 0 18px #4dffb03a}
+.g.pulse{animation:cardpop .4s var(--pop)}
+@keyframes cardpop{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
 .g .pl{font-family:Orbitron;font-weight:700;font-size:9px;letter-spacing:1.5px;color:var(--cyan);margin-bottom:6px}
 .g h4{font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;margin:0 0 4px;line-height:1.25}
 .g .sz{color:#b79bd1;font-size:14px;margin-bottom:10px}
-.g button{margin-top:auto;width:100%;padding:10px;border-radius:10px;font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;cursor:pointer;border:1.5px solid var(--green);background:linear-gradient(180deg,#2ee59a,#18b877);color:#062018;transition:.15s}
+.g button{margin-top:auto;width:100%;padding:10px;border-radius:10px;font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;cursor:pointer;border:1.5px solid var(--green);background:linear-gradient(180deg,#2ee59a,#18b877);color:#062018;
+  transition:transform .2s var(--pop),filter .2s,background .25s,border-color .25s,color .2s}
+.g button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.g button:active{transform:scale(.93)}
 .g button.rm{background:#2a0a1a;border-color:#ff6b8a;color:#ffd3dd}
-.g button:hover{filter:brightness(1.1)}
-.empty{text-align:center;color:#b79bd1;padding:40px 10px}
-/* review */
-.rev .cline{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.rev .cline .ic{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#2a0d3e,#3a1560);display:grid;place-items:center;font-size:22px;flex:none}
-.rev .cline b{font-family:Orbitron;font-weight:700;font-size:15px;letter-spacing:.5px;display:block}
-.rev .cline span{color:#c9b0de;font-size:15px}
-.rev .sline{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #6a3b8833;font-size:16px}
-.rev .sline .sg{margin-left:auto;color:#b79bd1;font-size:14px}
-.rev .sline .x{cursor:pointer;color:#ff8fa8;font-weight:900;padding:0 6px}
-.note{margin:16px 0 0;padding:14px 16px;border-radius:14px;border:1.5px dashed var(--pink2);background:#ff46c80d;color:#e6d4f5;font-size:15px;line-height:1.5}
-.note b{color:var(--pink2)}
-.summary{background:#12041e;border:1.5px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;color:#f1e6fa;line-height:1.5;margin:14px 0 10px;max-height:260px;overflow:auto}
-.cpy{display:block;width:100%;font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:1px;padding:12px;border-radius:12px;border:1.5px solid var(--pink2);background:#1e0830;color:#fff;cursor:pointer}
-/* ===== FIXED BOTTOM DOCK + SHEET ===== */
-.shbg{position:fixed;inset:0;z-index:38;background:#000a;opacity:0;pointer-events:none;transition:opacity .2s}
+.empty{text-align:center;color:#b79bd1;padding:40px 10px;grid-column:1/-1}
+/* ===== DOCK + SHEET ===== */
+.shbg{position:fixed;inset:0;z-index:38;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
 .shbg.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:66px;z-index:39;background:#160826;border-top:1.5px solid var(--line);
-  transform:translateY(130%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  transform:translateY(130%);transition:transform .34s var(--ease)}
 .sheet.open{transform:none;box-shadow:0 -16px 44px #000b}
-.sheet .inner{max-width:960px;margin:0 auto;padding:18px 20px;max-height:56vh;overflow:auto}
+.sheet .inner{max-width:1000px;margin:0 auto;padding:18px 20px;max-height:60vh;overflow:auto}
 .srow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .srow .ic{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#2a0d3e,#3a1560);display:grid;place-items:center;font-size:20px;flex:none}
 .srow b{font-family:Orbitron;font-weight:700;font-size:15px;letter-spacing:.5px}
 .srow .chg{margin-left:auto;color:var(--cyan);font-size:14px;cursor:pointer}
-.usegb{font-family:Orbitron;font-weight:900;font-size:26px;color:#fff;margin:6px 0 2px}
+.srow .chg:hover{color:var(--pink2)}
+.usegb{font-family:Orbitron;font-weight:900;font-size:26px;color:#fff;margin:6px 0 2px;transition:color .3s}
 .usegb small{font-family:Rajdhani;font-weight:600;font-size:15px;color:#b79bd1}
 .bar{height:10px;border-radius:999px;background:#12041e;border:1px solid var(--line);overflow:hidden;margin:8px 0 6px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));width:0;transition:width .3s}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));width:0;transition:width .45s var(--ease),background .3s}
 .bar.full i{background:linear-gradient(90deg,#ff9a4d,#ff4d6d)}
 .rem{display:flex;justify-content:space-between;color:#c9b0de;font-size:14px;margin-bottom:12px}
+.rem .over{color:#ff8fa8;font-weight:600}
 .shd{display:flex;justify-content:space-between;font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:1px;margin:6px 0 8px;border-top:1px solid #6a3b8855;padding-top:12px}
 .shd .add{color:var(--pink2);cursor:pointer}
-.slist .si{display:flex;align-items:center;gap:8px;font-size:15px;padding:6px 0;color:#eadcf6}
+.slist .si{display:flex;align-items:center;gap:8px;font-size:15px;padding:6px 0;color:#eadcf6;animation:sin .3s var(--ease)}
+@keyframes sin{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
 .slist .si .sg{color:#b79bd1;font-size:13px}
-.slist .si .x{margin-left:auto;cursor:pointer;color:#ff8fa8;font-weight:900;padding:0 6px}
-.shipline{color:var(--green);font-size:14.5px;margin-top:12px;border-top:1px solid #6a3b8855;padding-top:12px}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1a0a2e;border-top:1.5px solid var(--line);box-shadow:0 -10px 30px #0007}
-.dock .inner{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:66px}
-.dock .meta{display:flex;align-items:center;gap:10px;background:#12041e;border:1.5px solid var(--line);color:#fff;cursor:pointer;font:inherit;text-align:left;padding:8px 14px;border-radius:12px;transition:.15s}
+.slist .si .x{margin-left:auto;cursor:pointer;color:#ff8fa8;font-weight:900;padding:0 6px;transition:transform .2s}
+.slist .si .x:hover{transform:scale(1.3)}
+.shipline{color:var(--green);font-size:14.5px;margin:12px 0;border-top:1px solid #6a3b8855;padding-top:12px}
+.note{margin:4px 0 12px;padding:12px 14px;border-radius:12px;border:1.5px dashed var(--pink2);background:#ff46c80d;color:#e6d4f5;font-size:14px;line-height:1.5}
+.note b{color:var(--pink2)}
+.cpy{display:block;width:100%;font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:1px;padding:12px;border-radius:12px;border:1.5px solid var(--pink2);background:#1e0830;color:#fff;cursor:pointer;transition:transform .2s var(--pop),filter .2s}
+.cpy:hover{filter:brightness(1.12)}.cpy:active{transform:scale(.96)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1a0a2e;border-top:1.5px solid var(--line);box-shadow:0 -10px 30px #0007;
+  transform:translateY(120%);transition:transform .4s var(--ease)}
+.dock.show{transform:none}
+.dock .inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:66px}
+.dock .meta{display:flex;align-items:center;gap:10px;background:#12041e;border:1.5px solid var(--line);color:#fff;cursor:pointer;font:inherit;text-align:left;padding:8px 14px;border-radius:12px;transition:border-color .2s,transform .2s}
 .dock .meta:hover{border-color:var(--pink2)}
-.dock .chev{font-size:11px;color:var(--cyan);transition:transform .25s}
+.dock .meta:active{transform:scale(.97)}
+.dock .chev{font-size:11px;color:var(--cyan);transition:transform .3s var(--ease)}
 .dock .chev.up{transform:rotate(180deg)}
 .dock .mtxt b{display:block;font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:.5px;line-height:1.2}
-.dock .mtxt span{color:#c9b0de;font-size:13.5px}
+.dock .mtxt span{color:#c9b0de;font-size:13.5px;transition:color .3s}
+.dock.bump{animation:bump .4s var(--pop)}
+@keyframes bump{0%{transform:none}30%{transform:translateY(-6px)}100%{transform:none}}
 .dock .dact{margin-left:auto;display:flex;align-items:center;gap:14px}
 .dock .dsub{font-family:Orbitron;font-weight:900;font-size:22px;color:#fff}
 .dock .dact .btn{padding:13px 22px}
 @media(max-width:560px){.dock .dsub{font-size:18px}.dock .inner{padding:10px 12px;gap:8px}.dock .dact{gap:8px}.dock .dact .btn{padding:12px 14px;font-size:11px}.dock .meta{padding:8px 10px}}
 @media(max-width:380px){.dock .dsub{display:none}}
 .hide{display:none!important}
-footer{padding:36px 0 40px;text-align:center;color:#9d84b5;font-size:15px;border-top:1.5px solid #ff46c833}
+footer{padding:30px 0 40px;text-align:center;color:#9d84b5;font-size:15px;border-top:1.5px solid #ff46c833;margin-top:20px}
 footer .fl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+footer .fl a{transition:color .2s}
 footer .fl a:hover{color:var(--pink2)}
-@media(max-width:640px){nav .links{display:none}.step{min-width:0;flex:1;padding:10px;font-size:11px}.step .lbl{display:none}}
+@media(max-width:640px){nav .links{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a href="/"><img src="img/logo.png" alt="DOOFEN"></a><a href="/"><b>DOOFEN GAMING</b></a>
   <div class="links"><a href="/#features">FEATURES</a><a href="buy.html">DOOFTOOLS</a><a href="hdd.html" style="color:var(--pink2)">BUILD YOUR DRIVE</a><a href="rules.html">RULES</a><a href="/gamelist/">GAME LIST</a></div></div></nav>
 
-<div class="hero wrap">
+<div class="hero wrap reveal">
   <h1>BUILD YOUR DRIVE</h1>
-  <p>Ikaw ang bahala kung anong laro &mdash; kami na ang maglo-load sa hard drive. Saksak lang sa PC o console, laro ka na agad. Walang download, walang abala.</p>
+  <p>Pumili ng drive, i-add ang mga gusto mong laruin &mdash; kami na ang maglo-load. Saksak lang sa PC o console, laro ka na agad.</p>
   <div class="shipbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7zM7 19a2 2 0 100-4 2 2 0 000 4zM18 19a2 2 0 100-4 2 2 0 000 4z"/></svg>FREE nationwide shipping via J&amp;T</div>
 </div>
 
 <div class="wrap">
-  <div class="steps">
-    <div class="step on" id="st1"><span class="n"><span>1</span></span><span class="lbl">Capacity</span></div>
-    <div class="step" id="st2"><span class="n"><span>2</span></span><span class="lbl">Pick Games</span></div>
-    <div class="step" id="st3"><span class="n"><span>3</span></span><span class="lbl">Review Cart</span></div>
-  </div>
+  <!-- DRIVE (top) -->
+  <section id="driveSec" class="reveal" style="animation-delay:.05s">
+    <div class="shead"><span class="num">1</span><h2>PUMILI NG DRIVE</h2><span class="hint" id="driveHint">Mas malaki, mas maraming kasya</span></div>
+    <div class="caps" id="caps"></div>
+  </section>
 
-  <div class="content">
-    <!-- STEP 1 -->
-    <div id="vCap">
-      <h2>CHOOSE YOUR CAPACITY</h2>
-      <p class="sub">Mas malaki ang drive, mas marami kang kasyang laro. May konting space na nakareserba para smooth lang gumana.</p>
-      <div class="caps" id="caps"></div>
+  <!-- GAMES (visible agad) -->
+  <section id="gamesSec" class="reveal" style="animation-delay:.12s">
+    <div class="shead"><span class="num">2</span><h2>PUMILI NG GAMES</h2><span class="hint">Browse muna, kahit wala pang drive</span></div>
+    <div class="tools">
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Hanapin ang laro mo..." oninput="renderGames()"></div>
+      <button class="btn green sm" onclick="fillDrive()">&#10022; Fill my drive</button>
     </div>
-    <!-- STEP 2 -->
-    <div id="vGames" class="hide">
-      <span class="back" onclick="go(1)">&larr; Ibang capacity</span>
-      <h2>PICK YOUR GAMES</h2>
-      <p class="sub">Dagdagan mo lang ng gusto mong laruin &mdash; kasya 'yan hangga't may space pa.</p>
-      <div class="tools">
-        <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Hanapin ang laro mo..." oninput="renderGames()"></div>
-        <button class="btn green sm" onclick="fillDrive()">&#10022; Fill my drive</button>
-      </div>
-      <div class="filters" id="filters"></div>
-      <div class="games" id="gamesGrid"></div>
-    </div>
-    <!-- STEP 3 -->
-    <div id="vRev" class="hide rev">
-      <span class="back" onclick="go(2)">&larr; Balik sa games</span>
-      <h2>REVIEW YOUR CART</h2>
-      <p class="sub">Tingnan mo muna ang drive at mga laro mo bago mag-checkout.</p>
-      <div class="cline"><span class="ic">💽</span><div><b id="rvName">500 GB External HDD</b><span id="rvPrice">&#8369;0</span></div></div>
-      <div id="rvList"></div>
-      <div class="note"><b>Malapit na:</b> bubuksan natin dito ang online checkout (QR Ph o COD). Sa ngayon, i-copy mo lang muna ang order mo sa ibaba at i-message sa aming page &mdash; aayusin ka namin agad.</div>
-      <div class="summary" id="rvSummary"></div>
-      <button class="cpy" onclick="copySummary(this)">COPY ORDER DETAILS</button>
-    </div>
-  </div>
+    <div class="filters" id="filters"></div>
+    <div class="games" id="gamesGrid"></div>
+  </section>
 </div>
 
 <footer>
@@ -212,24 +201,26 @@ footer .fl a:hover{color:var(--pink2)}
 <div class="shbg" id="shbg" onclick="closeSheet()"></div>
 <div class="sheet" id="sheet">
   <div class="inner">
-    <div class="srow"><span class="ic">💽</span><b id="shName">500 GB HDD</b><span class="chg" onclick="go(1)">Palitan ang drive</span></div>
-    <div class="usegb" id="shUse">0 GB <small>/ 0 GB</small></div>
+    <div class="srow"><span class="ic">💽</span><b id="shName">Pumili ng drive</b><span class="chg" onclick="scrollToDrive()">Palitan</span></div>
+    <div class="usegb" id="shUse">0 GB</div>
     <div class="bar" id="shBar"><i></i></div>
-    <div class="rem"><span id="shRem">0 GB remaining</span><span id="shResv">10% reserved</span></div>
-    <div class="shd"><span>Napiling laro <span id="shCnt">0</span></span><span class="add" onclick="go(2)">+ Dagdag pa</span></div>
+    <div class="rem"><span id="shRem">Pumili ng drive para makita kung kasya</span><span id="shResv"></span></div>
+    <div class="shd"><span>Napiling laro <span id="shCnt">0</span></span></div>
     <div class="slist" id="shList"></div>
     <div class="shipline">Shipping: <b>FREE via J&amp;T</b> &middot; games included sa presyo</div>
+    <div class="note"><b>Malapit na:</b> bubuksan natin dito ang online checkout (QR Ph o COD). Sa ngayon, i-copy mo lang muna ang order mo at i-message sa aming page &mdash; aayusin ka namin agad.</div>
+    <button class="cpy" onclick="copySummary(this)">COPY ORDER DETAILS</button>
   </div>
 </div>
-<div class="dock hide" id="dock">
+<div class="dock" id="dock">
   <div class="inner">
     <button class="meta" id="dMeta" onclick="toggleSheet()">
       <span class="chev" id="dChev">&#9650;</span>
-      <span class="mtxt"><b id="dGames">0 games</b><span id="dUse">0 GB / 0 GB</span></span>
+      <span class="mtxt"><b id="dGames">0 games</b><span id="dUse">0 GB</span></span>
     </button>
     <div class="dact">
       <span class="dsub" id="dSub">&#8369;0</span>
-      <button class="btn green" id="dBtn" onclick="dockAction()">Review Cart &rarr;</button>
+      <button class="btn green" id="dBtn" onclick="dockAction()">Review order &rarr;</button>
     </div>
   </div>
 </div>
@@ -237,17 +228,9 @@ footer .fl a:hover{color:var(--pink2)}
 <script>
 /* ============================================================
    EDIT DITO
-   ------------------------------------------------------------
-   1) CAPACITIES — mga HDD capacity + presyo
-        gb      : laki ng drive sa GB (500, 1000=1TB, 2000=2TB)
-        label   : ipapakitang pangalan ("500 GB", "1 TB")
-        price   : number lang, walang ₱ at walang comma (1999)
-        popular : true para sa "MOST POPULAR" badge
-   2) RESERVE_PCT — ilang % ng drive ang nakareserba (hal. 10)
-   3) GAMES — ang catalog
-        title : pangalan ng game
-        gb    : laki sa GB
-        plat  : "PC" / "PS" (PS4/PS5) / "Both"
+   1) CAPACITIES — gb, label, price (number lang), popular(true/false)
+   2) RESERVE_PCT — % nakareserba sa system (hal. 10)
+   3) GAMES — title, gb, plat ("PC"/"PS"/"Both")
    ============================================================ */
 var CAPACITIES = [
   { gb:500,  label:"500 GB", price:1999, popular:false },   // PLACEHOLDER prices
@@ -301,27 +284,36 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function $(i){return document.getElementById(i);}
 
 GAMES.forEach(function(g,i){g.id="g"+i;});
-var CAP=null, PICK={}, FILT="All", STEP=1;
+var CAP=null, PICK={}, FILT="All";
 
 function usableGB(){return CAP?Math.round(CAP.gb*(100-RESERVE_PCT)/100):0;}
 function usedGB(){return GAMES.reduce(function(s,g){return s+(PICK[g.id]?g.gb:0);},0);}
 function pickedGames(){return GAMES.filter(function(g){return PICK[g.id];});}
-function estFit(gb){var u=Math.round(gb*(100-RESERVE_PCT)/100);return Math.max(1,Math.round(u/65));}
+function estFit(gb){return Math.max(1,Math.round(Math.round(gb*(100-RESERVE_PCT)/100)/65));}
+function overCap(){return CAP && usedGB()>usableGB();}
 
-/* STEP 1 */
+/* DRIVE cards */
 $('caps').innerHTML = CAPACITIES.map(function(c,i){
-  return '<div class="cap'+(CAP&&CAP.gb===c.gb?' sel':'')+'" onclick="chooseCap('+i+')">'
+  return '<div class="cap" id="cap'+i+'" onclick="chooseCap('+i+')">'
     + (c.popular?'<div class="pop">MOST POPULAR</div>':'')
+    + '<div class="chk"></div>'
     + '<div class="sz">'+esc(c.label)+'</div><div class="pr">'+money(c.price)+'</div>'
-    + '<div class="fit">Fits ~'+estFit(c.gb)+' AAA games</div></div>';
+    + '<div class="fit">~'+estFit(c.gb)+' AAA games</div></div>';
 }).join('');
-function chooseCap(i){CAP=CAPACITIES[i];document.querySelectorAll('.cap').forEach(function(el,k){el.classList.toggle('sel',k===i);});updateCart();go(2);}
+function chooseCap(i){
+  CAP=CAPACITIES[i];
+  CAPACITIES.forEach(function(_,k){$('cap'+k).classList.toggle('sel',k===i);});
+  $('driveHint').textContent=CAP.label+' selected';
+  updateCart(); bumpDock(); renderGames();
+}
+function scrollToDrive(){closeSheet();$('driveSec').scrollIntoView({behavior:'smooth',block:'start'});}
 
-/* STEP 2 */
+/* FILTERS */
 var FILTERS=["All","PC","PS"];
 $('filters').innerHTML = FILTERS.map(function(f){var lbl=f==="PS"?"PS4 / PS5":f;return '<button class="filt'+(f===FILT?' on':'')+'" onclick="setFilt(\''+f+'\')">'+esc(lbl)+'</button>';}).join('');
 function setFilt(f){FILT=f;document.querySelectorAll('.filt').forEach(function(b){b.classList.toggle('on',b.textContent===(f==="PS"?"PS4 / PS5":f));});renderGames();}
 function matchFilt(g){if(FILT==="All")return true;if(FILT==="PC")return g.plat==="PC"||g.plat==="Both";if(FILT==="PS")return g.plat==="PS"||g.plat==="Both";return true;}
+
 function renderGames(){
   var q=($('q').value||'').toLowerCase().trim();
   var list=GAMES.filter(function(g){return matchFilt(g)&&(!q||g.title.toLowerCase().indexOf(q)>=0);});
@@ -329,98 +321,91 @@ function renderGames(){
   $('gamesGrid').innerHTML=list.map(function(g){
     var inc=!!PICK[g.id];
     var pl=g.plat==="Both"?"PC · PS4/PS5":(g.plat==="PS"?"PS4 / PS5":"PC");
-    return '<div class="g'+(inc?' in':'')+'"><div class="pl">'+esc(pl)+'</div><h4>'+esc(g.title)+'</h4><div class="sz">'+g.gb+' GB</div>'
+    return '<div class="g'+(inc?' in':'')+'" id="card_'+g.id+'"><div class="pl">'+esc(pl)+'</div><h4>'+esc(g.title)+'</h4><div class="sz">'+g.gb+' GB</div>'
       + '<button class="'+(inc?'rm':'')+'" onclick="toggle(\''+g.id+'\')">'+(inc?'&#10003; ADDED — REMOVE':'ADD')+'</button></div>';
   }).join('');
 }
 function toggle(id){
   var g=GAMES.filter(function(x){return x.id===id;})[0];
-  if(!PICK[id]){ if(usedGB()+g.gb>usableGB()){flashWarn('Puno na ang '+CAP.label+' mo — mag-alis ka muna ng laro o kumuha ng mas malaking drive.');return;} PICK[id]=true; }
-  else { delete PICK[id]; }
+  if(!PICK[id]){
+    if(CAP && usedGB()+g.gb>usableGB()){flashWarn('Puno na ang '+CAP.label+' mo — mag-alis ka muna o kumuha ng mas malaking drive.');return;}
+    PICK[id]=true;
+    var card=$('card_'+id); if(card){card.classList.remove('pulse');void card.offsetWidth;card.classList.add('pulse');}
+    bumpDock();
+  } else { delete PICK[id]; }
   renderGames(); updateCart();
 }
 function fillDrive(){
+  if(!CAP){flashWarn('Pumili muna ng drive sa taas para malaman kung ilang games ang kasya.');scrollToDrive();return;}
   var list=GAMES.filter(matchFilt).filter(function(g){return !PICK[g.id];}).sort(function(a,b){return a.gb-b.gb;});
   var added=0;
   for(var i=0;i<list.length;i++){ if(usedGB()+list[i].gb<=usableGB()){PICK[list[i].id]=true;added++;} }
-  renderGames(); updateCart();
-  if(!added)flashWarn('Wala nang kasya — puno na ang drive o masyadong malalaki ang natitirang laro.');
+  renderGames(); updateCart(); bumpDock();
+  if(!added)flashWarn('Wala nang kasya — puno na ang drive o malalaki ang natitirang laro.');
 }
 var warnT;
-function flashWarn(m){ /* ipakita sa dock sub area as a quick toast */
-  var d=$('dUse'); if(!d)return; var old=d.textContent; d.textContent=m; d.style.color='#ffcf80';
-  clearTimeout(warnT); warnT=setTimeout(function(){d.style.color='';updateCart();},3000);
-}
+function flashWarn(m){var d=$('dUse');if(!d)return;$('dock').classList.add('show');d.textContent=m;d.style.color='#ffcf80';clearTimeout(warnT);warnT=setTimeout(function(){d.style.color='';updateCart();},3200);}
+function bumpDock(){var d=$('dock');d.classList.add('show');d.classList.remove('bump');void d.offsetWidth;d.classList.add('bump');}
 
 /* CART (dock + sheet) */
 function updateCart(){
-  var picks=pickedGames();
-  if(!CAP){$('dock').classList.add('hide');return;}
-  $('dock').classList.remove('hide');
-  var u=usedGB(), cap=usableGB(), rem=cap-u, pct=cap?Math.min(100,Math.round(u/cap*100)):0;
+  var picks=pickedGames(), u=usedGB();
+  if(CAP || picks.length) $('dock').classList.add('show');
   // dock
   $('dGames').textContent=picks.length+' game'+(picks.length===1?'':'s');
-  $('dUse').textContent=u+' GB / '+cap+' GB';
-  $('dSub').innerHTML=money(CAP.price);
-  $('dBtn').disabled = picks.length===0 && STEP!==3;
+  $('dUse').textContent = CAP ? (u+' GB / '+usableGB()+' GB') : (u+' GB');
+  $('dUse').style.color = overCap()?'#ff8fa8':'';
+  $('dSub').innerHTML = CAP ? money(CAP.price) : '&#8369;0';
+  $('dBtn').disabled = !picks.length;
+  $('dBtn').innerHTML = CAP ? 'Review order &rarr;' : 'Pumili ng drive';
   // sheet
-  $('shName').textContent=CAP.label+' External HDD';
-  $('shUse').innerHTML=u+' GB <small>/ '+cap+' GB</small>';
-  $('shBar').querySelector('i').style.width=pct+'%';
-  $('shBar').classList.toggle('full',pct>=100);
-  $('shRem').textContent=rem+' GB remaining';
-  $('shResv').textContent=RESERVE_PCT+'% reserved';
+  if(CAP){
+    var cap=usableGB(), rem=cap-u, pct=cap?Math.min(100,Math.round(u/cap*100)):0;
+    $('shName').textContent=CAP.label+' External HDD';
+    $('shUse').innerHTML=u+' GB <small>/ '+cap+' GB</small>';
+    $('shUse').style.color=overCap()?'#ff8fa8':'';
+    $('shBar').querySelector('i').style.width=pct+'%';
+    $('shBar').classList.toggle('full',pct>=100);
+    $('shRem').innerHTML = overCap()? '<span class="over">Lumagpas ng '+(u-cap)+' GB</span>' : (rem+' GB remaining');
+    $('shResv').textContent=RESERVE_PCT+'% reserved';
+  } else {
+    $('shName').textContent='Wala pang drive';
+    $('shUse').innerHTML=u+' GB <small>napili</small>';
+    $('shBar').querySelector('i').style.width='0%';
+    $('shRem').textContent='Pumili ng drive para makita kung kasya';
+    $('shResv').textContent='';
+  }
   $('shCnt').textContent=picks.length;
   $('shList').innerHTML = picks.length
     ? picks.map(function(g){return '<div class="si">'+esc(g.title)+' <span class="sg">'+g.gb+' GB</span><span class="x" onclick="toggle(\''+g.id+'\')">&times;</span></div>';}).join('')
     : '<p style="color:#b79bd1;font-size:15px;margin:4px 0">Wala ka pang napiling laro.</p>';
+  buildSummary();
 }
+function buildSummary(){
+  var picks=pickedGames();
+  var lines=['DOOFEN — BUILD YOUR DRIVE ORDER','--------------------------------',
+    'Drive: '+(CAP?CAP.label+' External HDD':'(wala pang drive)'),
+    'Presyo: '+(CAP?money(CAP.price)+' (FREE shipping via J&T)':'—'),
+    'Space: '+usedGB()+' GB'+(CAP?' / '+usableGB()+' GB used':' napili'),'',
+    picks.length+' GAMES:'].concat(picks.map(function(g){return '  - '+g.title+' ('+g.gb+' GB)';}));
+  window._ord=lines.join('\n');
+}
+
+/* sheet */
 function toggleSheet(){ if($('sheet').classList.contains('open'))closeSheet(); else openSheet(); }
 function openSheet(){$('sheet').classList.add('open');$('shbg').classList.add('on');$('dChev').classList.add('up');}
 function closeSheet(){$('sheet').classList.remove('open');$('shbg').classList.remove('on');$('dChev').classList.remove('up');}
-function dockAction(){ if(STEP===3){copySummary($('dBtn'));} else { if(pickedGames().length){closeSheet();go(3);} } }
+function dockAction(){ if(!CAP){scrollToDrive();flashWarn('Pumili muna ng drive sa taas.');return;} openSheet(); }
 
-/* navigation */
-function go(step){
-  if(step===2&&!CAP)return;
-  if(step===3&&(!CAP||!pickedGames().length))return;
-  STEP=step; closeSheet();
-  $('vCap').classList.toggle('hide',step!==1);
-  $('vGames').classList.toggle('hide',step!==2);
-  $('vRev').classList.toggle('hide',step!==3);
-  [1,2,3].forEach(function(n){var el=$('st'+n);el.classList.toggle('on',n===step);el.classList.toggle('done',n<step);});
-  // dock button adapts to step
-  if(step===3){$('dBtn').innerHTML='Copy order details';}
-  else{$('dBtn').innerHTML='Review Cart &rarr;';}
-  if(step===2)renderGames();
-  if(step===3)renderReview();
-  updateCart();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-/* STEP 3 */
-function renderReview(){
-  var picks=pickedGames();
-  $('rvName').textContent=CAP.label+' External HDD';
-  $('rvPrice').innerHTML=money(CAP.price)+' &middot; FREE shipping';
-  $('rvList').innerHTML = '<div style="font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:1px;color:var(--pink2);margin:6px 0 4px">'+picks.length+' GAMES ('+usedGB()+' GB / '+usableGB()+' GB)</div>'
-    + picks.map(function(g){return '<div class="sline">'+esc(g.title)+'<span class="sg">'+g.gb+' GB</span><span class="x" onclick="rmReview(\''+g.id+'\')">&times;</span></div>';}).join('');
-  var lines=['DOOFEN — BUILD YOUR DRIVE ORDER','--------------------------------',
-    'Drive: '+CAP.label+' External HDD','Presyo: '+money(CAP.price)+' (FREE shipping via J&T)',
-    'Space: '+usedGB()+' GB / '+usableGB()+' GB used','',picks.length+' GAMES:']
-    .concat(picks.map(function(g){return '  - '+g.title+' ('+g.gb+' GB)';}));
-  $('rvSummary').textContent=lines.join('\n'); window._ord=lines.join('\n');
-}
-function rmReview(id){delete PICK[id];updateCart();if(!pickedGames().length){go(2);}else renderReview();}
 function copySummary(btn){
-  var t=window._ord||''; var isDock=(btn&&btn.id==='dBtn'); var label=isDock?'Copy order details':'COPY ORDER DETAILS';
-  function done(){btn.innerHTML=isDock?'Copied! ✓':'COPIED!';setTimeout(function(){btn.innerHTML=label;},1700);}
+  var t=window._ord||'';
+  function done(){var o=btn.innerHTML;btn.innerHTML='COPIED! ✓';setTimeout(function(){btn.innerHTML=o;},1700);}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb(t);done();});}
   else{fb(t);done();}
 }
 function fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);}
 
-updateCart();
+renderGames(); updateCart();
 </script>
 </body>
 </html>
