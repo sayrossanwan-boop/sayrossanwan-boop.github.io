@@ -331,6 +331,7 @@ footer .fl a:hover{color:var(--pink2)}
     <div id="coDone" class="hide">
       <div class="ok">&#10003;</div>
       <h3 id="coDoneTitle">ALMOST DONE</h3>
+      <div id="coOrdCode" style="display:none;text-align:center;font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:1px;color:var(--cyan);margin:0 0 8px"></div>
       <div id="coDonePay"></div>
       <p class="copnote">Your order is already copied. Open our Facebook page and <b>paste it in a message</b> to place your order.</p>
       <div class="summary" id="coSummary"></div>
@@ -592,6 +593,7 @@ function fb(t){var a=document.createElement('textarea');a.value=t;document.body.
 
 /* CHECKOUT */
 var PAY='qr';
+var ORDER_API="https://script.google.com/macros/s/AKfycbxK40YWsJAMER31d2Pbg0aB_5xKn9bRLS5Q5KpKqoezoQl3hyIzMAHW6brFFjsHn0vk/exec";  /* same Apps Script web app as buy.html */
 /* ---- PH address drill-down picker (custom, themed) ---- */
 var PHADDR=null, PHLOADING=false;
 function loadPH(){
@@ -689,6 +691,13 @@ function submitCheckout(){
     .concat(['',picks.length+' GAMES:'])
     .concat(picks.map(function(g){return '  - '+g.title+' ('+g.gb+' GB)';}));
   var txt=lines.join('\n'); window._co=txt; $('coSummary').textContent=txt;
+  /* send order to backend (Apps Script -> Orders sheet + Controller FCM push) */
+  var order={drive:CAP.label+' External HDD',drive_gb:CAP.gb,price:CAP.price,gb_used:usedGB(),usable_gb:usableGB(),
+    payment:pay,name:name,phone:'(+63) '+ph,facebook:fbn,email:em,area:region,province:(SEL.skipProv?'':pr),
+    city:ci,barangay:br,zip:zp,street:st,games:picks.map(function(g){return {title:g.title,gb:g.gb};})};
+  try{ fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:'mode=hdd_submit&order='+encodeURIComponent(JSON.stringify(order))})
+    .then(function(r){return r.json();}).then(function(r){ if(r&&r.ok&&r.code){var el=$('coOrdCode');if(el){el.textContent='Order #'+r.code;el.style.display='';}} }).catch(function(){}); }catch(e){}
   if(PAY==='qr'){
     $('coDoneTitle').textContent='PAY & SEND YOUR ORDER';
     $('coDonePay').innerHTML='<div class="payamt">Pay exactly <b>'+money(CAP.price)+'</b> via QR Ph</div>'
