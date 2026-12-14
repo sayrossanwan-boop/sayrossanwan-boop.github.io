@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Cart - DOOFEN Gaming Store</title>
+<meta name="description" content="Your DOOFEN Build Your Drive cart.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--line:#6a3b88;--gold:#ffcf3a;--gold2:#ffe07a;--goldink:#241a00;--ease:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:78px;min-height:100vh;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:18px;color:#f6e8fa;background:#170b2b}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#1a0b3add,#2a0d3ee6 55%,#170b2bf2);z-index:-1}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:5;background:#170b2bcc;backdrop-filter:blur(10px);border-bottom:1.5px solid #ff46c855}
+nav .wrap{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:14px;height:64px;padding:0 18px}
+nav img{width:42px;height:42px;object-fit:contain}
+nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap2{max-width:860px;margin:0 auto;padding:16px 18px 10px}
+.back{display:inline-block;color:var(--cyan);font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:1px;margin-bottom:12px}
+.back:hover{color:var(--pink2)}
+.card{background:#1a0a2e99;border:1.5px solid var(--line);border-radius:18px;padding:20px 18px;box-shadow:0 14px 40px #0006}
+.cart-head{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.cart-head .chead-ic{font-size:24px}
+.cart-head h2{margin:0;font-family:Orbitron;font-weight:900;font-size:24px;letter-spacing:1px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.srow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.srow .ic{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,#2a0d3e,#3a1560);display:grid;place-items:center;font-size:26px;flex:none;border:1px solid var(--line)}
+.srow b{font-family:Orbitron;font-weight:700;font-size:17px;letter-spacing:.5px}
+.cd-links{font-size:13.5px;color:var(--cyan);margin-top:4px}
+.cd-links span{cursor:pointer}
+.cd-links span:hover{color:var(--pink2)}
+.cd-price{font-family:Orbitron;font-weight:800;font-size:18px;color:var(--gold2);flex:none;margin-left:8px}
+.usegb{font-family:Orbitron;font-weight:900;font-size:34px;color:#fff;margin:10px 0 2px}
+.usegb small{font-family:Rajdhani;font-weight:600;font-size:17px;color:#b79bd1}
+.bar{height:12px;border-radius:999px;background:#12041e;border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));width:0;transition:width .5s var(--ease)}
+.bar.full i{background:linear-gradient(90deg,#ff9a4d,#ff4d6d)}
+.rem{display:flex;justify-content:space-between;color:#c9b0de;font-size:14.5px;margin-bottom:10px}
+.rem .over{color:#ff8fa8}
+.shd{display:flex;justify-content:space-between;align-items:center;font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:.5px;margin:10px 0 4px;border-top:1px solid #6a3b8855;padding-top:14px}
+.shd .addmore{color:var(--cyan);cursor:pointer;font-weight:600;font-family:Rajdhani;font-size:15px}
+.shd .addmore:hover{color:var(--pink2)}
+.slist .si{display:flex;align-items:center;gap:10px;font-size:16px;padding:11px 0;color:#eadcf6;border-bottom:1px solid #6a3b8833}
+.slist .si .sg{color:#b79bd1;font-size:14px}
+.slist .si .x{margin-left:auto;cursor:pointer;color:#ff8fa8;font-weight:900;font-size:26px;line-height:1;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;flex:none;transition:background .2s,transform .15s}
+.slist .si .x:hover{background:#ff46c822;transform:scale(1.12)}
+.slist .si .x:active{transform:scale(.9)}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0 6px;border-top:1px solid #6a3b8855;font-size:17px;margin-top:8px}
+.cart-row b{font-family:Orbitron;font-weight:800;font-size:24px;color:#fff}
+.cart-row.sub{padding:0;border-top:0;margin-top:2px;color:#b79bd1;font-size:14px}
+.btn{display:block;width:100%;margin-top:14px;padding:16px;border-radius:14px;border:1px solid #fff0c2;font-family:Orbitron;font-weight:800;font-size:15px;letter-spacing:1px;cursor:pointer;text-align:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--goldink);box-shadow:0 0 22px #ffcf3a66;transition:transform .15s var(--pop),box-shadow .2s}
+.btn:hover{box-shadow:0 0 30px #ffcf3a99}.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.cart-clear{text-align:center;color:#ff8fa8;font-size:14.5px;margin-top:14px;cursor:pointer}
+.cart-clear:hover{text-decoration:underline}
+.cart-chat{text-align:center;color:#b79bd1;font-size:13.5px;margin-top:18px;padding-top:14px;border-top:1px solid #6a3b8855}
+.cart-chat a{color:var(--cyan);font-weight:600}
+.empty{text-align:center;padding:40px 10px}
+.empty .ic{font-size:54px}
+.empty p{color:#cdb6e6;margin:14px 0 20px}
+/* bottom nav */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:60px;display:flex;background:#140726f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1.5px solid var(--line);box-shadow:0 -8px 28px #0009}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9b84b8;background:none;border:0;font-family:Orbitron,inherit;font-size:9.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;position:relative;transition:color .2s}
+.bn svg{width:22px;height:22px}
+.bn:hover{color:var(--pink2)}.bn.on{color:var(--cyan)}
+.bn.on:after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:3px;border-radius:0 0 4px 4px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.bnbadge{position:absolute;top:7px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:var(--pink);color:#fff;font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center;box-shadow:0 0 10px #ff46c8aa}
+.bnbadge.on{display:flex}
+@view-transition{navigation:auto}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="/"><img src="img/logo.png" alt="DOOFEN"></a><a href="/"><b>DOOFEN GAMING</b></a></div></nav>
+
+<div class="wrap2">
+  <a class="back" href="hdd.html">&larr; BACK TO SHOP</a>
+  <div class="card" id="cartCard"></div>
+</div>
+
+<nav class="bnav" id="bnav">
+  <a class="bn" href="hdd.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1 4a2 2 0 01-2 1.6H7A2 2 0 015 11zM4 7l1-3h3M6 13v6a1 1 0 001 1h10a1 1 0 001-1v-6"/></svg><span>Shop</span></a>
+  <a class="bn" href="guides.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 012-2h5v16H6a2 2 0 00-2 2zM20 5a2 2 0 00-2-2h-5v16h5a2 2 0 012 2z"/></svg><span>Guides</span></a>
+  <a class="bn" href="hdd.html#track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>My orders</span></a>
+  <a class="bn" href="https://www.facebook.com/share/14yycw4Sgj9/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-3.3-.5L3 21l1.3-4a8.3 8.3 0 01-1.3-4.5C3 7 7 4 12 4s9 3.3 9 7.5z"/></svg><span>Support</span></a>
+  <a class="bn on" href="cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zM18 20a1 1 0 100-2 1 1 0 000 2z"/></svg><span>My Cart</span><span class="bnbadge" id="bnBadge">0</span></a>
+</nav>
+
+<script src="data/catalog.js"></script>
+<script>
+var CART_KEY='doofen_cart_v1';
+var s=null; try{s=JSON.parse(localStorage.getItem(CART_KEY)||'null');}catch(e){} s=s||{};
+var CAP=null; if(s.cap){CAP=CAPACITIES.filter(function(c){return c.gb===s.cap;})[0]||null;}
+var PICK={}; (s.picks||[]).forEach(function(t){var m=GAMES.filter(function(g){return g.title===t;})[0];if(m)PICK[m.id]=true;});
+function pickedGames(){return GAMES.filter(function(g){return PICK[g.id];});}
+function usedGB(){return GAMES.reduce(function(a,g){return a+(PICK[g.id]?g.gb:0);},0);}
+function usableGB(){return CAP?Math.round(CAP.gb*(100-RESERVE_PCT)/100):0;}
+function overCap(){return CAP && usedGB()>usableGB();}
+function save(){try{localStorage.setItem(CART_KEY,JSON.stringify({cap:CAP?CAP.gb:null,picks:pickedGames().map(function(g){return g.title;})}));}catch(e){}}
+function removeGame(id){delete PICK[id];save();render();}
+function clearGames(){for(var k in PICK)delete PICK[k];save();render();}
+function goCheckout(){ if(!CAP){location.href='hdd.html';return;} if(!pickedGames().length){location.href='hdd.html';return;} location.href='hdd.html#checkout'; }
+function badge(){var n=pickedGames().length,b=$('bnBadge');if(b){b.textContent=n;b.classList.toggle('on',n>0);}}
+
+function render(){
+  var picks=pickedGames(), u=usedGB(), cap=usableGB(), rem=cap-u, pct=cap?Math.min(100,Math.round(u/cap*100)):0;
+  badge();
+  var c=$('cartCard');
+  if(!CAP && !picks.length){
+    c.innerHTML='<div class="empty"><div class="ic">🛒</div><p>Wala pang laman ang cart mo.<br>Pumili ng drive at mga games para magsimula.</p><a class="btn" href="hdd.html" style="max-width:280px;margin:0 auto">GO TO SHOP →</a></div>';
+    return;
+  }
+  var h='<div class="cart-head"><span class="chead-ic">🛒</span><h2>My Cart</h2></div>';
+  h+='<div class="srow"><span class="ic">💽</span><div style="flex:1;min-width:0"><b>'+(CAP?esc(CAP.label)+' External HDD':'No drive yet')+'</b>'
+    +'<div class="cd-links"><a href="hdd.html">Change drive</a> &middot; <a href="hdd.html">Change capacity</a></div></div>'
+    +'<span class="cd-price">'+(CAP?money(CAP.price):'&#8369;0')+'</span></div>';
+  h+='<div class="usegb">'+u+' GB'+(CAP?' <small>/ '+cap+' GB</small>':' <small>selected</small>')+'</div>';
+  h+='<div class="bar'+(CAP&&pct>=100?' full':'')+'"><i style="width:'+(CAP?pct:0)+'%"></i></div>';
+  h+='<div class="rem"><span>'+(CAP?(overCap()?'<span class="over">Over by '+(u-cap)+' GB</span>':rem+' GB remaining'):'Pick a drive to see what fits')+'</span><span>'+(CAP?RESERVE_PCT+'% reserved':'')+'</span></div>';
+  h+='<div class="shd"><span>'+picks.length+' games</span><a class="addmore" href="hdd.html">+ Add more games</a></div>';
+  h+='<div class="slist">'+(picks.length?picks.map(function(g){return '<div class="si">'+esc(g.title)+' <span class="sg">'+g.gb+' GB</span><span class="x" onclick="removeGame(\''+g.id+'\')">&times;</span></div>';}).join(''):'<p style="color:#b79bd1;margin:6px 0">No games selected yet.</p>')+'</div>';
+  h+='<div class="cart-row"><span>Subtotal</span><b>'+(CAP?money(CAP.price):'&#8369;0')+'</b></div>';
+  h+='<div class="cart-row sub"><span>Shipping</span><span>FREE via J&amp;T &middot; COD available</span></div>';
+  h+='<button class="btn" onclick="goCheckout()"'+((CAP&&picks.length)?'':' disabled')+'>CHECKOUT &rarr;</button>';
+  if(picks.length)h+='<div class="cart-clear" onclick="clearGames()">Clear selected games</div>';
+  h+='<div class="cart-chat">Questions before you buy? Chat with us: <a href="https://www.facebook.com/share/14yycw4Sgj9/" target="_blank" rel="noopener">Facebook</a></div>';
+  c.innerHTML=h;
+}
+render();
+</script>
+</body>
+</html>
