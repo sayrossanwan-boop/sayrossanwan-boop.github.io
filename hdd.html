@@ -36,6 +36,7 @@ nav img{width:42px;height:42px;object-fit:contain;transition:transform .3s var(-
 nav a:hover img{transform:rotate(-6deg) scale(1.08)}
 nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 nav .links{margin-left:auto;display:flex;gap:22px;font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:1px}
+nav .links a{white-space:nowrap}
 nav .links a{opacity:.85;transition:opacity .2s,color .2s}
 nav .links a:hover{opacity:1;color:var(--pink2)}
 .navcart{position:relative;margin-left:16px;background:none;border:0;color:#f6e8fa;cursor:pointer;padding:6px;display:flex;align-items:center;transition:color .2s,transform .2s var(--pop)}
@@ -44,7 +45,7 @@ nav .links a:hover{opacity:1;color:var(--pink2)}
 .navcart svg{width:26px;height:26px}
 .cbadge{position:absolute;top:-3px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--pink);color:#fff;font-family:Orbitron;font-weight:900;font-size:10px;display:none;align-items:center;justify-content:center;box-shadow:0 0 8px #ff46c8aa}
 .cbadge.on{display:flex}
-@media(max-width:640px){.navcart{margin-left:auto}}
+@media(max-width:900px){.navcart{margin-left:auto}}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:1px;
   padding:14px 24px;border-radius:14px;border:1.5px solid var(--pink2);background:#1e0830;color:#fff;cursor:pointer;
@@ -249,7 +250,7 @@ footer{padding:30px 0 40px;text-align:center;color:#9d84b5;font-size:15px;border
 footer .fl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
 footer .fl a{transition:color .2s}
 footer .fl a:hover{color:var(--pink2)}
-@media(max-width:640px){nav .links{display:none}}
+@media(max-width:900px){nav .links{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
