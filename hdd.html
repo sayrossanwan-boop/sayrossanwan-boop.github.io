@@ -251,18 +251,47 @@ footer .fl{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bo
 footer .fl a{transition:color .2s}
 footer .fl a:hover{color:var(--pink2)}
 @media(max-width:900px){nav .links{display:none}}
+.trklink{display:inline-block;margin-top:14px;color:#cdb6e6;font-size:14px;text-decoration:none}
+.trklink b{color:var(--cyan)}
+.trklink:hover b{color:var(--pink2)}
+.coLoad{text-align:center;padding:40px 10px}
+.coLoad p{color:var(--cyan);font-weight:600;margin-top:14px}
+.spin{width:46px;height:46px;margin:0 auto;border-radius:50%;border:4px solid #4fd8ff33;border-top-color:var(--cyan);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ordcode{text-align:center;background:#12041e;border:1.5px solid var(--cyan);border-radius:14px;padding:14px 12px;margin:0 0 12px;box-shadow:0 0 22px #4fd8ff33}
+.oc-lbl{font-family:Orbitron;font-weight:700;font-size:10px;letter-spacing:2px;color:#9fe8ff}
+.oc-val{font-family:Orbitron;font-weight:900;font-size:21px;letter-spacing:2px;color:var(--cyan);margin:4px 0 8px;word-break:break-all}
+.oc-cpy{background:#4fd8ff1a;border:1px solid var(--cyan);color:var(--cyan);border-radius:9px;padding:7px 16px;font-weight:700;font-size:12px;cursor:pointer}
+.oc-note{font-size:12.5px;color:#cdb6e6;margin-top:10px;line-height:1.5}
+.trk-head{text-align:center;margin:6px 0 16px}
+.trk-head .d{font-family:Orbitron;font-weight:900;font-size:16px;color:var(--cyan);word-break:break-all}
+.trk-head .c{font-size:12px;color:#b79bd1;letter-spacing:1px;margin-top:2px}
+.trk-steps{list-style:none;padding:0;margin:8px 2px 0}
+.trk-step{position:relative;padding:0 0 22px 34px;color:#9b84b8}
+.trk-step:before{content:'';position:absolute;left:9px;top:3px;width:14px;height:14px;border-radius:50%;background:#2a1540;border:2px solid var(--line);z-index:1}
+.trk-step:after{content:'';position:absolute;left:15px;top:5px;bottom:-3px;width:2px;background:var(--line)}
+.trk-step:last-child:after{display:none}
+.trk-step b{display:block;font-size:14.5px}
+.trk-step span{font-size:11.5px;color:#9b84b8}
+.trk-step.done{color:#e9d8ff}
+.trk-step.done:before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 10px #4fd8ff99}
+.trk-step.done:after{background:var(--cyan)}
+.trk-step.now b{color:var(--gold)}
+.trk-step.now:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px #ffcf3a}
+.trk-cancel{text-align:center;color:#ff9a9a;font-weight:700;padding:16px;border:1px solid #ff787855;border-radius:12px;background:#2a0606}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a href="/"><img src="img/logo.png" alt="DOOFEN"></a><a href="/"><b>DOOFEN GAMING</b></a>
-  <div class="links"><a href="/#features">FEATURES</a><a href="buy.html">DOOFTOOLS</a><a href="hdd.html" style="color:var(--pink2)">BUILD YOUR DRIVE</a><a href="rules.html">RULES</a><a href="/gamelist/">GAME LIST</a></div>
+  <div class="links"><a href="/#features">FEATURES</a><a href="buy.html">DOOFTOOLS</a><a href="hdd.html" style="color:var(--pink2)">BUILD YOUR DRIVE</a><a href="javascript:void(0)" onclick="openTrack()">TRACK ORDER</a><a href="rules.html">RULES</a><a href="/gamelist/">GAME LIST</a></div>
   <button class="navcart" id="navCart" onclick="navCartClick()" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zM18 20a1 1 0 100-2 1 1 0 000 2z"/></svg><span class="cbadge" id="cBadge">0</span></button></div></nav>
 
 <div class="hero wrap reveal">
   <h1>BUILD YOUR DRIVE</h1>
   <p>Pick a drive, add the games you want &mdash; we'll load them for you. Just plug into your PC or console and play.</p>
   <div class="shipbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7zM7 19a2 2 0 100-4 2 2 0 000 4zM18 19a2 2 0 100-4 2 2 0 000 4z"/></svg>FREE nationwide shipping via J&amp;T</div>
+  <a href="javascript:void(0)" onclick="openTrack()" class="trklink">Already ordered? <b>Track your order &rsaquo;</b></a>
 </div>
 
 <div class="wrap">
@@ -329,15 +358,32 @@ footer .fl a:hover{color:var(--pink2)}
     </div>
 
     <div id="coDone" class="hide">
-      <div class="ok">&#10003;</div>
-      <h3 id="coDoneTitle">ALMOST DONE</h3>
-      <div id="coOrdCode" style="display:none;text-align:center;font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:1px;color:var(--cyan);margin:0 0 8px"></div>
-      <div id="coDonePay"></div>
-      <p class="copnote">Your order is already copied. Open our Facebook page and <b>paste it in a message</b> to place your order.</p>
-      <div class="summary" id="coSummary"></div>
-      <button class="cpy" type="button" onclick="copyCO(this)">COPY ORDER AGAIN</button>
-      <a class="btn gold" style="width:100%;margin-top:10px" target="_blank" rel="noopener" href="https://www.facebook.com/share/14yycw4Sgj9/">OPEN OUR FACEBOOK PAGE</a>
+      <div id="coLoad" class="coLoad"><div class="spin"></div><p>Placing your order…</p></div>
+      <div id="coReveal" style="display:none">
+        <div class="ok">&#10003;</div>
+        <h3 id="coDoneTitle">ALMOST DONE</h3>
+        <div id="coOrdCode" class="ordcode" style="display:none"></div>
+        <div id="coDonePay"></div>
+        <p class="copnote">Your order is already copied. Open our Facebook page and <b>paste it in a message</b> to place your order.</p>
+        <div class="summary" id="coSummary"></div>
+        <button class="cpy" type="button" onclick="copyCO(this)">COPY ORDER AGAIN</button>
+        <a class="btn gold" style="width:100%;margin-top:10px" target="_blank" rel="noopener" href="https://www.facebook.com/share/14yycw4Sgj9/">OPEN OUR FACEBOOK PAGE</a>
+      </div>
     </div>
+  </div>
+</div>
+
+<!-- TRACK ORDER -->
+<div class="coBg" id="trkBg" onclick="closeTrack()"></div>
+<div class="co" id="trk">
+  <div class="coInner">
+    <button class="coX" type="button" onclick="closeTrack()">&times;</button>
+    <h3>TRACK YOUR ORDER</h3>
+    <p class="copnote">Enter the order code you got after placing your order (e.g. ORD-261214-001).</p>
+    <div class="fld"><label>Order Code</label><input id="trkCode" maxlength="24" placeholder="ORD-..." autocomplete="off" onkeydown="if(event.key==='Enter')checkTrack()"></div>
+    <button class="btn gold" style="width:100%;margin-top:4px" type="button" onclick="checkTrack()">CHECK STATUS</button>
+    <div class="coerr" id="trkErr"></div>
+    <div id="trkResult" style="display:none"></div>
   </div>
 </div>
 
@@ -691,14 +737,10 @@ function submitCheckout(){
     .concat(['',picks.length+' GAMES:'])
     .concat(picks.map(function(g){return '  - '+g.title+' ('+g.gb+' GB)';}));
   var txt=lines.join('\n'); window._co=txt; $('coSummary').textContent=txt;
-  /* send order to backend (Apps Script -> Orders sheet + Controller FCM push) */
   var order={drive:CAP.label+' External HDD',drive_gb:CAP.gb,price:CAP.price,gb_used:usedGB(),usable_gb:usableGB(),
     payment:pay,name:name,phone:'(+63) '+ph,facebook:fbn,email:em,
     address:{area:region,province:(SEL.skipProv?'':pr),city:ci,barangay:br,zip:zp,street:st},
     games:picks.map(function(g){return {title:g.title,gb:g.gb};})};
-  try{ fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
-    body:'mode=hdd_submit&order='+encodeURIComponent(JSON.stringify(order))})
-    .then(function(r){return r.json();}).then(function(r){ if(r&&r.ok&&r.code){var el=$('coOrdCode');if(el){el.textContent='Order #'+r.code;el.style.display='';}} }).catch(function(){}); }catch(e){}
   if(PAY==='qr'){
     $('coDoneTitle').textContent='PAY & SEND YOUR ORDER';
     $('coDonePay').innerHTML='<div class="payamt">Pay exactly <b>'+money(CAP.price)+'</b> via QR Ph</div>'
@@ -709,10 +751,70 @@ function submitCheckout(){
     $('coDonePay').innerHTML='<div class="copcod"><b>Cash on Delivery.</b> Pay '+money(CAP.price)+' when the item arrives via J&amp;T.</div>';
   }
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).catch(function(){});}else{fb(txt);}
+  /* ipakita ang DONE view na may loading muna, saka lalabas ang order code */
   $('coForm').classList.add('hide'); $('coDone').classList.remove('hide'); $('co').scrollTop=0;
+  $('coLoad').style.display=''; $('coReveal').style.display='none';
+  var revealed=false;
+  function reveal(code){
+    if(revealed)return; revealed=true;
+    var el=$('coOrdCode');
+    if(code){
+      el.innerHTML='<div class="oc-lbl">YOUR ORDER CODE</div><div class="oc-val">'+code+'</div>'
+        +'<button class="oc-cpy" type="button" onclick="copyCode(\''+code+'\',this)">Copy code</button>'
+        +'<div class="oc-note">I-save ang code na ito — gamitin sa <b>Track Order</b> para makita ang status ng order mo.</div>';
+      el.style.display=''; window._ocode=code;
+    } else { el.style.display='none'; }
+    $('coLoad').style.display='none'; $('coReveal').style.display='';
+  }
+  try{ fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:'mode=hdd_submit&order='+encodeURIComponent(JSON.stringify(order))})
+    .then(function(r){return r.json();}).then(function(r){ reveal(r&&r.ok?r.code:''); }).catch(function(){ reveal(''); }); }catch(e){ reveal(''); }
+  setTimeout(function(){ reveal(''); }, 9000);
 }
 function copyCO(btn){var t=window._co||'';function d(){var o=btn.innerHTML;btn.innerHTML='COPIED! ✓';setTimeout(function(){btn.innerHTML=o;},1600);}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d,function(){fb(t);d();});}else{fb(t);d();}}
+
+/* ===== TRACK ORDER ===== */
+var TRK_STEPS=[
+  {k:'NEW',t:'Order received',s:'Nakuha na namin ang order mo'},
+  {k:'CONFIRMED',t:'Confirmed',s:'Kumpirmado ang order'},
+  {k:'PREPARING',t:'Preparing your drive',s:'Nilo-load na ang mga games'},
+  {k:'DELIVERY',t:'Out for delivery',s:'Papunta na sa address mo via J&T'},
+  {k:'DELIVERED',t:'Delivered',s:'Natanggap na — enjoy!'}
+];
+function openTrack(){ $('trkErr').textContent=''; $('trkResult').style.display='none'; $('trkCode').value=window._ocode||''; $('trkBg').classList.add('on'); $('trk').classList.add('on'); document.body.style.overflow='hidden'; setTimeout(function(){try{$('trkCode').focus();}catch(e){}},120); }
+function closeTrack(){ $('trkBg').classList.remove('on'); $('trk').classList.remove('on'); document.body.style.overflow=''; }
+function copyCode(code,btn){ function d(){var o=btn.innerHTML;btn.innerHTML='Copied! ✓';setTimeout(function(){btn.innerHTML=o;},1500);} if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(d,d);}else{d();} }
+function trkJsonp(code,cb){
+  var name='trkcb_'+Math.random().toString(36).slice(2), s=document.createElement('script'), done=false;
+  window[name]=function(r){done=true;try{delete window[name];}catch(e){window[name]=undefined;}if(s.parentNode)s.parentNode.removeChild(s);cb(r);};
+  s.src=ORDER_API+'?mode=track&code='+encodeURIComponent(code)+'&callback='+name;
+  s.onerror=function(){if(!done){try{delete window[name];}catch(e){}if(s.parentNode)s.parentNode.removeChild(s);cb(null);}};
+  document.body.appendChild(s);
+  setTimeout(function(){if(!done)cb(null);},12000);
+}
+function checkTrack(){
+  var code=$('trkCode').value.trim().toUpperCase(), er=$('trkErr');
+  if(code.length<4){ er.textContent='Please enter your order code.'; return; }
+  $('trkResult').style.display='none'; er.textContent='Checking…';
+  trkJsonp(code,function(r){
+    if(!r){ er.textContent='Could not reach the server. Please try again.'; return; }
+    if(!r.ok){ er.textContent='Order not found — please check your code.'; return; }
+    er.textContent=''; renderTrack(r);
+  });
+}
+function renderTrack(r){
+  var st=String(r.status||'NEW').toUpperCase(), res=$('trkResult');
+  var head='<div class="trk-head"><div class="d">'+(r.drive||'Your order')+'</div><div class="c">'+(r.code||'')+(r.games_count?(' · '+r.games_count+' games'):'')+'</div></div>';
+  if(st==='CANCELLED'){ res.innerHTML=head+'<div class="trk-cancel">✕ This order was cancelled.<br>Message our Facebook page if you have questions.</div>'; res.style.display=''; return; }
+  var idx=0; for(var i=0;i<TRK_STEPS.length;i++){ if(TRK_STEPS[i].k===st){ idx=i; break; } }
+  var li='';
+  for(var j=0;j<TRK_STEPS.length;j++){
+    var cls=j<idx?'done':(j===idx?'done now':'');
+    li+='<li class="trk-step '+cls+'"><b>'+TRK_STEPS[j].t+'</b><span>'+TRK_STEPS[j].s+'</span></li>';
+  }
+  res.innerHTML=head+'<ul class="trk-steps">'+li+'</ul>'; res.style.display='';
+}
 
 loadCart(); renderGames(); updateCart();
 </script>
