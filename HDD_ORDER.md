@@ -56,6 +56,10 @@ Gaming Store website / HDD-selling work. Keep it short — core only.
   - Order ref is saved on the device (`doofen_order_v1`); a **VIEW MY ORDER**
     banner/button on checkout.html + hdd.html lets the buyer return to it.
   - COD is gated the same as QR Ph (both wait for approve).
+  - On submit the **cart is cleared**; the confirmed screen has a **DONE · BACK
+    TO SHOP** button (`finishOrder()`) that clears the saved order + cart and
+    returns to hdd.html, so the buyer ends at home after approval.
+  - Address form: **no email field** (removed Dec 15).
 - **Admin modes** (owner-only, `pw=ORDERS_ADMIN_KEY`): `admin_orders_list`,
   `admin_orders_set` (code,status), `admin_orders_del`. Public: `track` (by code).
 - **DOOFEN Controller → ORDERS tab** (in `DOOFEN_Admin.html`, OTA via Drive):
@@ -64,6 +68,13 @@ Gaming Store website / HDD-selling work. Keep it short — core only.
   (Preparing → Out for delivery → Delivered). FCM push alerts on new orders.
   Owner can also approve manually by setting the Status cell (col C) in the
   DOOFEN Orders Sheet (Orders tab) to APPROVED/REJECTED.
+  - **Speed (Dec 15):** Controller ORDERS tab **auto-refreshes every 5s** while
+    open (silent `admin_orders_list`, re-renders only on change) so new orders +
+    status changes appear without manual pull-to-refresh; **APPROVE/Reject now
+    re-renders the card instantly** (ordSet calls ordRender on the optimistic
+    update). Apps Script isn't true real-time (~a few seconds per round-trip);
+    for truly instant push-refresh we'd need the 'hdd' FCM to refresh the app
+    (Android rebuild) or a realtime backend (Firebase).
 - Secrets (KEY, ADMIN_KEY, FCM_SA, SHEET_ID, webhooks, tokens) are **never** put
   in chat, URLs, or the public website repo. Owner pastes credentials himself.
 
