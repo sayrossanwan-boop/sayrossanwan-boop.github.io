@@ -409,20 +409,21 @@ footer .fl a:hover{color:var(--pink2)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast .ti{color:#ffcf3a;font-weight:800;margin-right:4px}
 /* clean drive-fill progress bar (bottom) */
-.drivebar{position:fixed;left:0;right:0;bottom:60px;z-index:44;display:none;padding:10px 16px 11px;
-  background:#140726f7;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #ffffff14;box-shadow:0 -10px 26px -10px #000d}
+.drivebar{position:fixed;left:0;right:0;bottom:70px;z-index:44;display:none;padding:0 16px;pointer-events:none}
 .drivebar.on{display:block}
 .drivebar .inner{max-width:1000px;margin:0 auto;padding-right:72px}
 .db-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
-.db-used{font-family:Rajdhani,sans-serif;font-weight:600;font-size:15px;color:#efe3fb;white-space:nowrap}
-.db-used b{font-weight:700;font-size:17px;color:#fff}
-.db-rem{font-family:Rajdhani,sans-serif;font-weight:600;font-size:13.5px;color:#9b84b8;white-space:nowrap}
-.db-rem.over{color:#ff8fa8}
-.db-track{height:9px;border-radius:999px;background:#2a1540;overflow:hidden;box-shadow:0 2px 5px #0007 inset}
-.db-track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 10px #ff46c866;transition:width .45s var(--ease),background .3s}
-.db-track.full i{background:linear-gradient(90deg,#ff9a4d,#ff4d6d);box-shadow:0 0 12px #ff4d6d88}
-body.pcbar-on{padding-bottom:132px}
-body.pcbar-on .pc-fab{bottom:140px}
+.db-used{font-family:Rajdhani,sans-serif;font-weight:700;font-size:15px;color:#f3e9fc;white-space:nowrap;text-shadow:0 1px 4px #000,0 2px 3px #000c,0 0 10px #000b}
+.db-used b{font-weight:700;font-size:18px;color:#fff}
+.db-rem{font-family:Rajdhani,sans-serif;font-weight:700;font-size:13.5px;color:#d6c6ec;white-space:nowrap;text-shadow:0 1px 4px #000,0 2px 3px #000c,0 0 10px #000b}
+.db-rem.over{color:#ff9fb0}
+.db-track{height:11px;border-radius:999px;background:#1a0b2e;overflow:hidden;border:1px solid #ffffff1f;
+  box-shadow:0 9px 20px -5px #000f,0 3px 7px -2px #000d,0 2px 0 #00000066,0 1px 0 #ffffff2b inset}
+.db-track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--pink));
+  box-shadow:0 0 12px #ff46c8aa,0 1px 0 #ffffff55 inset,0 -2px 4px #00000066 inset;transition:width .45s var(--ease),background .3s}
+.db-track.full i{background:linear-gradient(90deg,#ff9a4d,#ff4d6d);box-shadow:0 0 14px #ff4d6daa,0 1px 0 #ffffff55 inset}
+body.pcbar-on{padding-bottom:120px}
+body.pcbar-on .pc-fab{bottom:132px}
 </style>
 </head>
 <body>
@@ -675,15 +676,15 @@ function updateCart(){
   var bn=$('bnBadge'); if(bn){bn.textContent=picks.length; bn.classList.toggle('on',picks.length>0);}
   if(CAP){
     $('shName').textContent=CAP.label+' External HDD';
-    $('shUse').innerHTML=u+' GB <small>/ '+cap+' GB</small>';
+    $('shUse').innerHTML=Math.round(u)+' GB <small>/ '+cap+' GB</small>';
     $('shUse').style.color=overCap()?'#ff8fa8':'';
     $('shBar').querySelector('i').style.width=pct+'%';
     $('shBar').classList.toggle('full',pct>=100);
-    $('shRem').innerHTML = overCap()? '<span class="over">Over by '+(u-cap)+' GB</span>' : (rem+' GB remaining');
+    $('shRem').innerHTML = overCap()? '<span class="over">Over by '+Math.round(u-cap)+' GB</span>' : (Math.round(rem)+' GB remaining');
     $('shResv').textContent=RESERVE_PCT+'% reserved';
   } else {
     $('shName').textContent='No drive yet';
-    $('shUse').innerHTML=u+' GB <small>selected</small>';
+    $('shUse').innerHTML=Math.round(u)+' GB <small>selected</small>';
     $('shBar').querySelector('i').style.width='0%';
     $('shBar').classList.remove('full');
     $('shRem').textContent='Pick a drive to see what fits';
@@ -706,12 +707,12 @@ function updateDriveBar(){
   document.body.classList.toggle('pcbar-on', on);
   bar.classList.toggle('on', on);
   if(!on) return;
-  var pct=cap?Math.min(100,Math.round(u/cap*100)):0, rem=cap-u, over=overCap();
-  $('dbUsed').textContent=u;
+  var uR=Math.round(u), pct=cap?Math.min(100,Math.round(u/cap*100)):0, rem=cap-uR, over=overCap();
+  $('dbUsed').textContent=uR;
   $('dbTotal').textContent=cap;
   $('dbFill').style.width=pct+'%';
   $('dbTrack').classList.toggle('full', pct>=100);
-  var r=$('dbRem'); r.textContent = over ? ('Over by '+(u-cap)+' GB') : (rem+' GB free');
+  var r=$('dbRem'); r.textContent = over ? ('Over by '+Math.round(u-cap)+' GB') : (rem+' GB free');
   r.classList.toggle('over', over);
 }
 // mark games that no longer fit as FULL + dim (games that still fit stay addable)
