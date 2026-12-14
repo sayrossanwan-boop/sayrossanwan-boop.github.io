@@ -69,10 +69,11 @@ section{padding:18px 0}
 @keyframes rise{to{opacity:1;transform:none}}
 /* capacity cards */
 .caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.cap{position:relative;border:1.5px solid var(--line);border-radius:14px;background:#12091ccc;padding:16px 14px;cursor:pointer;text-align:center;
-  transition:transform .25s var(--pop),border-color .2s,box-shadow .25s,background .3s}
-.cap:hover{transform:translateY(-4px);border-color:var(--pink2)}
-.cap.sel{border-color:var(--pink);box-shadow:0 0 24px #ff46c866;background:linear-gradient(180deg,#ff46c822,#12091ccc)}
+.cap{position:relative;border:1px solid #ffffff12;border-radius:16px;background:#1b0b2f;padding:16px 14px;cursor:pointer;text-align:center;
+  box-shadow:0 10px 24px #0000008c,0 2px 6px #00000070;
+  transition:transform .25s var(--pop),border-color .2s,box-shadow .3s var(--ease),background .3s}
+.cap:hover{transform:translateY(-5px);border-color:#ff7ad94d;box-shadow:0 18px 40px #000000a6}
+.cap.sel{border-color:transparent;box-shadow:0 12px 30px #000000a6,0 0 0 1.5px var(--pink),0 0 26px #ff46c86e;background:linear-gradient(180deg,#ff46c822,#1b0b2f)}
 .cap .sz{font-family:Orbitron;font-weight:900;font-size:22px;color:#fff}
 .cap .pr{font-family:Orbitron;font-weight:900;font-size:17px;color:var(--pink2);margin:6px 0 4px}
 .cap .fit{color:#c9b0de;font-size:13px}
@@ -92,10 +93,11 @@ section{padding:18px 0}
 .filt.on{border-color:var(--pink2);background:linear-gradient(180deg,#ff46c8,#d81e98);color:#fff}
 /* games grid */
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
-.g{border:1.5px solid var(--line);border-radius:14px;background:#12091ccc;overflow:hidden;display:flex;flex-direction:column;
-  transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
-.g:hover{transform:translateY(-3px);border-color:var(--pink2)}
-.g.in{border-color:var(--gold);box-shadow:0 0 18px #ffcf3a40}
+.g{border:1px solid #ffffff12;border-radius:16px;background:#1b0b2f;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 12px 28px #000000a6,0 3px 8px #00000080;
+  transition:transform .28s var(--ease),box-shadow .3s var(--ease),border-color .25s}
+.g:hover{transform:translateY(-6px);border-color:#ff7ad94d;box-shadow:0 22px 48px #000000bf,0 0 26px #ff46c83a}
+.g.in{border-color:transparent;box-shadow:0 12px 28px #000000a6,0 0 0 1.5px var(--gold),0 0 24px #ffcf3a5c}
 .g.pulse{animation:cardpop .4s var(--pop)}
 @keyframes cardpop{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
 .cover{position:relative;aspect-ratio:600/900;background:linear-gradient(145deg,#2a1540,#140a22);overflow:hidden}
@@ -109,11 +111,12 @@ section{padding:18px 0}
 .g .body{padding:12px;display:flex;flex-direction:column;flex:1}
 .g h4{font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;margin:0 0 3px;line-height:1.25}
 .g .sz{color:#b79bd1;font-size:13.5px;margin-bottom:10px}
-.g button{margin-top:auto;width:100%;padding:10px;border-radius:10px;font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;cursor:pointer;border:1.5px solid #fff0c2;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--goldink);
-  transition:transform .2s var(--pop),filter .2s,background .25s,border-color .25s,color .2s}
-.g button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.g button{margin-top:auto;width:100%;padding:11px;border-radius:11px;font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;cursor:pointer;border:1px solid #fff0c2;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--goldink);
+  box-shadow:0 8px 18px #ffcf3a4d,0 2px 5px #00000066;
+  transition:transform .2s var(--pop),filter .2s,box-shadow .25s,background .25s,border-color .25s,color .2s}
+.g button:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 12px 26px #ffcf3a66,0 3px 8px #00000080}
 .g button:active{transform:scale(.93)}
-.g button.rm{background:#2a0a1a;border-color:#ff6b8a;color:#ffd3dd}
+.g button.rm{background:#2a0a1a;border-color:#ff6b8a;color:#ffd3dd;box-shadow:0 6px 16px #ff6b8a3a,0 2px 5px #00000066}
 .empty{text-align:center;color:#b79bd1;padding:40px 10px;grid-column:1/-1}
 /* ===== DOCK + SHEET ===== */
 .shbg{position:fixed;inset:0;z-index:38;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
@@ -344,7 +347,7 @@ function renderGames(){
     return '<div class="g'+(inc?' in':'')+'" id="card_'+g.id+'">'
       + '<div class="cover">'+cov+'<span class="plbadge">'+esc(pl)+'</span><span class="inflag">&#10003;</span></div>'
       + '<div class="body"><h4>'+esc(g.title)+'</h4><div class="sz">'+g.gb+' GB</div>'
-      + '<button class="'+(inc?'rm':'')+'" onclick="toggle(\''+g.id+'\')">'+(inc?'&#10003; ADDED — REMOVE':'ADD')+'</button></div></div>';
+      + '<button class="'+(inc?'rm':'')+'" onclick="toggle(\''+g.id+'\')">'+(inc?'&#10003; ADDED — REMOVE':'+ ADD')+'</button></div></div>';
   }).join('');
 }
 function toggle(id){
