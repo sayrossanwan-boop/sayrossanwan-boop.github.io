@@ -49,10 +49,17 @@ Gaming Store website / HDD-selling work. Keep it short — core only.
 - **Code is HELD until the owner approves** (buyer never sees it on submit):
   - `hdd_submit` creates the row **status WAITING** and returns `{ok,ref:code}`
     (ref = the order code; value is just a reference, not a secret).
-  - checkout.html shows a **"Waiting for confirmation"** screen — QR Ph image to
-    scan (QR orders) or a review message (COD) — and **polls `mode=track&code=ref`
-    every ~6s**. Reveals the order code only when status becomes **APPROVED**;
-    shows a declined screen on **REJECTED**.
+  - QR Ph flow is **2 steps**: first a **"Pay with QR Ph"** screen (smaller QR,
+    little white padding) — scan + pay exact + **OPEN FB & SEND RECEIPT** + an
+    **I'VE PAID · CONTINUE** button — and only after the buyer taps "I've paid"
+    does it move to **"Waiting for confirmation"** (saved order carries a `paid`
+    flag; VIEW MY ORDER resumes to the right step). COD skips the pay step and
+    goes straight to waiting. Receipt currently goes via the **FB page** (same as
+    the Dooftools buy flow's manual verify); a true in-app receipt upload
+    (attached to the order, viewable in the Controller) is a possible next step
+    (needs backend). The page **polls `mode=track&code=ref` every ~6s** and
+    reveals the order code only when status becomes **APPROVED**; shows a declined
+    screen on **REJECTED**.
   - Order ref is saved on the device (`doofen_order_v1`); a **VIEW MY ORDER**
     banner/button on checkout.html + hdd.html lets the buyer return to it.
   - COD is gated the same as QR Ph (both wait for approve).
