@@ -69,8 +69,15 @@ nav .links a:hover{opacity:1;color:var(--pink2)}
 /* hero */
 .hero{padding:42px 0 10px;text-align:center}
 h1{font-family:Orbitron;font-weight:900;font-size:clamp(30px,6vw,52px);letter-spacing:3px;margin:8px 0 10px;
-  background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 14px #ff46c855)}
+  background:
+    linear-gradient(110deg,transparent 36%,#ffffff 46%,#ffffff 54%,transparent 64%),
+    linear-gradient(90deg,var(--cyan),var(--pink));
+  background-size:280% 100%,100% 100%;background-position:170% 0,0 0;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 #2a0b48) drop-shadow(0 2px 0 #1b0631) drop-shadow(0 3px 5px #000c) drop-shadow(0 0 18px #ff46c866) drop-shadow(0 0 30px #4fd8ff33);
+  animation:bydShine 4.2s ease-in-out infinite}
+@keyframes bydShine{0%{background-position:170% 0,0 0}55%,100%{background-position:-70% 0,0 0}}
+@media(prefers-reduced-motion:reduce){h1{animation:none;background-position:50% 0,0 0}}
 .hero p{font-size:18px;color:#e3cdf2;max-width:620px;margin:0 auto 14px}
 .shipbar{display:inline-flex;align-items:center;gap:10px;margin-top:4px;padding:9px 18px;border-radius:999px;
   border:1.5px solid var(--gold);background:#2a2206cc;color:#ffe9a8;font-weight:600;font-size:15px;box-shadow:0 0 22px #ffcf3a33}
@@ -451,7 +458,6 @@ body.pcbar-on .pc-fab{bottom:132px}
 <div class="hero wrap reveal">
   <h1>BUILD YOUR DRIVE</h1>
   <p>Pick a drive, add the games you want &mdash; we'll load them for you. Just plug into your PC or console and play.</p>
-  <div class="shipbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7zM7 19a2 2 0 100-4 2 2 0 000 4zM18 19a2 2 0 100-4 2 2 0 000 4z"/></svg>FREE nationwide shipping via J&amp;T</div>
 </div>
 
 <div class="wrap">
