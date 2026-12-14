@@ -133,6 +133,11 @@ section{padding:18px 0}
 .g button:active{transform:scale(.93)}
 .g button.rm{background:linear-gradient(180deg,#ff2d46,#cc0a24);border-color:#ff8a9c;color:#fff;text-shadow:0 1px 2px #00000070;box-shadow:0 8px 18px #ff1f3d70,0 2px 5px #00000066}
 .g button.rm:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 12px 26px #ff1f3d90,0 3px 8px #00000080}
+/* can't-fit (drive full) state */
+.g.nofit{opacity:.52;filter:saturate(.55)}
+.g.nofit .cover img{filter:grayscale(.45)}
+.g button.full{background:linear-gradient(180deg,#3a2550,#271636);border:1px solid #ffffff1f;color:#b79bd1;cursor:not-allowed;text-shadow:none;box-shadow:0 3px 8px -3px #0009,0 1px 0 #ffffff14 inset}
+.g button.full:hover{filter:none;transform:none;box-shadow:0 3px 8px -3px #0009,0 1px 0 #ffffff14 inset}
 .empty{text-align:center;color:#b79bd1;padding:40px 10px;grid-column:1/-1}
 /* ===== DOCK + SHEET ===== */
 .shbg{position:fixed;inset:0;z-index:38;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
@@ -403,6 +408,21 @@ footer .fl a:hover{color:var(--pink2)}
   opacity:0;pointer-events:none;transition:opacity .28s,transform .28s var(--pop)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast .ti{color:#ffcf3a;font-weight:800;margin-right:4px}
+/* clean drive-fill progress bar (bottom) */
+.drivebar{position:fixed;left:0;right:0;bottom:60px;z-index:44;display:none;padding:10px 16px 11px;
+  background:#140726f7;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #ffffff14;box-shadow:0 -10px 26px -10px #000d}
+.drivebar.on{display:block}
+.drivebar .inner{max-width:1000px;margin:0 auto;padding-right:72px}
+.db-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
+.db-used{font-family:Rajdhani,sans-serif;font-weight:600;font-size:15px;color:#efe3fb;white-space:nowrap}
+.db-used b{font-weight:700;font-size:17px;color:#fff}
+.db-rem{font-family:Rajdhani,sans-serif;font-weight:600;font-size:13.5px;color:#9b84b8;white-space:nowrap}
+.db-rem.over{color:#ff8fa8}
+.db-track{height:9px;border-radius:999px;background:#2a1540;overflow:hidden;box-shadow:0 2px 5px #0007 inset}
+.db-track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 10px #ff46c866;transition:width .45s var(--ease),background .3s}
+.db-track.full i{background:linear-gradient(90deg,#ff9a4d,#ff4d6d);box-shadow:0 0 12px #ff4d6d88}
+body.pcbar-on{padding-bottom:132px}
+body.pcbar-on .pc-fab{bottom:140px}
 </style>
 </head>
 <body>
@@ -608,6 +628,7 @@ function renderGames(){
       + '<div class="body"><h4>'+esc(g.title)+'</h4><div class="sz">'+g.gb+' GB</div>'
       + '<button class="'+(inc?'rm':'')+'" onclick="toggle(\''+g.id+'\')">'+(inc?'&#10003; ADDED':'+ ADD')+'</button></div></div>';
   }).join('');
+  if(typeof updateFitStates==='function')updateFitStates();
 }
 function toggle(id){
   var g=GAMES.filter(function(x){return x.id===id;})[0];
@@ -675,7 +696,37 @@ function updateCart(){
   $('shList').innerHTML = picks.length
     ? picks.map(function(g){return '<div class="si">'+esc(g.title)+' <span class="sg">'+g.gb+' GB</span><span class="x" onclick="toggle(\''+g.id+'\')">&times;</span></div>';}).join('')
     : '<p style="color:#b79bd1;font-size:15px;margin:4px 0">No games selected yet.</p>';
+  updateDriveBar(); updateFitStates();
   buildSummary(); saveCart();
+}
+// clean bottom progress bar — shows only when a drive is picked AND at least 1 game added
+function updateDriveBar(){
+  var bar=$('driveBar'); if(!bar) return;
+  var picks=pickedGames().length, u=usedGB(), cap=usableGB(), on=(CAP && picks>0);
+  document.body.classList.toggle('pcbar-on', on);
+  bar.classList.toggle('on', on);
+  if(!on) return;
+  var pct=cap?Math.min(100,Math.round(u/cap*100)):0, rem=cap-u, over=overCap();
+  $('dbUsed').textContent=u;
+  $('dbTotal').textContent=cap;
+  $('dbFill').style.width=pct+'%';
+  $('dbTrack').classList.toggle('full', pct>=100);
+  var r=$('dbRem'); r.textContent = over ? ('Over by '+(u-cap)+' GB') : (rem+' GB free');
+  r.classList.toggle('over', over);
+}
+// mark games that no longer fit as FULL + dim (games that still fit stay addable)
+function updateFitStates(){
+  var hasCap=!!CAP, u=usedGB(), cap=usableGB();
+  GAMES.forEach(function(g){
+    var card=$('card_'+g.id); if(!card) return;
+    var picked=!!PICK[g.id];
+    var fits = !hasCap || picked || (u+g.gb<=cap);
+    card.classList.toggle('nofit', hasCap && !picked && !fits);
+    var btn=card.querySelector('.body > button'); if(!btn) return;
+    if(picked){ btn.className='rm'; btn.innerHTML='&#10003; ADDED'; btn.disabled=false; }
+    else if(hasCap && !fits){ btn.className='full'; btn.innerHTML='FULL'; btn.disabled=true; }
+    else { btn.className=''; btn.innerHTML='+ ADD'; btn.disabled=false; }
+  });
 }
 function buildSummary(){
   var picks=pickedGames();
@@ -883,6 +934,16 @@ function renderTrack(r){
 loadCart(); renderGames(); updateCart();
 if(location.hash==='#checkout')setTimeout(function(){try{if(CAP)openCheckout();}catch(e){}},450); else if(location.hash==='#track')setTimeout(openTrack,300);
 </script>
+
+<div class="drivebar" id="driveBar">
+  <div class="inner">
+    <div class="db-top">
+      <span class="db-used"><b id="dbUsed">0</b> / <span id="dbTotal">0</span> GB</span>
+      <span class="db-rem" id="dbRem"></span>
+    </div>
+    <div class="db-track" id="dbTrack"><i id="dbFill"></i></div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
