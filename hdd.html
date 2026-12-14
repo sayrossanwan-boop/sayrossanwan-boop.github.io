@@ -396,6 +396,13 @@ footer .fl a:hover{color:var(--pink2)}
 .pc-fab.pc-idle{opacity:.78}
 .pc-fab svg{width:19px;height:19px;color:var(--cyan);pointer-events:none}
 .pc-fab span{pointer-events:none}
+/* warning toast */
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(16px);z-index:60;max-width:92%;width:max-content;
+  background:linear-gradient(180deg,#3a1030,#280a22);border:1px solid #ff7ad9;color:#ffe3b3;font-family:Rajdhani,system-ui,sans-serif;font-weight:600;font-size:15px;text-align:center;
+  padding:13px 20px;border-radius:14px;box-shadow:0 16px 36px -10px #000f,0 4px 0 #1a0714,0 0 22px #ff46c84d,0 1px 0 #ffffff26 inset;
+  opacity:0;pointer-events:none;transition:opacity .28s,transform .28s var(--pop)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast .ti{color:#ffcf3a;font-weight:800;margin-right:4px}
 </style>
 </head>
 <body>
@@ -627,7 +634,7 @@ function fillDrive(){
   if(!added)flashWarn('Nothing else fits — the drive is full or the remaining games are too large.');
 }
 var warnT;
-function flashWarn(m){var d=$('dUse');if(!d)return;$('dock').classList.add('show');d.textContent=m;d.style.color='#ffcf80';clearTimeout(warnT);warnT=setTimeout(function(){d.style.color='';updateCart();},3200);}
+function flashWarn(m){var t=$('toast');if(t){t.innerHTML='<span class="ti">!</span>'+esc(m);t.classList.add('on');clearTimeout(warnT);warnT=setTimeout(function(){t.classList.remove('on');},3400);return;}var d=$('dUse');if(!d)return;$('dock').classList.add('show');d.textContent=m;d.style.color='#ffcf80';clearTimeout(warnT);warnT=setTimeout(function(){d.style.color='';updateCart();},3200);}
 function bumpDock(){var b=$('bnBadge');if(!b)return;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
 
 /* CART persistence (localStorage, per device) */
@@ -876,6 +883,8 @@ function renderTrack(r){
 loadCart(); renderGames(); updateCart();
 if(location.hash==='#checkout')setTimeout(function(){try{if(CAP)openCheckout();}catch(e){}},450); else if(location.hash==='#track')setTimeout(openTrack,300);
 </script>
+
+<div class="toast" id="toast"></div>
 
 <!-- PC Checker re-open button -->
 <button class="pc-fab" id="pcFab" type="button" aria-label="Open PC Checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>PC Checker</span></button>
