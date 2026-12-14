@@ -12,6 +12,12 @@
 <style>
 :root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--line:#6a3b88;--gold:#ffcf3a;--gold2:#ffe07a;--goldink:#241a00;--ease:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box}
+/* tap: kill the gray box + text-selection box on controls; shaped press feedback */
+*{-webkit-tap-highlight-color:transparent}
+button,a,label,.bn,.btn,.si,.cart-clear,.cd-links a,[onclick]{
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+input,textarea,select{-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+.btn:active{box-shadow:0 0 0 2px #fff0c2,0 0 20px #ffcf3a88 !important}
 body{margin:0;padding-bottom:78px;min-height:100dvh;display:flex;flex-direction:column;font-family:Poppins,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:17px;color:#f6e8fa;background:#170b2b}
 body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#1a0b3add,#2a0d3ee6 55%,#170b2bf2);z-index:-1}
 a{color:inherit;text-decoration:none}

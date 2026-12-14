@@ -23,6 +23,15 @@
 @font-face{font-family:Rajdhani;font-weight:500;src:url(Rajdhani-Medium.woff)}
 @font-face{font-family:Rajdhani;font-weight:600;src:url(Rajdhani-SemiBold.woff)}
 *{box-sizing:border-box}
+/* tap: kill the gray box + text-selection box on controls; keep text copyable; shaped press feedback */
+*{-webkit-tap-highlight-color:transparent}
+button,a,label,.cap,.filt,.g,.bn,.pc-ddb,.pc-opt,.pc-rfb,.pc-fab,.coptab,.rmx,.navcart,.cpy,.coX,.addrpick,.meta,[onclick]{
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+input,textarea,select{-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+.ordcode,.summary,.copnote,.co p{-webkit-user-select:text;user-select:text}
+.cap:active{box-shadow:0 0 0 2px #ff7ad9,0 0 18px #ff46c877,0 10px 24px #000000a6}
+.filt:active{box-shadow:0 0 0 1.5px #ff7ad9,0 0 12px #ff46c866}
+.g:active{box-shadow:0 0 0 2px #ff7ad9,0 0 22px #ff46c866,0 12px 28px #000000a6}
 html{scroll-behavior:smooth}
 body{margin:0;padding-bottom:72px;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:18px;color:#f6e8fa;
   background:#170b2b url(img/bg.jpg) center/cover fixed;line-height:1.45}
