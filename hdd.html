@@ -387,13 +387,15 @@ footer .fl a:hover{color:var(--pink2)}
 .pcbar .act .chg{border-color:#4fd8ff55;color:#9fe6ff}
 .pcbar .act button:hover{filter:brightness(1.25)}
 /* re-open FAB */
-.pc-fab{position:fixed;right:16px;bottom:78px;z-index:47;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;border:1px solid #4fd8ff55;
-  background:radial-gradient(120% 120% at 30% 25%,#24344f,#140b24);color:#dff4ff;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
-  box-shadow:0 10px 24px -8px #000f,0 3px 0 #0b1a2b,0 0 0 4px #4fd8ff14,0 1px 0 #ffffff33 inset;transition:box-shadow .2s,transform .12s var(--pop)}
+.pc-fab{position:fixed;right:16px;bottom:78px;z-index:47;display:flex;align-items:center;gap:8px;padding:11px 15px 11px 13px;border-radius:999px;border:1px solid #4fd8ff55;
+  background:radial-gradient(135% 135% at 25% 20%,#223450,#140b24);color:#dff4ff;font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:.5px;
+  cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
+  box-shadow:0 10px 24px -8px #000f,0 3px 0 #0b1a2b,0 0 0 4px #4fd8ff14,0 1px 0 #ffffff33 inset;transition:box-shadow .2s,transform .12s var(--pop),opacity .25s}
 .pc-fab:hover{box-shadow:0 14px 30px -8px #000f,0 3px 0 #0b1a2b,0 0 0 5px #4fd8ff22,0 1px 0 #ffffff33 inset}
-.pc-fab.pc-grab{cursor:grabbing;transform:scale(1.08);box-shadow:0 18px 36px -8px #000f,0 0 0 6px #4fd8ff2e,0 1px 0 #ffffff33 inset}
-.pc-fab.pc-idle{opacity:.72}
-.pc-fab svg{width:24px;height:24px;color:var(--cyan);pointer-events:none}
+.pc-fab.pc-grab{cursor:grabbing;transform:scale(1.06);box-shadow:0 18px 36px -8px #000f,0 0 0 6px #4fd8ff2e,0 1px 0 #ffffff33 inset}
+.pc-fab.pc-idle{opacity:.78}
+.pc-fab svg{width:19px;height:19px;color:var(--cyan);pointer-events:none}
+.pc-fab span{pointer-events:none}
 </style>
 </head>
 <body>
@@ -876,7 +878,7 @@ if(location.hash==='#checkout')setTimeout(function(){try{if(CAP)openCheckout();}
 </script>
 
 <!-- PC Checker re-open button -->
-<button class="pc-fab" id="pcFab" type="button" aria-label="Open PC Checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+<button class="pc-fab" id="pcFab" type="button" aria-label="Open PC Checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>PC Checker</span></button>
 
 <!-- PC Checker pop-up -->
 <div class="pc-ov" id="pcOv">
@@ -974,17 +976,20 @@ g('pcSkip').addEventListener('click',closePC);
 g('pcOv').addEventListener('click',function(e){if(e.target===g('pcOv'))closePC();});
 // draggable FAB (iOS AssistiveTouch style): drag anywhere, snap to nearest side, tap to open
 (function(){
-  var fab=g('pcFab');var dragging=false,moved=false,sx=0,sy=0,offx=0,offy=0,idleT;
+  var fab=g('pcFab');var dragging=false,moved=false,sx=0,sy=0,offx=0,offy=0,idleT,suppressClick=false;
   function clamp(x,y){var w=fab.offsetWidth,h=fab.offsetHeight,m=8;
     x=Math.max(m,Math.min(window.innerWidth-w-m,x));y=Math.max(m,Math.min(window.innerHeight-h-m,y));return[x,y];}
   function place(x,y){var p=clamp(x,y);fab.style.left=p[0]+'px';fab.style.top=p[1]+'px';fab.style.right='auto';fab.style.bottom='auto';return p;}
   function idle(){clearTimeout(idleT);fab.classList.remove('pc-idle');idleT=setTimeout(function(){fab.classList.add('pc-idle');},2600);}
   function savePos(x,y){try{localStorage.setItem('doofen_fab_pos',JSON.stringify({x:x,y:y}));}catch(e){}}
   fab.addEventListener('pointerdown',function(e){dragging=true;moved=false;sx=e.clientX;sy=e.clientY;var r=fab.getBoundingClientRect();offx=e.clientX-r.left;offy=e.clientY-r.top;fab.classList.add('pc-grab');fab.style.transition='none';try{fab.setPointerCapture(e.pointerId);}catch(_){}idle();});
-  fab.addEventListener('pointermove',function(e){if(!dragging)return;if(!moved&&(Math.abs(e.clientX-sx)>4||Math.abs(e.clientY-sy)>4))moved=true;if(moved){place(e.clientX-offx,e.clientY-offy);e.preventDefault();}});
-  fab.addEventListener('pointerup',function(e){if(!dragging)return;dragging=false;fab.classList.remove('pc-grab');fab.style.transition='';
-    if(moved){var r=fab.getBoundingClientRect();var toLeft=(r.left+r.width/2)<window.innerWidth/2;var x=toLeft?8:window.innerWidth-r.width-8;var p=place(x,r.top);savePos(p[0],p[1]);idle();}
-    else{openPC();}});
+  fab.addEventListener('pointermove',function(e){if(!dragging)return;if(!moved&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8))moved=true;if(moved){place(e.clientX-offx,e.clientY-offy);e.preventDefault();}});
+  function endDrag(e){if(!dragging)return;dragging=false;fab.classList.remove('pc-grab');fab.style.transition='';
+    if(moved){var r=fab.getBoundingClientRect();var toLeft=(r.left+r.width/2)<window.innerWidth/2;var x=toLeft?8:window.innerWidth-r.width-8;var p=place(x,r.top);savePos(p[0],p[1]);suppressClick=true;setTimeout(function(){suppressClick=false;},450);idle();}}
+  fab.addEventListener('pointerup',endDrag);
+  fab.addEventListener('pointercancel',function(){dragging=false;fab.classList.remove('pc-grab');});
+  // open via click (most reliable on touch); ignore the click that follows a real drag
+  fab.addEventListener('click',function(e){if(suppressClick){suppressClick=false;e.preventDefault();e.stopPropagation();return;}openPC();});
   window.addEventListener('resize',function(){if(fab.style.left){var r=fab.getBoundingClientRect();place(r.left,r.top);}});
   // restore saved position
   try{var sp=JSON.parse(localStorage.getItem('doofen_fab_pos')||'null');if(sp)place(sp.x,sp.y);}catch(e){}
