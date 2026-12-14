@@ -78,10 +78,12 @@ nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;bac
 .empty .ic{font-size:54px}
 .empty p{color:#cdb6e6;margin:14px 0 20px}
 /* sticky checkout bar (always visible) */
-.cartbar{position:fixed;left:0;right:0;bottom:60px;z-index:42;display:none;background:#160c2bf6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -12px 28px -10px #000e;padding:11px 16px;padding-bottom:11px}
-.cartbar.on{display:block;animation:cbup .3s var(--ease)}
+.cartbar{position:fixed;left:0;right:0;bottom:70px;z-index:42;display:none;padding:0 12px;pointer-events:none}
+.cartbar.on{display:block;animation:cbup .32s var(--ease)}
 @keyframes cbup{from{transform:translateY(16px);opacity:.4}to{transform:none;opacity:1}}
-.cartbar .cbin{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.cartbar .cbin{pointer-events:auto;max-width:840px;margin:0 auto;display:flex;align-items:center;gap:14px;
+  background:#1d1338;border:1px solid #ffffff24;border-radius:18px;padding:12px 15px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 22px 46px -16px #000f,0 10px 22px -12px #000d,0 2px 0 #00000055,0 1px 0 #ffffff26 inset}
 .cbtot{flex:1;min-width:0}
 .cbtot .cbl{color:#9b84b8;font-size:12px;font-weight:500}
 .cbtot .cbv{font-family:Poppins;font-weight:800;font-size:23px;letter-spacing:-.5px;color:#ffe07a;line-height:1.05}
