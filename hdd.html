@@ -507,7 +507,7 @@ function renderGames(){
   if(!list.length){$('gamesGrid').innerHTML='<div class="empty">No games found.</div>';return;}
   $('gamesGrid').innerHTML=list.map(function(g){
     var inc=!!PICK[g.id];
-    var chain=coverChain(g.steam);
+    var chain=g.img?[g.img].concat(coverChain(g.steam)):coverChain(g.steam);
     var cov = chain.length
       ? '<img loading="lazy" alt="'+esc(g.title)+'" src="'+chain[0]+'" data-chain="'+esc(JSON.stringify(chain))+'" data-i="0" onerror="nextCover(this)">'
       : '<div class="ph">'+esc(g.title)+'</div>';
