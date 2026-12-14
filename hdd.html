@@ -403,8 +403,8 @@ var GAMES = [
   {title:"Grand Theft Auto V", gb:110, plat:"Both", genre:"Open World", steam:"271590"},
   {title:"Red Dead Redemption 2", gb:120, plat:"Both", genre:"Open World", steam:"1174180"},
   {title:"Elden Ring", gb:60, plat:"Both", genre:"RPG", steam:"1245620"},
-  {title:"God of War (2018)", gb:70, plat:"Both", genre:"Action RPG", steam:"1593500"},
-  {title:"God of War Ragnarök", gb:120, plat:"Both", genre:"Action RPG", steam:"2322010"},
+  {title:"God of War (2018)", gb:70, plat:"Both", genre:"RPG", steam:"1593500"},
+  {title:"God of War Ragnarök", gb:120, plat:"Both", genre:"RPG", steam:"2322010"},
   {title:"Cyberpunk 2077", gb:70, plat:"Both", genre:"RPG", steam:"1091500"},
   {title:"Marvel's Spider-Man Remastered", gb:75, plat:"Both", genre:"Action", steam:"1817070"},
   {title:"Marvel's Spider-Man 2", gb:140, plat:"PS", genre:"Action", steam:"2651280"},
@@ -419,9 +419,9 @@ var GAMES = [
   {title:"NBA 2K24", gb:150, plat:"Both", genre:"Sports", steam:"2338770"},
   {title:"Tekken 8", gb:100, plat:"Both", genre:"Fighting", steam:"1778820"},
   {title:"Mortal Kombat 1", gb:140, plat:"Both", genre:"Fighting", steam:"1971870"},
-  {title:"Assassin's Creed Valhalla", gb:90, plat:"Both", genre:"Action RPG", steam:"2208920"},
-  {title:"Horizon Zero Dawn", gb:70, plat:"Both", genre:"Action RPG", steam:"1151640"},
-  {title:"Horizon Forbidden West", gb:140, plat:"Both", genre:"Action RPG", steam:"2420110"},
+  {title:"Assassin's Creed Valhalla", gb:90, plat:"Both", genre:"RPG", steam:"2208920"},
+  {title:"Horizon Zero Dawn", gb:70, plat:"Both", genre:"RPG", steam:"1151640"},
+  {title:"Horizon Forbidden West", gb:140, plat:"Both", genre:"RPG", steam:"2420110"},
   {title:"Ghost of Tsushima", gb:75, plat:"Both", genre:"Action", steam:"2215430"},
   {title:"Sekiro: Shadows Die Twice", gb:25, plat:"Both", genre:"Action", steam:"814380"},
   {title:"Dark Souls III", gb:30, plat:"Both", genre:"RPG", steam:"374320"},
@@ -476,11 +476,12 @@ function chooseCap(i){
 }
 function scrollToDrive(){closeSheet();$('driveSec').scrollIntoView({behavior:'smooth',block:'start'});}
 
-/* FILTERS */
-var FILTERS=["All","PC","PS"];
-$('filters').innerHTML = FILTERS.map(function(f){var lbl=f==="PS"?"PS4 / PS5":f;return '<button class="filt'+(f===FILT?' on':'')+'" onclick="setFilt(\''+f+'\')">'+esc(lbl)+'</button>';}).join('');
-function setFilt(f){FILT=f;document.querySelectorAll('.filt').forEach(function(b){b.classList.toggle('on',b.textContent===(f==="PS"?"PS4 / PS5":f));});renderGames();}
-function matchFilt(g){if(FILT==="All")return true;if(FILT==="PC")return g.plat==="PC"||g.plat==="Both";if(FILT==="PS")return g.plat==="PS"||g.plat==="Both";return true;}
+/* FILTERS (by genre, auto-built from GAMES) */
+var gcount={}; GAMES.forEach(function(g){if(g.genre)gcount[g.genre]=(gcount[g.genre]||0)+1;});
+var FILTERS=["All"].concat(Object.keys(gcount).sort(function(a,b){return gcount[b]-gcount[a]||a.localeCompare(b);}));
+$('filters').innerHTML = FILTERS.map(function(f){return '<button class="filt'+(f===FILT?' on':'')+'" onclick="setFilt(\''+f+'\')">'+esc(f)+'</button>';}).join('');
+function setFilt(f){FILT=f;document.querySelectorAll('.filt').forEach(function(b){b.classList.toggle('on',b.textContent===f);});renderGames();}
+function matchFilt(g){return FILT==="All"||g.genre===FILT;}
 
 function renderGames(){
   var q=($('q').value||'').toLowerCase().trim();
