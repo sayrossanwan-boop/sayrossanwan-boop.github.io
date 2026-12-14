@@ -38,6 +38,13 @@ nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;bac
 nav .links{margin-left:auto;display:flex;gap:22px;font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:1px}
 nav .links a{opacity:.85;transition:opacity .2s,color .2s}
 nav .links a:hover{opacity:1;color:var(--pink2)}
+.navcart{position:relative;margin-left:16px;background:none;border:0;color:#f6e8fa;cursor:pointer;padding:6px;display:flex;align-items:center;transition:color .2s,transform .2s var(--pop)}
+.navcart:hover{color:var(--pink2)}
+.navcart:active{transform:scale(.9)}
+.navcart svg{width:26px;height:26px}
+.cbadge{position:absolute;top:-3px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--pink);color:#fff;font-family:Orbitron;font-weight:900;font-size:10px;display:none;align-items:center;justify-content:center;box-shadow:0 0 8px #ff46c8aa}
+.cbadge.on{display:flex}
+@media(max-width:640px){.navcart{margin-left:auto}}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:1px;
   padding:14px 24px;border-radius:14px;border:1.5px solid var(--pink2);background:#1e0830;color:#fff;cursor:pointer;
@@ -248,7 +255,8 @@ footer .fl a:hover{color:var(--pink2)}
 </head>
 <body>
 <nav><div class="wrap"><a href="/"><img src="img/logo.png" alt="DOOFEN"></a><a href="/"><b>DOOFEN GAMING</b></a>
-  <div class="links"><a href="/#features">FEATURES</a><a href="buy.html">DOOFTOOLS</a><a href="hdd.html" style="color:var(--pink2)">BUILD YOUR DRIVE</a><a href="rules.html">RULES</a><a href="/gamelist/">GAME LIST</a></div></div></nav>
+  <div class="links"><a href="/#features">FEATURES</a><a href="buy.html">DOOFTOOLS</a><a href="hdd.html" style="color:var(--pink2)">BUILD YOUR DRIVE</a><a href="rules.html">RULES</a><a href="/gamelist/">GAME LIST</a></div>
+  <button class="navcart" id="navCart" onclick="navCartClick()" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zM18 20a1 1 0 100-2 1 1 0 000 2z"/></svg><span class="cbadge" id="cBadge">0</span></button></div></nav>
 
 <div class="hero wrap reveal">
   <h1>BUILD YOUR DRIVE</h1>
@@ -524,6 +532,7 @@ function updateCart(){
   if(CAP || picks.length) $('dock').classList.add('show');
   var cap=usableGB(), rem=cap-u, pct=cap?Math.min(100,Math.round(u/cap*100)):0;
   $('dGames').textContent=picks.length+' game'+(picks.length===1?'':'s');
+  var bd=$('cBadge'); if(bd){bd.textContent=picks.length; bd.classList.toggle('on',picks.length>0);}
   $('dUse').textContent = CAP ? (overCap() ? ('Over by '+(u-cap)+' GB') : (u+' GB used · '+rem+' GB left')) : (u+' GB added');
   $('dUse').style.color = overCap()?'#ff8fa8':'';
   $('dSub').innerHTML = CAP ? money(CAP.price) : '&#8369;0';
@@ -567,6 +576,7 @@ function toggleSheet(){ if($('sheet').classList.contains('open'))closeSheet(); e
 function openSheet(){$('sheet').classList.add('open');$('shbg').classList.add('on');$('dChev').classList.add('up');}
 function closeSheet(){$('sheet').classList.remove('open');$('shbg').classList.remove('on');$('dChev').classList.remove('up');}
 function dockAction(){ if(!CAP){scrollToDrive();flashWarn('Pick a drive above first.');return;} openSheet(); }
+function navCartClick(){ if(CAP||pickedGames().length){openSheet();} else {var g=$('gamesSec');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});} }
 function copySummary(btn){
   var t=window._ord||'';
   function done(){var o=btn.innerHTML;btn.innerHTML='COPIED! ✓';setTimeout(function(){btn.innerHTML=o;},1700);}
