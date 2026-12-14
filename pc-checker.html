@@ -263,9 +263,10 @@ function evaluate(g, sp){
     if(sp.gScore < req.min){ worse('bad'); reasons.push('GPU mahina para dito'); }
     else if(sp.gScore < req.smooth){ worse('warn'); reasons.push('GPU — medyo bababa settings'); }
   }
-  // VRAM
+  // VRAM — strict only for heavier games (req.vram>=6); light/old games rarely hard-fail on VRAM
   if(sp.gVram>0){
-    if(sp.gVram < req.vram-1){ worse('bad'); reasons.push('VRAM kulang ('+req.vram+'GB rec)'); }
+    var vramHardFail = req.vram>=6 ? (sp.gVram < req.vram-1) : (sp.gVram < req.vram-2);
+    if(vramHardFail){ worse('bad'); reasons.push('VRAM kulang ('+req.vram+'GB rec)'); }
     else if(sp.gVram < req.vram){ worse('warn'); reasons.push('VRAM tama lang — low textures'); }
   }
   // RAM
