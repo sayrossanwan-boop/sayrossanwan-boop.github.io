@@ -131,9 +131,9 @@ function render(){
   h+='<div class="srow"><span class="ic">💽</span><div style="flex:1;min-width:0"><b>'+(CAP?esc(CAP.label)+' External HDD':'No drive yet')+'</b>'
     +'<div class="cd-links"><a href="hdd.html">Change drive</a> &middot; <a href="hdd.html">Change capacity</a></div></div>'
     +'<span class="cd-price">'+(CAP?money(CAP.price):'&#8369;0')+'</span></div>';
-  h+='<div class="usegb">'+u+' GB'+(CAP?' <small>/ '+cap+' GB</small>':' <small>selected</small>')+'</div>';
+  h+='<div class="usegb">'+Math.round(u)+' GB'+(CAP?' <small>/ '+cap+' GB</small>':' <small>selected</small>')+'</div>';
   h+='<div class="bar'+(CAP&&pct>=100?' full':'')+'"><i style="width:'+(CAP?pct:0)+'%"></i></div>';
-  h+='<div class="rem"><span>'+(CAP?(overCap()?'<span class="over">Over by '+(u-cap)+' GB</span>':rem+' GB remaining'):'Pick a drive to see what fits')+'</span><span>'+(CAP?RESERVE_PCT+'% reserved':'')+'</span></div>';
+  h+='<div class="rem"><span>'+(CAP?(overCap()?'<span class="over">Over by '+Math.round(u-cap)+' GB</span>':Math.round(rem)+' GB remaining'):'Pick a drive to see what fits')+'</span><span>'+(CAP?RESERVE_PCT+'% reserved':'')+'</span></div>';
   h+='<div class="shd"><span>'+picks.length+' games</span><a class="addmore" href="hdd.html">+ Add more games</a></div>';
   h+='<div class="slist">'+(picks.length?picks.map(function(g){
       var chain=g.img?[g.img].concat(coverChain(g.steam)):coverChain(g.steam);
