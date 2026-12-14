@@ -307,6 +307,7 @@ footer .fl a:hover{color:var(--pink2)}
       <div class="fld"><label>Postal Code</label><input id="coZip" maxlength="10" inputmode="numeric" placeholder="Auto-filled"></div>
       <div class="fld"><label>Street Name, Building, House No.</label><input id="coStreet" maxlength="90" placeholder="e.g. 264 Rizal St, Purok 2"></div>
       <div class="fld"><label>Facebook Name</label><input id="coFb" maxlength="60" placeholder="So we can message you"></div>
+      <div class="fld"><label>Email (for order updates)</label><input id="coEmail" maxlength="80" inputmode="email" placeholder="you@email.com"></div>
 
       <div class="colbl">PAYMENT</div>
       <div class="coptabs">
@@ -655,7 +656,7 @@ function openCheckout(){
   $('coQrAmt').innerHTML=money(CAP.price);
   payTab('qr');
   $('coForm').classList.remove('hide'); $('coDone').classList.add('hide'); $('coErr').textContent='';
-  ['coName','coPhone','coStreet','coZip','coFb'].forEach(function(id){$(id).value='';});
+  ['coName','coPhone','coStreet','coZip','coFb','coEmail'].forEach(function(id){$(id).value='';});
   SEL={g:'',gn:'',p:'',pn:'',c:'',cn:'',b:'',zip:'',skipProv:false}; apLevel=0;
   $('addrVal').innerHTML='<span class="phd">Tap to select your area</span>'; closeAddrPick();
   $('agN').checked=false;
@@ -665,8 +666,9 @@ function closeCheckout(){$('coBg').classList.remove('on');$('co').classList.remo
 function payTab(k){PAY=k;$('ptQR').classList.toggle('on',k==='qr');$('ptCOD').classList.toggle('on',k==='cod');$('payQR').style.display=k==='qr'?'':'none';$('payCOD').style.display=k==='cod'?'':'none';}
 function submitCheckout(){
   var e=$('coErr');e.textContent='';
-  var name=$('coName').value.trim(),ph=$('coPhone').value.trim(),fbn=$('coFb').value.trim();
+  var name=$('coName').value.trim(),ph=$('coPhone').value.trim(),fbn=$('coFb').value.trim(),em=$('coEmail').value.trim();
   var st=$('coStreet').value.trim(),zp=$('coZip').value.trim();
+  if(em&&em.indexOf('@')<1)return e.textContent='Please enter a valid email, or leave it blank.';
   var region=SEL.gn,pr=SEL.pn,ci=SEL.cn,br=SEL.b;
   if(name.length<2)return e.textContent='Please enter your full name.';
   if(ph.length<7)return e.textContent='Please enter your contact number.';
@@ -679,8 +681,9 @@ function submitCheckout(){
   var lines=['DOOFEN — BUILD YOUR DRIVE ORDER','--------------------------------',
     'Drive: '+CAP.label+' External HDD','Price: '+money(CAP.price)+' (FREE shipping via J&T)',
     'Payment: '+pay,'Space: '+usedGB()+' GB / '+usableGB()+' GB','',
-    'CUSTOMER','Name: '+name,'Contact: (+63) '+ph,'Facebook: '+fbn,
-    'ADDRESS','  Street: '+st,'  Barangay: '+br,'  City/Municipality: '+ci]
+    'CUSTOMER','Name: '+name,'Contact: (+63) '+ph,'Facebook: '+fbn]
+    .concat(em?['Email: '+em]:[])
+    .concat(['ADDRESS','  Street: '+st,'  Barangay: '+br,'  City/Municipality: '+ci])
     .concat(SEL.skipProv?[]:['  Province: '+pr]).concat(['  Area: '+region])
     .concat(zp?['  ZIP: '+zp]:[])
     .concat(['',picks.length+' GAMES:'])
