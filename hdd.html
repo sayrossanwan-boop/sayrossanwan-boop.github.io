@@ -257,7 +257,11 @@ footer .fl a:hover{color:var(--pink2)}
       <div class="colbl">DELIVERY DETAILS</div>
       <input id="coName" maxlength="70" placeholder="Full name">
       <input id="coPhone" maxlength="20" inputmode="tel" placeholder="Contact number (e.g. 0917 123 4567)">
-      <textarea id="coAddr" maxlength="300" placeholder="Complete delivery address — house/blk/lot, street, barangay, city/municipality, province, ZIP"></textarea>
+      <input id="coStreet" maxlength="80" placeholder="House no. &amp; street">
+      <input id="coBrgy" maxlength="60" placeholder="Barangay">
+      <input id="coCity" maxlength="60" placeholder="City / Municipality">
+      <input id="coProv" maxlength="60" placeholder="Province">
+      <input id="coZip" maxlength="10" inputmode="numeric" placeholder="ZIP code (optional)">
       <input id="coFb" maxlength="60" placeholder="Facebook name (so we can message you)">
 
       <div class="colbl">PAYMENT</div>
@@ -266,9 +270,8 @@ footer .fl a:hover{color:var(--pink2)}
         <button type="button" class="coptab" id="ptCOD" onclick="payTab('cod')">Cash on Delivery</button>
       </div>
       <div id="payQR">
-        <div class="payamt">Pay exactly <b id="coQrAmt">&#8369;0</b></div>
-        <img class="coqr" src="img/qr-ph.png" alt="QR Ph">
-        <p class="copnote">Scan with any bank or e-wallet app (QR Ph). After paying, send the receipt screenshot together with your order to our Facebook page.</p>
+        <div class="payamt">Pay exactly <b id="coQrAmt">&#8369;0</b> via QR Ph</div>
+        <p class="copnote">The QR code will appear after you place your order, so you can pay then send your receipt with the order to our Facebook page.</p>
       </div>
       <div id="payCOD" style="display:none">
         <div class="copcod"><b>Cash on Delivery.</b> Pay the full amount when the item arrives via J&amp;T. Please make sure your address and contact number are correct.</div>
@@ -283,8 +286,9 @@ footer .fl a:hover{color:var(--pink2)}
 
     <div id="coDone" class="hide">
       <div class="ok">&#10003;</div>
-      <h3>ONE LAST STEP</h3>
-      <p class="copnote">Your order is copied. Open our Facebook page and <b>paste it in a message</b> to place your order. (QR Ph: attach your receipt.)</p>
+      <h3 id="coDoneTitle">ALMOST DONE</h3>
+      <div id="coDonePay"></div>
+      <p class="copnote">Your order is already copied. Open our Facebook page and <b>paste it in a message</b> to place your order.</p>
       <div class="summary" id="coSummary"></div>
       <button class="cpy" type="button" onclick="copyCO(this)">COPY ORDER AGAIN</button>
       <a class="btn gold" style="width:100%;margin-top:10px" target="_blank" rel="noopener" href="https://www.facebook.com/share/14yycw4Sgj9/">OPEN OUR FACEBOOK PAGE</a>
@@ -528,7 +532,7 @@ function openCheckout(){
   $('coQrAmt').innerHTML=money(CAP.price);
   payTab('qr');
   $('coForm').classList.remove('hide'); $('coDone').classList.add('hide'); $('coErr').textContent='';
-  ['coName','coPhone','coAddr','coFb'].forEach(function(id){$(id).value='';});
+  ['coName','coPhone','coStreet','coBrgy','coCity','coProv','coZip','coFb'].forEach(function(id){$(id).value='';});
   $('agR').checked=false; $('agN').checked=false;
   $('coBg').classList.add('on'); $('co').classList.add('on'); document.body.style.overflow='hidden';
 }
@@ -536,21 +540,37 @@ function closeCheckout(){$('coBg').classList.remove('on');$('co').classList.remo
 function payTab(k){PAY=k;$('ptQR').classList.toggle('on',k==='qr');$('ptCOD').classList.toggle('on',k==='cod');$('payQR').style.display=k==='qr'?'':'none';$('payCOD').style.display=k==='cod'?'':'none';}
 function submitCheckout(){
   var e=$('coErr');e.textContent='';
-  var name=$('coName').value.trim(),ph=$('coPhone').value.trim(),ad=$('coAddr').value.trim(),fbn=$('coFb').value.trim();
+  var name=$('coName').value.trim(),ph=$('coPhone').value.trim(),fbn=$('coFb').value.trim();
+  var st=$('coStreet').value.trim(),br=$('coBrgy').value.trim(),ci=$('coCity').value.trim(),pr=$('coProv').value.trim(),zp=$('coZip').value.trim();
   if(name.length<2)return e.textContent='Please enter your full name.';
   if(ph.length<7)return e.textContent='Please enter your contact number.';
-  if(ad.length<10)return e.textContent='Please enter your complete delivery address.';
+  if(st.length<3)return e.textContent='Please enter your house no. & street.';
+  if(br.length<2)return e.textContent='Please enter your barangay.';
+  if(ci.length<2)return e.textContent='Please enter your city / municipality.';
+  if(pr.length<2)return e.textContent='Please enter your province.';
   if(fbn.length<2)return e.textContent='Please enter your Facebook name.';
   if(!$('agR').checked)return e.textContent='Please agree to the Store Rules first.';
   if(!$('agN').checked)return e.textContent='Please confirm the no-refund policy.';
-  var pay=PAY==='qr'?'QR Ph (paid — receipt to follow)':'Cash on Delivery (COD)';
+  var pay=PAY==='qr'?'QR Ph (to be paid — receipt to follow)':'Cash on Delivery (COD)';
   var picks=pickedGames();
   var lines=['DOOFEN — BUILD YOUR DRIVE ORDER','--------------------------------',
     'Drive: '+CAP.label+' External HDD','Price: '+money(CAP.price)+' (FREE shipping via J&T)',
     'Payment: '+pay,'Space: '+usedGB()+' GB / '+usableGB()+' GB','',
-    'CUSTOMER','Name: '+name,'Contact: '+ph,'Address: '+ad,'Facebook: '+fbn,'',
-    picks.length+' GAMES:'].concat(picks.map(function(g){return '  - '+g.title+' ('+g.gb+' GB)';}));
+    'CUSTOMER','Name: '+name,'Contact: '+ph,'Facebook: '+fbn,
+    'ADDRESS','  Street: '+st,'  Barangay: '+br,'  City/Municipality: '+ci,'  Province: '+pr]
+    .concat(zp?['  ZIP: '+zp]:[])
+    .concat(['',picks.length+' GAMES:'])
+    .concat(picks.map(function(g){return '  - '+g.title+' ('+g.gb+' GB)';}));
   var txt=lines.join('\n'); window._co=txt; $('coSummary').textContent=txt;
+  if(PAY==='qr'){
+    $('coDoneTitle').textContent='PAY & SEND YOUR ORDER';
+    $('coDonePay').innerHTML='<div class="payamt">Pay exactly <b>'+money(CAP.price)+'</b> via QR Ph</div>'
+      +'<img class="coqr" src="img/qr-ph.png" alt="QR Ph">'
+      +'<p class="copnote">Scan with any bank or e-wallet app, then send your receipt together with the order below to our Facebook page.</p>';
+  } else {
+    $('coDoneTitle').textContent='SEND YOUR ORDER';
+    $('coDonePay').innerHTML='<div class="copcod"><b>Cash on Delivery.</b> Pay '+money(CAP.price)+' when the item arrives via J&amp;T.</div>';
+  }
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).catch(function(){});}else{fb(txt);}
   $('coForm').classList.add('hide'); $('coDone').classList.remove('hide'); $('co').scrollTop=0;
 }
