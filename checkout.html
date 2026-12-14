@@ -65,7 +65,7 @@ a{color:inherit;text-decoration:none}
 .rowline .rr .applied{color:var(--ok);font-weight:700}
 /* payment methods */
 .pmhead{font-weight:700;font-size:15px;margin-bottom:10px}
-.pm{display:flex;align-items:center;gap:11px;padding:12px;border-radius:13px;border:1.5px solid var(--line2);background:#120a20;cursor:pointer;margin-bottom:9px;transition:border-color .2s,box-shadow .2s}
+.pm{display:flex;align-items:center;gap:11px;min-height:64px;padding:12px;border-radius:13px;border:1.5px solid var(--line2);background:#120a20;color:var(--txt);cursor:pointer;margin-bottom:9px;transition:border-color .2s,box-shadow .2s}
 .pm:last-child{margin-bottom:0}
 .pm.on{border-color:var(--pink2);box-shadow:0 0 0 3px #ff46c81f,0 8px 18px -10px #ff46c866}
 .pm .pic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;box-shadow:0 4px 10px -4px #000c,0 1px 0 #ffffff1f inset}
@@ -73,8 +73,8 @@ a{color:inherit;text-decoration:none}
 .pm .pic.cod{background:linear-gradient(135deg,#8a5a1a,#4a2f0e);color:#ffd79a}
 .pm .pic svg{width:19px;height:19px}
 .pm .pmid{flex:1;min-width:0}
-.pm .pmt{font-weight:600;font-size:15px}
-.pm .pms{color:var(--mut2);font-size:12.5px;margin-top:1px}
+.pm .pmt{font-weight:600;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm .pms{color:var(--mut2);font-size:12.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pm .rad{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:none;display:grid;place-items:center;transition:.2s}
 .pm.on .rad{border-color:var(--pink);background:var(--pink)}
 .pm .rad svg{width:12px;height:12px;color:#fff;opacity:0;transition:opacity .2s}
@@ -302,8 +302,8 @@ function render(){
     +'</div>'
     +'<div class="card"><button class="rowline" onclick="openVoucher()"><span class="rl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4z"/><path d="M12 7v10" stroke-dasharray="2 2"/></svg>Voucher</span><span class="rr">'+vRight+'<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span></span></button></div>'
     +'<div class="card"><div class="pmhead">Payment Method</div>'
-      +'<button class="pm'+(PAY==='qr'?' on':'')+'" onclick="setPay(\'qr\')"><span class="pic qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg></span><span class="pmid"><div class="pmt">QR Ph (pay online)</div><div class="pms">FREE shipping · pay first, send receipt</div></span><span class="rad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 6"/></svg></span></button>'
-      +'<button class="pm'+(PAY==='cod'?' on':'')+'" onclick="setPay(\'cod\')"><span class="pic cod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="pmid"><div class="pmt">Cash on Delivery</div><div class="pms">+'+money(COD_FEE)+' COD fee</div></span><span class="rad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 6"/></svg></span></button>'
+      +'<button class="pm'+(PAY==='qr'?' on':'')+'" onclick="setPay(\'qr\')"><span class="pic qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg></span><span class="pmid"><div class="pmt">QR Ph (pay online)</div><div class="pms">FREE shipping · pay first</div></span><span class="rad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 6"/></svg></span></button>'
+      +'<button class="pm'+(PAY==='cod'?' on':'')+'" onclick="setPay(\'cod\')"><span class="pic cod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="pmid"><div class="pmt">Cash on Delivery</div><div class="pms">Pay when it arrives</div></span><span class="rad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 6"/></svg></span></button>'
     +'</div>'
     +'<div class="card"><div class="pmhead">Payment Details</div><div class="pd">'
       +'<div class="pdr"><span>Merchandise Subtotal</span><span>'+money(merch())+'</span></div>'
