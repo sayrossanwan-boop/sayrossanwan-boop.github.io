@@ -509,6 +509,15 @@ var warnT;
 function flashWarn(m){var d=$('dUse');if(!d)return;$('dock').classList.add('show');d.textContent=m;d.style.color='#ffcf80';clearTimeout(warnT);warnT=setTimeout(function(){d.style.color='';updateCart();},3200);}
 function bumpDock(){var d=$('dock');d.classList.add('show');d.classList.remove('bump');void d.offsetWidth;d.classList.add('bump');}
 
+/* CART persistence (localStorage, per device) */
+var CART_KEY='doofen_cart_v1';
+function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify({cap:CAP?CAP.gb:null,picks:pickedGames().map(function(g){return g.title;})}));}catch(e){}}
+function loadCart(){try{
+  var s=JSON.parse(localStorage.getItem(CART_KEY)||'null'); if(!s)return;
+  if(s.cap){for(var i=0;i<CAPACITIES.length;i++){if(CAPACITIES[i].gb===s.cap){CAP=CAPACITIES[i];var el=$('cap'+i);if(el)el.classList.add('sel');$('driveHint').textContent=CAP.label+' selected';break;}}}
+  if(s.picks&&s.picks.length){s.picks.forEach(function(t){var m=GAMES.filter(function(g){return g.title===t;})[0];if(m)PICK[m.id]=true;});}
+}catch(e){}}
+
 /* CART */
 function updateCart(){
   var picks=pickedGames(), u=usedGB();
@@ -542,7 +551,7 @@ function updateCart(){
   $('shList').innerHTML = picks.length
     ? picks.map(function(g){return '<div class="si">'+esc(g.title)+' <span class="sg">'+g.gb+' GB</span><span class="x" onclick="toggle(\''+g.id+'\')">&times;</span></div>';}).join('')
     : '<p style="color:#b79bd1;font-size:15px;margin:4px 0">No games selected yet.</p>';
-  buildSummary();
+  buildSummary(); saveCart();
 }
 function buildSummary(){
   var picks=pickedGames();
@@ -678,7 +687,7 @@ function submitCheckout(){
 function copyCO(btn){var t=window._co||'';function d(){var o=btn.innerHTML;btn.innerHTML='COPIED! ✓';setTimeout(function(){btn.innerHTML=o;},1600);}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d,function(){fb(t);d();});}else{fb(t);d();}}
 
-renderGames(); updateCart();
+loadCart(); renderGames(); updateCart();
 </script>
 </body>
 </html>
