@@ -457,11 +457,11 @@ function clearOrder(){try{localStorage.removeItem(ORDER_KEY);}catch(e){}}
 function stopPoll(){if(POLL){clearInterval(POLL);POLL=null;}}
 function startPoll(ref){
   stopPoll();
-  function tick(){ fetch(ORDER_API+'?mode=hdd_status&ref='+encodeURIComponent(ref))
+  function tick(){ fetch(ORDER_API+'?mode=track&code='+encodeURIComponent(ref))
     .then(function(r){return r.json();}).then(function(r){
-      if(!r||!r.ok)return;
-      if(r.status==='APPROVED'&&r.code){ stopPoll(); patchOrder({status:'APPROVED',code:r.code}); showStatus('approved',r.code); }
-      else if(r.status==='REJECTED'){ stopPoll(); patchOrder({status:'REJECTED'}); showStatus('rejected'); }
+      if(!r||!r.ok)return; var st=String(r.status||'').toUpperCase();
+      if(st==='APPROVED'){ stopPoll(); patchOrder({status:'APPROVED',code:r.code||ref}); showStatus('approved',r.code||ref); }
+      else if(st==='REJECTED'){ stopPoll(); patchOrder({status:'REJECTED'}); showStatus('rejected'); }
     }).catch(function(){}); }
   tick(); POLL=setInterval(tick,6000);
 }
@@ -530,10 +530,10 @@ function copyAgain(btn){var t=window._co||'';var o=btn.textContent;function d(){
 
 render();
 (function bootOrder(){ var o=getOrder(); if(o&&o.status==='WAITING'&&o.ref){
-  fetch(ORDER_API+'?mode=hdd_status&ref='+encodeURIComponent(o.ref)).then(function(r){return r.json();}).then(function(r){
-    if(!r||!r.ok)return;
-    if(r.status==='APPROVED'&&r.code){ patchOrder({status:'APPROVED',code:r.code}); render(); if(/#order/.test(location.hash))resumeOrder(); }
-    else if(r.status==='REJECTED'){ patchOrder({status:'REJECTED'}); render(); }
+  fetch(ORDER_API+'?mode=track&code='+encodeURIComponent(o.ref)).then(function(r){return r.json();}).then(function(r){
+    if(!r||!r.ok)return; var st=String(r.status||'').toUpperCase();
+    if(st==='APPROVED'){ patchOrder({status:'APPROVED',code:r.code||o.ref}); render(); if(/#order/.test(location.hash))resumeOrder(); }
+    else if(st==='REJECTED'){ patchOrder({status:'REJECTED'}); render(); }
   }).catch(function(){}); } })();
 if(/#order/.test(location.hash)){ var _o=getOrder(); if(_o&&_o.status!=='REJECTED')resumeOrder(); }
 </script>
