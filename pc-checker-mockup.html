@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC Checker Pop-up (Mockup) - DOOFEN</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="img/logo.png">
+<style>
+:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--ink:#12041e;--line:#6a3b88;
+  --gold:#ffcf3a;--gold2:#ffe07a;--goldink:#241a00;
+  --ok:#36e07a;--okd:#13351f;--warn:#ffcf3a;--warnd:#3a2f06;--bad:#ff5a6e;--badd:#3a0e14;
+  --ease:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.56,.64,1)}
+@font-face{font-family:Orbitron;font-weight:700;src:url(Orbitron-Bold.woff)}
+@font-face{font-family:Orbitron;font-weight:900;src:url(Orbitron-Black.woff)}
+@font-face{font-family:Rajdhani;font-weight:500;src:url(Rajdhani-Medium.woff)}
+@font-face{font-family:Rajdhani;font-weight:600;src:url(Rajdhani-SemiBold.woff)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:18px;color:#f6e8fa;
+  background:#170b2b url(img/bg.jpg) center/cover fixed;line-height:1.45;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#1a0b3add,#2a0d3ee6 55%,#170b2bf2);z-index:-1}
+/* faux shop background */
+.bgpage{filter:blur(3px);opacity:.45;pointer-events:none;text-align:center;padding:60px 20px}
+.bgpage h1{font-family:Orbitron;font-weight:900;font-size:40px;letter-spacing:3px;color:transparent;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text}
+.bgpage .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.bgpage .c{width:150px;height:210px;border-radius:14px;background:linear-gradient(145deg,#2a1540,#140a22);box-shadow:0 10px 24px #0008}
+
+/* ===== modal ===== */
+.overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:18px 14px;
+  background:#0a0416cc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{position:relative;width:100%;max-width:540px;margin:auto;background:#1b0b2f;border:1.5px solid var(--pink);border-radius:20px;
+  box-shadow:0 24px 70px #000d,0 0 40px #ff46c84d;animation:popin .4s var(--pop);overflow:hidden}
+@keyframes popin{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.mhead{position:relative;padding:20px 18px 14px;text-align:center;border-bottom:1px solid #ffffff14;background:linear-gradient(180deg,#2a0d44,#1b0b2f)}
+.mhead h2{font-family:Orbitron;font-weight:900;font-size:clamp(22px,6vw,30px);letter-spacing:2px;margin:2px 0 6px;
+  background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #ff46c855)}
+.mhead p{font-size:15px;color:#e3cdf2;margin:0;max-width:430px;margin-inline:auto}
+.xclose{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:10px;border:1px solid #ff8a9c;
+  background:linear-gradient(180deg,#ff2d46,#d10d28);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px #ff1f3d7a;transition:transform .15s var(--pop)}
+.xclose:hover{transform:scale(1.08)}.xclose:active{transform:scale(.9)}
+.xclose svg{width:17px;height:17px}
+.mbody{padding:16px 16px 18px;max-height:64vh;overflow:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-family:Orbitron;font-weight:700;font-size:11px;letter-spacing:1px;color:#c9b0de;display:flex;align-items:center;gap:7px}
+.fld .ic{width:17px;height:17px;color:var(--cyan)}
+.fld input{width:100%;background:#12041e;border:1.5px solid var(--line);border-radius:12px;color:#fff;font:inherit;font-size:16px;padding:12px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fld input:focus{border-color:var(--pink2);box-shadow:0 0 14px #ff46c833}
+.fld .hint{font-size:12.5px;color:#9b84b8}
+/* custom themed dropdown */
+.dd{position:relative}
+.dd-btn{width:100%;display:flex;align-items:center;gap:10px;background:#12041e;border:1.5px solid var(--line);border-radius:12px;color:#fff;font:inherit;font-size:16px;padding:12px;cursor:pointer;text-align:left;transition:border-color .2s,box-shadow .2s}
+.dd-btn:hover{border-color:var(--pink2)}
+.dd.open .dd-btn{border-color:var(--pink2);box-shadow:0 0 14px #ff46c833}
+.dd-btn .lab{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d9c1ea}
+.dd-btn.has .lab{color:#fff}
+.dd-btn .chev{width:16px;height:16px;color:var(--cyan);transition:transform .25s var(--ease)}
+.dd.open .dd-btn .chev{transform:rotate(180deg)}
+.dd-panel{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);max-height:280px;overflow:auto;background:#160826;border:1.5px solid var(--pink2);border-radius:14px;box-shadow:0 18px 44px #000c,0 0 24px #ff46c83a;padding:6px;display:none;animation:ddin .2s var(--ease)}
+.dd.open .dd-panel{display:block}
+@keyframes ddin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.dd-grp{font-family:Orbitron;font-weight:900;font-size:9.5px;letter-spacing:1.5px;color:var(--cyan);padding:9px 10px 4px;text-transform:uppercase;opacity:.9}
+.dd-opt{padding:10px 12px;border-radius:9px;color:#e8d6f5;cursor:pointer;font-size:15px;transition:background .15s,color .15s;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dd-opt:hover{background:linear-gradient(90deg,#ff46c8,#8e1f6e);color:#fff}
+.dd-opt.sel{background:#2a1540;color:var(--pink2);font-weight:600}
+.dd-opt .vr{font-family:Orbitron;font-weight:700;font-size:10px;color:#9b84b8}
+.dd-opt:hover .vr{color:#ffd9f1}
+.go{margin-top:16px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:Orbitron;font-weight:900;font-size:15px;letter-spacing:1px;
+  padding:16px 20px;border-radius:14px;border:1.5px solid #fff0c2;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--goldink);cursor:pointer;box-shadow:0 0 22px #ffcf3a66;transition:transform .2s var(--pop),box-shadow .2s}
+.go:hover{transform:translateY(-2px);box-shadow:0 10px 26px #ffcf3a77}.go:active{transform:scale(.96)}
+.go svg{width:20px;height:20px}
+.skip{display:block;width:100%;margin-top:10px;background:none;border:0;color:#9b84b8;font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:1px;cursor:pointer;padding:8px}
+.skip:hover{color:var(--pink2)}
+.errNote{display:none;margin-top:12px;background:#3a0e14;border:1px solid #7a2530;border-radius:12px;padding:11px 14px;font-size:14px;color:#ffb3bd}
+/* results */
+.sum{display:none;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 2px}
+.sum.on{display:flex}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;font-family:Orbitron;font-weight:900;font-size:12px;letter-spacing:.5px;border:1.5px solid}
+.chip.ok{color:var(--ok);background:var(--okd);border-color:#2a7f4a}
+.chip.warn{color:var(--warn);background:var(--warnd);border-color:#7a6410}
+.chip.bad{color:var(--bad);background:var(--badd);border-color:#7a2530}
+.chip b{font-size:15px}
+.specline{display:none;text-align:center;color:#c9b0de;font-size:13px;margin:8px 0 0}
+.specline span{color:#f6e8fa;font-weight:600}
+.rfilt{display:none;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px}
+.rfilt.on{display:flex}
+.rf{font-family:Orbitron;font-weight:700;font-size:10.5px;letter-spacing:1px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#12041e;color:#d9c1ea;cursor:pointer;transition:transform .2s var(--pop),border-color .2s,background .2s,color .2s}
+.rf:hover{transform:translateY(-1px);border-color:var(--pink2)}
+.rf.on{border-color:var(--pink2);background:linear-gradient(180deg,#ff46c8,#d81e98);color:#fff}
+.list{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.rowi{display:flex;align-items:center;gap:11px;background:#160826;border:1.5px solid #2c1646;border-radius:14px;padding:9px 11px 9px 9px;box-shadow:0 8px 20px #0000006e}
+.rowi.ok{border-left:4px solid var(--ok)}.rowi.warn{border-left:4px solid var(--warn)}.rowi.bad{border-left:4px solid var(--bad)}
+.thumb{position:relative;width:44px;height:60px;border-radius:8px;overflow:hidden;background:linear-gradient(145deg,#2a1540,#140a22);flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px;font-family:Orbitron;font-weight:700;font-size:7px;color:#c9b0de;line-height:1.1}
+.rmid{flex:1;min-width:0}
+.rmid .t{font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:.3px;color:#fff;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmid .rsn{font-size:12.5px;color:#b79bd1;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmid .gb{font-size:11.5px;color:#8f77ad}
+.tag{flex:none;font-family:Orbitron;font-weight:900;font-size:10.5px;letter-spacing:.3px;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.tag.ok{color:var(--ok);background:var(--okd)}.tag.warn{color:var(--warn);background:var(--warnd)}.tag.bad{color:var(--bad);background:var(--badd)}
+.estnote{display:none;background:#241a3a;border:1px dashed var(--line);border-radius:12px;padding:10px 13px;margin:14px 0 0;font-size:13px;color:#c9b0de}
+.estnote b{color:#ffe9a8}
+.mocktag{position:fixed;top:10px;left:10px;z-index:200;background:var(--gold);color:var(--goldink);font-family:Orbitron;font-weight:900;font-size:10px;letter-spacing:1px;padding:6px 11px;border-radius:999px;box-shadow:0 4px 14px #0008}
+</style>
+</head>
+<body>
+<div class="mocktag">MOCKUP PREVIEW</div>
+
+<!-- faux shop behind -->
+<div class="bgpage">
+  <h1>BUILD YOUR DRIVE</h1>
+  <div class="row"><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div></div>
+</div>
+
+<!-- pop-up -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="mhead">
+      <button class="xclose" id="xBtn" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h2>🖥️ PC CHECKER</h2>
+      <p>Type your PC specs and we'll check if each game runs — <b>Smooth</b>, <b>Playable</b> or <b>Won't run</b>.</p>
+    </div>
+    <div class="mbody">
+      <div class="grid2">
+        <div class="fld" style="grid-column:1/-1">
+          <label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>GPU / Graphics card</label>
+          <div class="dd" id="gpuDD">
+            <button class="dd-btn" id="gpuBtn" type="button"><span class="lab" id="gpuLab">— Select your GPU —</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="dd-panel" id="gpuPanel"></div>
+          </div>
+          <span class="hint">No dedicated GPU (laptop)? Pick "Integrated".</span>
+        </div>
+        <div class="fld">
+          <label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>CPU / Processor</label>
+          <input id="cpu" type="text" placeholder="e.g. Ryzen 5 5600, i5-12400" autocomplete="off">
+          <span class="hint">Type your processor.</span>
+        </div>
+        <div class="fld">
+          <label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 7v10M10 7v10M14 7v10M18 7v10"/></svg>RAM (GB)</label>
+          <input id="ram" type="number" inputmode="numeric" min="2" max="256" placeholder="e.g. 16">
+          <span class="hint">How much RAM you have.</span>
+        </div>
+        <div class="fld">
+          <label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M9 16h6"/></svg>Free Storage (GB)</label>
+          <input id="sto" type="number" inputmode="numeric" min="1" max="20000" placeholder="e.g. 240">
+          <span class="hint">Free space on your drive.</span>
+        </div>
+      </div>
+      <button class="go" id="goBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 6"/></svg>CHECK ALL GAMES</button>
+      <div class="errNote" id="errNote"></div>
+      <button class="skip" id="skipBtn" type="button">Maybe later — browse games &rarr;</button>
+
+      <div class="sum" id="sum"></div>
+      <div class="specline" id="specLine"></div>
+      <div class="rfilt" id="rfilt">
+        <button class="rf on" data-f="all" type="button">All</button>
+        <button class="rf" data-f="ok" type="button">✅ Smooth</button>
+        <button class="rf" data-f="warn" type="button">🟡 Playable</button>
+        <button class="rf" data-f="bad" type="button">🔴 Won't run</button>
+      </div>
+      <div class="list" id="list"></div>
+      <div class="estnote" id="estNote"><b>Note:</b> GTA VI uses the store's given specs (no official minimum yet). Other games are <b>estimated</b> from install size and genre, so real results may vary slightly. Use as a guide, not a guarantee.</div>
+    </div>
+  </div>
+</div>
+
+<script src="data/catalog.js?v=4"></script>
+<script>
+var GPU_GROUPS=[
+ ["NVIDIA GeForce RTX 50",[["RTX 5090",32,700],["RTX 5080",16,540],["RTX 5070 Ti",16,430],["RTX 5070",12,360],["RTX 5060 Ti",16,260],["RTX 5060",8,220]]],
+ ["NVIDIA GeForce RTX 40",[["RTX 4090",24,560],["RTX 4080 / Super",16,440],["RTX 4070 Ti / Super",12,330],["RTX 4070 / Super",12,290],["RTX 4060 Ti",8,225],["RTX 4060",8,190],["RTX 4050 (laptop)",6,150]]],
+ ["NVIDIA GeForce RTX 30",[["RTX 3090 / Ti",24,360],["RTX 3080 / Ti",10,330],["RTX 3070 / Ti",8,245],["RTX 3060 Ti",8,210],["RTX 3060",12,170],["RTX 3050",8,120]]],
+ ["NVIDIA GeForce RTX 20",[["RTX 2080 / Super / Ti",8,260],["RTX 2070 / Super",8,200],["RTX 2060 Super",8,170],["RTX 2060",6,150]]],
+ ["NVIDIA GeForce GTX 16",[["GTX 1660 Ti / Super",6,120],["GTX 1660",6,110],["GTX 1650 Super",4,95],["GTX 1650",4,72]]],
+ ["NVIDIA GeForce GTX 10",[["GTX 1080 Ti",11,175],["GTX 1080",8,150],["GTX 1070 / Ti",8,130],["GTX 1060 6GB",6,88],["GTX 1060 3GB",3,80],["GTX 1050 Ti",4,58],["GTX 1050",2,48]]],
+ ["AMD Radeon RX 9000 / 7000",[["RX 9070 XT",16,420],["RX 9070",16,360],["RX 7900 XTX",24,470],["RX 7900 XT",20,400],["RX 7800 XT",16,340],["RX 7700 XT",12,290],["RX 7600",8,180]]],
+ ["AMD Radeon RX 6000",[["RX 6900 XT",16,360],["RX 6800 XT",16,330],["RX 6800",16,300],["RX 6700 XT",12,240],["RX 6650 XT",8,200],["RX 6600 XT",8,190],["RX 6600",8,160],["RX 6500 XT",4,90]]],
+ ["AMD Radeon RX 500 / 5000",[["RX 5700 XT",8,205],["RX 5600 XT",6,155],["RX 5500 XT",8,110],["RX 590",8,100],["RX 580",8,90],["RX 570",4,78]]],
+ ["Intel Arc",[["Arc B580",12,210],["Arc A770",16,190],["Arc A750",8,170],["Arc A580",8,150],["Arc A380",6,80]]],
+ ["Integrated (no dedicated GPU)",[["AMD Radeon 780M (iGPU)",4,110],["AMD Radeon 680M (iGPU)",4,85],["Intel Iris Xe (iGPU)",2,45],["AMD Vega 8 (iGPU)",2,40],["Intel UHD / HD (iGPU)",1,15]]],
+ ["Not sure",[["Not sure / not listed",0,-1]]]
+];
+var SEL={value:'',score:0,vram:0};
+(function(){
+  var p=$('gpuPanel');
+  GPU_GROUPS.forEach(function(g){
+    var h=document.createElement('div');h.className='dd-grp';h.textContent=g[0];p.appendChild(h);
+    g[1].forEach(function(it){
+      var o=document.createElement('div');o.className='dd-opt';o.dataset.v=it[0];o.dataset.vram=it[1];o.dataset.score=it[2];
+      o.innerHTML='<span>'+it[0]+'</span>'+(it[1]>0?'<span class="vr">'+it[1]+'GB</span>':'');
+      o.addEventListener('click',function(){
+        SEL={value:it[0],score:it[2],vram:it[1]};
+        $('gpuLab').textContent=it[0];$('gpuBtn').classList.add('has');
+        [].forEach.call(p.querySelectorAll('.dd-opt'),function(x){x.classList.toggle('sel',x===o);});
+        $('gpuDD').classList.remove('open');
+      });
+      p.appendChild(o);
+    });
+  });
+})();
+$('gpuBtn').addEventListener('click',function(e){e.stopPropagation();$('gpuDD').classList.toggle('open');});
+document.addEventListener('click',function(e){if(!$('gpuDD').contains(e.target))$('gpuDD').classList.remove('open');});
+
+function parseCPU(s){s=(s||'').toLowerCase().trim();if(!s)return{threads:0,known:false};
+  var m=s.match(/(\d{1,2})\s*(?:t|thread|threads)\b/);if(m)return{threads:+m[1],known:true};
+  m=s.match(/(\d{1,2})\s*(?:c|core|cores)\b/);if(m)return{threads:+m[1]*2,known:true};
+  if(/i9|ryzen\s*9|ultra\s*9|threadripper/.test(s))return{threads:16,known:true,fuzzy:true};
+  if(/i7|ryzen\s*7|ultra\s*7/.test(s))return{threads:12,known:true,fuzzy:true};
+  if(/i5|ryzen\s*5|ultra\s*5/.test(s))return{threads:12,known:true,fuzzy:true};
+  if(/i3|ryzen\s*3/.test(s))return{threads:6,known:true,fuzzy:true};
+  if(/pentium|celeron|athlon/.test(s))return{threads:2,known:true,fuzzy:true};
+  return{threads:0,known:false};}
+function reqFor(g){
+  if(/grand theft auto vi/i.test(g.title))return{smooth:190,min:150,vram:6,ram:16,threads:10};
+  var gb=g.gb,heavy=/Open World|RPG|Shooter/i.test(g.genre),light=/Indie/i.test(g.genre);
+  var t=gb<10?1:gb<40?2:gb<80?3:gb<140?4:5;if(heavy&&t<5)t++;if(light&&t>1)t--;
+  return {1:{smooth:40,min:18,vram:2,ram:8,threads:2},2:{smooth:75,min:45,vram:4,ram:8,threads:4},3:{smooth:120,min:80,vram:4,ram:12,threads:4},4:{smooth:160,min:110,vram:6,ram:16,threads:6},5:{smooth:200,min:140,vram:8,ram:16,threads:6}}[t];
+}
+function evaluate(g,sp){
+  var req=reqFor(g);
+  if(sp.sto>0&&sp.sto<g.gb)return{v:'bad',tag:"Won't fit",rsn:'Not enough storage — needs ~'+g.gb+' GB, you have '+sp.sto+' GB'};
+  var reasons=[],level='ok';function worse(l){if(l==='bad')level='bad';else if(l==='warn'&&level!=='bad')level='warn';}
+  if(sp.gScore>0){if(sp.gScore<req.min){worse('bad');reasons.push('GPU too weak');}else if(sp.gScore<req.smooth){worse('warn');reasons.push('GPU — may need lower settings');}}
+  if(sp.gVram>0){var hf=req.vram>=6?(sp.gVram<req.vram-1):(sp.gVram<req.vram-2);if(hf){worse('bad');reasons.push('VRAM low ('+req.vram+'GB rec)');}else if(sp.gVram<req.vram){worse('warn');reasons.push('VRAM tight — low textures');}}
+  if(sp.ram>0){if(sp.ram<req.ram-4){worse('bad');reasons.push('RAM low ('+req.ram+'GB rec)');}else if(sp.ram<req.ram){worse('warn');reasons.push('RAM tight ('+req.ram+'GB rec)');}}
+  if(sp.cpu.known){if(sp.cpu.threads<req.threads-2){worse('bad');reasons.push('CPU short on cores');}else if(sp.cpu.threads<req.threads){worse('warn');reasons.push('CPU just enough');}}
+  var tag=level==='ok'?'Smooth':level==='warn'?'Playable':"Won't run";
+  var rsn=level==='ok'?'Runs great — should be smooth 👌':level==='warn'?'Playable but may lag — '+reasons.slice(0,2).join(', '):(reasons.slice(0,2).join(', ')||"Will struggle to run");
+  return{v:level,tag:tag,rsn:rsn};
+}
+var LAST=[],curFilt='all';
+function coverHTML(g){var chain=g.img?[g.img].concat(coverChain(g.steam)):coverChain(g.steam);if(!chain.length)return'<div class="ph">'+esc(g.title)+'</div>';return'<img loading="lazy" alt="'+esc(g.title)+'" src="'+chain[0]+'" data-chain=\''+JSON.stringify(chain)+'\' data-i="0" onerror="nextCover(this)">';}
+function order(v){return v==='bad'?2:v==='warn'?1:0;}
+function render(){var list=$('list');var rows=LAST.filter(function(r){return curFilt==='all'||r.res.v===curFilt;});
+  if(!rows.length){list.innerHTML='<div class="estnote" style="display:block">No games in this category.</div>';return;}
+  list.innerHTML=rows.map(function(r){var g=r.g,res=r.res;return'<div class="rowi '+res.v+'"><div class="thumb">'+coverHTML(g)+'</div><div class="rmid"><div class="t">'+esc(g.title)+'</div><div class="rsn">'+esc(res.rsn)+'</div><div class="gb">'+g.gb+' GB • '+esc(g.genre)+'</div></div><span class="tag '+res.v+'">'+(res.v==='ok'?'✅ ':res.v==='warn'?'🟡 ':'🔴 ')+res.tag+'</span></div>';}).join('');}
+function run(){
+  var ram=+$('ram').value||0,sto=+$('sto').value||0,cpu=parseCPU($('cpu').value);var err=$('errNote');err.style.display='none';
+  if(!SEL.value){err.textContent='⚠️ Please select a GPU first.';err.style.display='block';return;}
+  if(!ram){err.textContent='⚠️ Enter your RAM (GB).';err.style.display='block';return;}
+  if(!sto){err.textContent='⚠️ Enter your free storage (GB).';err.style.display='block';return;}
+  var unknown=SEL.score<0;var sp={gScore:unknown?0:SEL.score,gVram:SEL.vram,ram:ram,sto:sto,cpu:cpu};
+  LAST=GAMES.map(function(g){return{g:g,res:evaluate(g,sp)};});
+  LAST.sort(function(a,b){return order(a.res.v)-order(b.res.v)||a.g.title.localeCompare(b.g.title);});
+  var ok=LAST.filter(r=>r.res.v==='ok').length,w=LAST.filter(r=>r.res.v==='warn').length,b=LAST.filter(r=>r.res.v==='bad').length;
+  $('sum').className='sum on';$('sum').innerHTML='<span class="chip ok"><b>'+ok+'</b> ✅ Smooth</span><span class="chip warn"><b>'+w+'</b> 🟡 Playable</span><span class="chip bad"><b>'+b+'</b> 🔴 Won\'t run</span>';
+  var cpuTxt=cpu.known?($('cpu').value.trim()+(cpu.fuzzy?' (est.)':'')):'unknown';
+  $('specLine').style.display='block';$('specLine').innerHTML='Specs: <span>'+esc(SEL.value)+'</span> • <span>'+esc(cpuTxt)+'</span> • <span>'+ram+'GB RAM</span> • <span>'+sto+'GB free</span>'+(unknown?' — <span style="color:#ffb3bd">GPU can\'t be scored, judged by storage/RAM only</span>':'');
+  $('rfilt').className='rfilt on';$('estNote').style.display='block';curFilt='all';
+  [].forEach.call(document.querySelectorAll('.rf'),function(x){x.classList.toggle('on',x.dataset.f==='all');});
+  render();$('sum').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('goBtn').addEventListener('click',run);
+[].forEach.call(document.querySelectorAll('.rf'),function(btn){btn.addEventListener('click',function(){curFilt=btn.dataset.f;[].forEach.call(document.querySelectorAll('.rf'),function(x){x.classList.toggle('on',x===btn);});render();});});
+function closeModal(){$('overlay').style.display='none';}
+$('xBtn').addEventListener('click',closeModal);$('skipBtn').addEventListener('click',closeModal);
+$('overlay').addEventListener('click',function(e){if(e.target===$('overlay'))closeModal();});
+</script>
+</body>
+</html>
