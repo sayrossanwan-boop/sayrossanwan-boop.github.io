@@ -151,8 +151,10 @@ section{padding:18px 0}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1a0a2e;border-top:1.5px solid var(--line);box-shadow:0 -10px 30px #0007;
   transform:translateY(120%);transition:transform .4s var(--ease)}
 .dock.show{transform:none}
-.dockbar{position:absolute;top:0;left:0;right:0;height:4px;background:#1f0f33;overflow:hidden}
-.dockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .4s var(--ease),background .3s}
+.dprog{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:0 10px}
+.dprog .dptext{font-family:Rajdhani;font-weight:600;font-size:14px;color:#d9c1ea;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.dockbar{height:9px;border-radius:999px;background:#12041e;border:1px solid var(--line);overflow:hidden}
+.dockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 10px #ff46c866;transition:width .4s var(--ease),background .3s}
 .dockbar.full i{background:linear-gradient(90deg,#ff9a4d,#ff4d6d)}
 .dock .inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:66px}
 .dock .meta{display:flex;align-items:center;gap:10px;background:#12041e;border:1.5px solid var(--line);color:#fff;cursor:pointer;font:inherit;text-align:left;padding:8px 14px;border-radius:12px;transition:border-color .2s,transform .2s}
@@ -167,7 +169,8 @@ section{padding:18px 0}
 .dock .dact{margin-left:auto;display:flex;align-items:center;gap:14px}
 .dock .dsub{font-family:Orbitron;font-weight:900;font-size:22px;color:#fff}
 .dock .dact .btn{padding:13px 22px}
-@media(max-width:560px){.dock .dsub{font-size:18px}.dock .inner{padding:10px 12px;gap:8px}.dock .dact{gap:8px}.dock .dact .btn{padding:12px 14px;font-size:11px}.dock .meta{padding:8px 10px}}
+@media(max-width:560px){.dock .dsub{font-size:18px}.dock .inner{padding:8px 12px 10px;gap:8px;flex-wrap:wrap}.dock .dact{gap:8px}.dock .dact .btn{padding:12px 14px;font-size:11px}.dock .meta{padding:8px 10px}
+  .dprog{order:-1;flex-basis:100%;padding:0}.dprog .dptext{font-size:13px}}
 @media(max-width:380px){.dock .dsub{display:none}}
 .hide{display:none!important}
 footer{padding:30px 0 40px;text-align:center;color:#9d84b5;font-size:15px;border-top:1.5px solid #ff46c833;margin-top:20px}
@@ -225,12 +228,15 @@ footer .fl a:hover{color:var(--pink2)}
   </div>
 </div>
 <div class="dock" id="dock">
-  <div class="dockbar" id="dockBar"><i></i></div>
   <div class="inner">
     <button class="meta" id="dMeta" onclick="toggleSheet()">
       <span class="chev" id="dChev">&#9650;</span>
-      <span class="mtxt"><b id="dGames">0 games</b><span id="dUse">0 GB</span></span>
+      <span class="mtxt"><b id="dGames">0 games</b></span>
     </button>
+    <div class="dprog">
+      <span class="dptext" id="dUse">0 GB</span>
+      <div class="dockbar" id="dockBar"><i></i></div>
+    </div>
     <div class="dact">
       <span class="dsub" id="dSub">&#8369;0</span>
       <button class="btn gold" id="dBtn" onclick="dockAction()">Review order &rarr;</button>
