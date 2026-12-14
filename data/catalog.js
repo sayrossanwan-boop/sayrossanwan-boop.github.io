@@ -18,7 +18,7 @@ var CAPACITIES = [
 ];
 var RESERVE_PCT = 10;
 var GAMES = [
-  {title:"Grand Theft Auto VI", gb:150, plat:"Both", genre:"Open World", steam:""},
+  {title:"Grand Theft Auto VI", gb:220, plat:"Both", genre:"Open World", steam:""},
   {title:"Grand Theft Auto V (Legacy & Enhanced)", gb:110, plat:"Both", genre:"Open World", steam:"271590"},
   {title:"Grand Theft Auto IV", gb:22, plat:"Both", genre:"Open World", steam:"12210"},
   {title:"Grand Theft Auto: The Trilogy – Definitive Edition", gb:45, plat:"Both", genre:"Open World", steam:""},
