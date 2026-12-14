@@ -593,7 +593,7 @@ function fb(t){var a=document.createElement('textarea');a.value=t;document.body.
 
 /* CHECKOUT */
 var PAY='qr';
-var ORDER_API="https://script.google.com/macros/s/AKfycbxK40YWsJAMER31d2Pbg0aB_5xKn9bRLS5Q5KpKqoezoQl3hyIzMAHW6brFFjsHn0vk/exec";  /* same Apps Script web app as buy.html */
+var ORDER_API="https://script.google.com/macros/s/AKfycbyXx_Gra7WT_9_bknv9_YaKczjGcXyiiqBfrDk4yflQYnvJK7f1XpAgKgsC0iXQ7sSxPQ/exec";  /* HIWALAY na DOOFEN Orders script (hindi payment server) */
 /* ---- PH address drill-down picker (custom, themed) ---- */
 var PHADDR=null, PHLOADING=false;
 function loadPH(){
@@ -693,8 +693,9 @@ function submitCheckout(){
   var txt=lines.join('\n'); window._co=txt; $('coSummary').textContent=txt;
   /* send order to backend (Apps Script -> Orders sheet + Controller FCM push) */
   var order={drive:CAP.label+' External HDD',drive_gb:CAP.gb,price:CAP.price,gb_used:usedGB(),usable_gb:usableGB(),
-    payment:pay,name:name,phone:'(+63) '+ph,facebook:fbn,email:em,area:region,province:(SEL.skipProv?'':pr),
-    city:ci,barangay:br,zip:zp,street:st,games:picks.map(function(g){return {title:g.title,gb:g.gb};})};
+    payment:pay,name:name,phone:'(+63) '+ph,facebook:fbn,email:em,
+    address:{area:region,province:(SEL.skipProv?'':pr),city:ci,barangay:br,zip:zp,street:st},
+    games:picks.map(function(g){return {title:g.title,gb:g.gb};})};
   try{ fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
     body:'mode=hdd_submit&order='+encodeURIComponent(JSON.stringify(order))})
     .then(function(r){return r.json();}).then(function(r){ if(r&&r.ok&&r.code){var el=$('coOrdCode');if(el){el.textContent='Order #'+r.code;el.style.display='';}} }).catch(function(){}); }catch(e){}
