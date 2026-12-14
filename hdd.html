@@ -24,7 +24,7 @@
 @font-face{font-family:Rajdhani;font-weight:600;src:url(Rajdhani-SemiBold.woff)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;padding-bottom:88px;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:18px;color:#f6e8fa;
+body{margin:0;padding-bottom:72px;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:18px;color:#f6e8fa;
   background:#170b2b url(img/bg.jpg) center/cover fixed;line-height:1.45}
 body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#1a0b3add,#2a0d3ee6 55%,#170b2bf2);z-index:-1}
 a{color:inherit;text-decoration:none}
@@ -129,7 +129,7 @@ section{padding:18px 0}
 /* ===== DOCK + SHEET ===== */
 .shbg{position:fixed;inset:0;z-index:38;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
 .shbg.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:66px;z-index:39;background:#160826;border-top:1.5px solid var(--line);
+.sheet{position:fixed;left:0;right:0;bottom:60px;z-index:39;background:#160826;border-top:1.5px solid var(--line);
   transform:translateY(130%);transition:transform .34s var(--ease)}
 .sheet.open{transform:none;box-shadow:0 -16px 44px #000b}
 .sheet .inner{max-width:1000px;margin:0 auto;padding:18px 20px;max-height:60vh;overflow:auto}
@@ -156,6 +156,21 @@ section{padding:18px 0}
 .note b{color:var(--pink2)}
 .cpy{display:block;width:100%;font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:1px;padding:12px;border-radius:12px;border:1.5px solid var(--pink2);background:#1e0830;color:#fff;cursor:pointer;transition:transform .2s var(--pop),filter .2s}
 .cpy:hover{filter:brightness(1.12)}.cpy:active{transform:scale(.96)}
+.bnav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;height:60px;display:flex;background:#140726f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1.5px solid var(--line);border-bottom:0;box-shadow:0 -8px 28px #0009}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9b84b8;text-decoration:none;background:none;border:0;font-family:Orbitron,inherit;font-size:9.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;position:relative;transition:color .2s}
+.bn svg{width:22px;height:22px;transition:transform .2s var(--pop)}
+.bn:hover{color:var(--pink2)}
+.bn:active svg{transform:scale(.85)}
+.bn.on{color:var(--cyan)}
+.bn.on:after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:3px;border-radius:0 0 4px 4px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.bnbadge{position:absolute;top:7px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:var(--pink);color:#fff;font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center;box-shadow:0 0 10px #ff46c8aa}
+.bnbadge.on{display:flex}
+.bnbadge.pop{animation:bpop .32s var(--pop)}
+@keyframes bpop{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){::view-transition-old(root){animation:vtout .22s both}::view-transition-new(root){animation:vtin .26s both}}
+@keyframes vtout{to{opacity:0}}
+@keyframes vtin{from{opacity:0}}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1a0a2e;border-top:1.5px solid var(--line);box-shadow:0 -10px 30px #0007;
   transform:translateY(120%);transition:transform .4s var(--ease)}
 .dock.show{transform:none}
@@ -411,22 +426,12 @@ footer .fl a:hover{color:var(--pink2)}
     <button class="btn gold" style="width:100%;margin-top:6px" onclick="openCheckout()">PROCEED TO CHECKOUT &rarr;</button>
   </div>
 </div>
-<div class="dock" id="dock">
-  <div class="inner">
-    <button class="meta" id="dMeta" onclick="toggleSheet()">
-      <span class="chev" id="dChev">&#9650;</span>
-      <span class="mtxt"><b id="dGames">0 games</b></span>
-    </button>
-    <div class="dprog">
-      <span class="dptext" id="dUse">0 GB</span>
-      <div class="dockbar" id="dockBar"><i></i></div>
-    </div>
-    <div class="dact">
-      <span class="dsub" id="dSub">&#8369;0</span>
-      <button class="btn gold" id="dBtn" onclick="dockAction()">Review order &rarr;</button>
-    </div>
-  </div>
-</div>
+<nav class="bnav" id="bnav">
+  <a class="bn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a>
+  <a class="bn on" href="hdd.html" onclick="bnTop(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg><span>Dashboard</span></a>
+  <button class="bn" type="button" onclick="openTrack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Order</span></button>
+  <button class="bn" type="button" onclick="openSheet()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zM18 20a1 1 0 100-2 1 1 0 000 2z"/></svg><span>Cart</span><span class="bnbadge" id="bnBadge">0</span></button>
+</nav>
 
 <script>
 /* ============================================================
@@ -567,7 +572,7 @@ function fillDrive(){
 }
 var warnT;
 function flashWarn(m){var d=$('dUse');if(!d)return;$('dock').classList.add('show');d.textContent=m;d.style.color='#ffcf80';clearTimeout(warnT);warnT=setTimeout(function(){d.style.color='';updateCart();},3200);}
-function bumpDock(){var d=$('dock');d.classList.add('show');d.classList.remove('bump');void d.offsetWidth;d.classList.add('bump');}
+function bumpDock(){var b=$('bnBadge');if(!b)return;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
 
 /* CART persistence (localStorage, per device) */
 var CART_KEY='doofen_cart_v1';
@@ -581,17 +586,9 @@ function loadCart(){try{
 /* CART */
 function updateCart(){
   var picks=pickedGames(), u=usedGB();
-  if(CAP || picks.length) $('dock').classList.add('show');
   var cap=usableGB(), rem=cap-u, pct=cap?Math.min(100,Math.round(u/cap*100)):0;
-  $('dGames').textContent=picks.length+' game'+(picks.length===1?'':'s');
   var bd=$('cBadge'); if(bd){bd.textContent=picks.length; bd.classList.toggle('on',picks.length>0);}
-  $('dUse').textContent = CAP ? (overCap() ? ('Over by '+(u-cap)+' GB') : (u+' GB used · '+rem+' GB left')) : (u+' GB added');
-  $('dUse').style.color = overCap()?'#ff8fa8':'';
-  $('dSub').innerHTML = CAP ? money(CAP.price) : '&#8369;0';
-  $('dBtn').disabled = !picks.length;
-  $('dBtn').innerHTML = CAP ? 'Review order &rarr;' : 'Choose a drive';
-  $('dockBar').querySelector('i').style.width = (CAP?pct:0)+'%';
-  $('dockBar').classList.toggle('full', CAP && pct>=100);
+  var bn=$('bnBadge'); if(bn){bn.textContent=picks.length; bn.classList.toggle('on',picks.length>0);}
   if(CAP){
     $('shName').textContent=CAP.label+' External HDD';
     $('shUse').innerHTML=u+' GB <small>/ '+cap+' GB</small>';
@@ -625,8 +622,9 @@ function buildSummary(){
 }
 
 function toggleSheet(){ if($('sheet').classList.contains('open'))closeSheet(); else openSheet(); }
-function openSheet(){$('sheet').classList.add('open');$('shbg').classList.add('on');$('dChev').classList.add('up');}
-function closeSheet(){$('sheet').classList.remove('open');$('shbg').classList.remove('on');$('dChev').classList.remove('up');}
+function openSheet(){$('sheet').classList.add('open');$('shbg').classList.add('on');}
+function closeSheet(){$('sheet').classList.remove('open');$('shbg').classList.remove('on');}
+function bnTop(e){ if(e)e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }
 function dockAction(){ if(!CAP){scrollToDrive();flashWarn('Pick a drive above first.');return;} openSheet(); }
 function navCartClick(){ if(CAP||pickedGames().length){openSheet();} else {var g=$('gamesSec');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});} }
 function copySummary(btn){
