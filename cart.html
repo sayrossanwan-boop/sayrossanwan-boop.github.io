@@ -116,7 +116,7 @@ function overCap(){return CAP && usedGB()>usableGB();}
 function save(){try{localStorage.setItem(CART_KEY,JSON.stringify({cap:CAP?CAP.gb:null,picks:pickedGames().map(function(g){return g.title;})}));}catch(e){}}
 function removeGame(id){delete PICK[id];save();render();}
 function clearGames(){for(var k in PICK)delete PICK[k];save();render();}
-function goCheckout(){ if(!CAP){location.href='hdd.html';return;} if(!pickedGames().length){location.href='hdd.html';return;} try{sessionStorage.setItem('co_from_cart','1');}catch(e){} location.href='hdd.html#checkout'; }
+function goCheckout(){ if(!CAP){location.href='hdd.html';return;} if(!pickedGames().length){location.href='hdd.html';return;} location.href='checkout.html'; }
 function badge(){var n=pickedGames().length,b=$('bnBadge');if(b){b.textContent=n;b.classList.toggle('on',n>0);}}
 
 function render(){

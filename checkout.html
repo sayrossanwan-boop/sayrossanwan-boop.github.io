@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout - DOOFEN Gaming Store</title>
+<meta name="description" content="Checkout - DOOFEN Build Your Drive.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--line:#ffffff14;--line2:#ffffff1f;--gold:#ffcf3a;--gold2:#ffe07a;--goldink:#241a00;
+  --ok:#3ee07f;--txt:#f3ecf9;--mut:#a394bd;--mut2:#8577a0;--ease:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box}
+*{-webkit-tap-highlight-color:transparent}
+button,a,label,.card,.arow,.vrow,.pm,[onclick]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+input,textarea,select{-webkit-user-select:auto;user-select:auto}
+body{margin:0;padding-bottom:84px;min-height:100dvh;font-family:Poppins,'Segoe UI',system-ui,sans-serif;font-weight:500;font-size:16px;color:var(--txt);background:#140b24}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#160c2bdd,#130a22f2);z-index:-1}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+/* header */
+.hdr{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:58px;padding:0 14px;background:#160c2bf2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px -10px #000c}
+.hdr .bk{width:38px;height:38px;border-radius:11px;border:1px solid var(--line2);background:#ffffff0a;display:grid;place-items:center;color:var(--txt);cursor:pointer;box-shadow:0 3px 8px -3px #000a}
+.hdr .bk svg{width:20px;height:20px}
+.hdr h1{font-family:Poppins;font-weight:700;font-size:19px;margin:0;letter-spacing:-.3px}
+/* cards */
+.card{background:#1a1130;border:1px solid var(--line2);border-radius:16px;margin:12px 0;padding:14px;box-shadow:0 14px 30px -18px #000e,0 4px 10px -6px #000a,0 1px 0 #ffffff12 inset}
+/* address */
+.arow{display:flex;align-items:flex-start;gap:12px;cursor:pointer;width:100%;text-align:left;background:none;border:0;color:inherit;padding:0;font:inherit}
+.arow .pin{color:var(--pink2);flex:none;margin-top:2px}.arow .pin svg{width:22px;height:22px}
+.arow .ainfo{flex:1;min-width:0}
+.arow .aname{font-weight:700;font-size:15.5px}.arow .aname span{color:var(--mut);font-weight:500;font-size:14px}
+.arow .aaddr{color:var(--mut);font-size:14px;line-height:1.45;margin-top:3px}
+.arow .aempty{color:var(--pink2);font-weight:600;font-size:15px}
+.arow .chev{color:var(--mut2);flex:none;align-self:center}.arow .chev svg{width:18px;height:18px}
+.abar{height:3px;border-radius:3px;margin-top:12px;background:repeating-linear-gradient(90deg,var(--cyan) 0 14px,transparent 14px 20px,var(--pink) 20px 34px,transparent 34px 40px);opacity:.75}
+/* store + items */
+.store{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.store svg{width:18px;height:18px;color:var(--cyan)}
+.item{display:flex;gap:12px;align-items:center}
+.item .ic{width:62px;height:62px;border-radius:12px;background:linear-gradient(135deg,#34134e,#471a6e);display:grid;place-items:center;font-size:30px;flex:none;border:1px solid var(--line2);box-shadow:0 8px 18px -8px #000d,0 1px 0 #ffffff1f inset}
+.item .iinfo{flex:1;min-width:0}
+.item .iname{font-weight:600;font-size:15px;line-height:1.3}
+.item .isub{color:var(--mut);font-size:13px;margin-top:2px}
+.item .iprice{font-family:Poppins;font-weight:800;color:var(--gold2);font-size:16px;flex:none}
+.games{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.games .gh{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--mut);font-weight:600;margin-bottom:10px;cursor:pointer}
+.games .gh .tgl{color:var(--cyan)}
+.glist{display:flex;flex-direction:column;gap:8px;max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
+.glist.open{max-height:1400px}
+.gi{display:flex;align-items:center;gap:10px}
+.gi .th{width:38px;height:50px;border-radius:7px;overflow:hidden;background:#ffffff0a;flex:none;box-shadow:0 4px 10px -4px #000c}
+.gi .th img{width:100%;height:100%;object-fit:cover;display:block}
+.gi .th .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:6px;color:var(--mut2);padding:2px;font-weight:700}
+.gi .gn{flex:1;min-width:0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gi .gg{color:var(--mut2);font-size:12.5px;flex:none}
+/* rows (voucher, payment) */
+.rowline{display:flex;align-items:center;gap:10px;cursor:pointer;width:100%;text-align:left;background:none;border:0;color:inherit;padding:2px 0;font:inherit}
+.rowline .rl{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14.5px}
+.rowline .rl svg{width:18px;height:18px;color:var(--pink2)}
+.rowline .rr{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+.rowline .rr .chev svg{width:17px;height:17px;color:var(--mut2)}
+.rowline .rr .applied{color:var(--ok);font-weight:700}
+/* payment methods */
+.pmhead{font-weight:700;font-size:15px;margin-bottom:10px}
+.pm{display:flex;align-items:center;gap:11px;padding:12px;border-radius:13px;border:1.5px solid var(--line2);background:#120a20;cursor:pointer;margin-bottom:9px;transition:border-color .2s,box-shadow .2s}
+.pm:last-child{margin-bottom:0}
+.pm.on{border-color:var(--pink2);box-shadow:0 0 0 3px #ff46c81f,0 8px 18px -10px #ff46c866}
+.pm .pic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;box-shadow:0 4px 10px -4px #000c,0 1px 0 #ffffff1f inset}
+.pm .pic.qr{background:linear-gradient(135deg,#1f7a52,#0e3b28);color:#9ff0c6}
+.pm .pic.cod{background:linear-gradient(135deg,#8a5a1a,#4a2f0e);color:#ffd79a}
+.pm .pic svg{width:19px;height:19px}
+.pm .pmid{flex:1;min-width:0}
+.pm .pmt{font-weight:600;font-size:15px}
+.pm .pms{color:var(--mut2);font-size:12.5px;margin-top:1px}
+.pm .rad{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:none;display:grid;place-items:center;transition:.2s}
+.pm.on .rad{border-color:var(--pink);background:var(--pink)}
+.pm .rad svg{width:12px;height:12px;color:#fff;opacity:0;transition:opacity .2s}
+.pm.on .rad svg{opacity:1}
+/* payment details */
+.pd{font-size:14px}
+.pd .pdr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;color:var(--mut)}
+.pd .pdr span:last-child{color:var(--txt)}
+.pd .pdr.disc span:last-child{color:#ff9fb0}
+.pd .pdr.free span:last-child{color:var(--ok);font-weight:700}
+.pd .pdtot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.pd .pdtot b{font-family:Poppins;font-weight:800;font-size:22px;color:#fff}
+.pd .pdtot .tl{font-weight:600}
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#160c2bf5;backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -10px 26px -10px #000d;padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.bar .binner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .btot{flex:1;min-width:0;text-align:right}
+.bar .btot .bl{color:var(--mut);font-size:12px}
+.bar .btot .bv{font-family:Poppins;font-weight:800;font-size:20px;color:var(--gold2);line-height:1.1}
+.bar .btot .bs{color:var(--mut2);font-size:11.5px}
+.place{flex:none;border:0;border-radius:14px;padding:15px 26px;font-family:Poppins;font-weight:700;font-size:16px;letter-spacing:.2px;color:var(--goldink);cursor:pointer;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 12px 26px -8px #ffcf3a88,0 4px 0 #c89418,0 1px 0 #fff7d6 inset;transition:transform .13s var(--pop)}
+.place:hover{transform:translateY(-1px)}.place:active{transform:translateY(2px)}
+.place:disabled{opacity:.55;box-shadow:none;cursor:not-allowed}
+.errline{display:none;color:#ff9fb0;font-size:13px;text-align:center;margin:8px 0 0}
+.errline.on{display:block}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:#0c0718d9;backdrop-filter:blur(6px)}
+.ov.on{display:flex;animation:ovf .25s ease}
+@keyframes ovf{from{opacity:0}to{opacity:1}}
+.sheet{width:100%;max-width:560px;max-height:90vh;display:flex;flex-direction:column;background:#1a1130;border:1px solid var(--line2);border-radius:22px 22px 0 0;
+  box-shadow:0 -20px 50px -16px #000f,0 1px 0 #ffffff14 inset;animation:shup .34s var(--pop)}
+@keyframes shup{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.sheet.center{border-radius:22px;margin:auto;animation:shpop .36s var(--pop)}
+@keyframes shpop{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.shh{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.shh h3{margin:0;font-family:Poppins;font-weight:700;font-size:17px;flex:1}
+.shh .x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:#ffffff08;color:var(--mut);font-size:19px;cursor:pointer;display:grid;place-items:center}
+.shh .bk{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:#ffffff08;color:var(--txt);cursor:pointer;display:grid;place-items:center}
+.shh .bk svg{width:18px;height:18px}
+.shb{padding:16px 18px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-weight:600;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+.fld input{width:100%;background:#120a20;border:1px solid var(--line2);border-radius:12px;color:var(--txt);font:inherit;font-size:16px;padding:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fld input:focus{border-color:var(--pink2);box-shadow:0 0 0 3px #ff46c81f}
+.phone{display:flex;align-items:center;background:#120a20;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.phone span{padding:0 10px;color:var(--mut);border-right:1px solid var(--line2);font-size:15px}
+.phone input{border:0;box-shadow:none;border-radius:0}
+.areapick{width:100%;text-align:left;background:#120a20;border:1px solid var(--line2);border-radius:12px;padding:13px;color:var(--txt);font:inherit;font-size:16px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.areapick .av{flex:1;min-width:0}
+.areapick .phd{color:#6f6388}
+.areapick .chev{color:var(--mut2)}.areapick .chev svg{width:16px;height:16px}
+.savebtn{width:100%;margin-top:6px;border:0;border-radius:13px;padding:15px;font-family:Poppins;font-weight:700;font-size:15.5px;color:var(--goldink);cursor:pointer;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 10px 22px -8px #ffcf3a88,0 3px 0 #c89418,0 1px 0 #fff7d6 inset}
+.ferr{display:none;color:#ff9fb0;font-size:13px;margin:2px 0 10px}.ferr.on{display:block}
+/* area picker rows */
+.apsearch{width:100%;background:#120a20;border:1px solid var(--line2);border-radius:12px;color:var(--txt);font:inherit;font-size:15px;padding:11px 13px;outline:none;margin-bottom:10px}
+.apsearch:focus{border-color:var(--pink2)}
+.apcrumb{font-size:12.5px;color:var(--cyan);margin-bottom:8px;min-height:16px}
+.aprow{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--txt);font:inherit;font-size:15px;padding:13px 4px;cursor:pointer}
+.aprow:hover{color:var(--pink2)}
+/* voucher sheet */
+.vin{display:flex;gap:8px;margin-bottom:14px}
+.vin input{flex:1;background:#120a20;border:1px solid var(--line2);border-radius:12px;color:var(--txt);font:inherit;font-size:15px;padding:13px;outline:none;text-transform:uppercase}
+.vin input:focus{border-color:var(--pink2)}
+.vin button{flex:none;border:0;border-radius:12px;padding:0 18px;font-family:Poppins;font-weight:700;font-size:14px;color:#fff;cursor:pointer;background:linear-gradient(180deg,#ff5ad0,#d81e98);box-shadow:0 8px 18px -8px #ff46c8aa}
+.vmsg{font-size:13.5px;margin-bottom:6px}.vmsg.ok{color:var(--ok)}.vmsg.bad{color:#ff9fb0}
+.vhint{font-size:12.5px;color:var(--mut2);line-height:1.5}
+/* success */
+.okwrap{text-align:center;padding:10px 4px 6px}
+.okwrap .okc{width:62px;height:62px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#3ee07f,#17b45e);color:#06240f;font-size:34px;font-weight:900;box-shadow:0 12px 26px -8px #17b45eaa,0 1px 0 #ffffff55 inset}
+.okwrap h3{font-family:Poppins;font-weight:800;font-size:20px;margin:0 0 6px}
+.okwrap p{color:var(--mut);font-size:14px;margin:0 auto 14px;max-width:360px;line-height:1.5}
+.ocode{background:#120a20;border:1px dashed var(--pink2);border-radius:14px;padding:14px;margin:0 0 14px}
+.ocode .ol{font-size:11px;letter-spacing:2px;color:var(--mut2);font-weight:700}
+.ocode .ov2{font-family:Orbitron;font-weight:900;font-size:26px;color:var(--pink2);letter-spacing:2px;margin:4px 0}
+.ocode button{margin-top:4px;border:1px solid var(--line2);background:#ffffff0a;color:var(--txt);border-radius:999px;padding:8px 16px;font-family:Poppins;font-weight:600;font-size:13px;cursor:pointer}
+.spin{width:40px;height:40px;border-radius:50%;border:3px solid #ffffff22;border-top-color:var(--pink2);margin:16px auto;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fbbtn{display:block;width:100%;margin-top:6px;border:0;border-radius:13px;padding:15px;font-family:Poppins;font-weight:700;font-size:15px;color:var(--goldink);text-align:center;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 10px 22px -8px #ffcf3a88,0 3px 0 #c89418,0 1px 0 #fff7d6 inset}
+.empty{text-align:center;padding:60px 20px;color:var(--mut)}
+.empty a{color:var(--cyan);font-weight:600}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <button class="bk" onclick="goBack()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <h1>Checkout</h1>
+</div>
+
+<div class="wrap" id="main"></div>
+
+<div class="bar" id="bottomBar" style="display:none">
+  <div class="binner">
+    <div class="btot">
+      <div class="bl">Total</div>
+      <div class="bv" id="barTotal">&#8369;0</div>
+      <div class="bs" id="barSaved"></div>
+    </div>
+    <button class="place" id="placeBtn" onclick="placeOrder()">Place Order</button>
+  </div>
+</div>
+
+<!-- ADDRESS EDIT -->
+<div class="ov" id="addrOv">
+  <div class="sheet">
+    <div class="shh"><h3>Delivery Address</h3><button class="x" onclick="closeAddr()">&times;</button></div>
+    <div class="shb">
+      <div class="ferr" id="addrErr"></div>
+      <div class="fld"><label>Full Name</label><input id="fName" maxlength="70" placeholder="Your full name"></div>
+      <div class="fld"><label>Phone Number</label><div class="phone"><span>+63</span><input id="fPhone" maxlength="15" inputmode="tel" placeholder="9XX XXX XXXX"></div></div>
+      <div class="fld"><label>Area, Province, City, Barangay</label>
+        <button type="button" class="areapick" onclick="openArea()"><span class="av" id="fArea"><span class="phd">Tap to select your area</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span></button>
+      </div>
+      <div class="fld"><label>Postal Code</label><input id="fZip" maxlength="10" inputmode="numeric" placeholder="Auto-filled"></div>
+      <div class="fld"><label>Street Name, Building, House No.</label><input id="fStreet" maxlength="100" placeholder="e.g. 264 Rizal St, Purok 2"></div>
+      <div class="fld"><label>Facebook Name</label><input id="fFb" maxlength="60" placeholder="So we can message you"></div>
+      <div class="fld"><label>Email (optional)</label><input id="fEmail" maxlength="80" inputmode="email" placeholder="you@email.com"></div>
+      <button class="savebtn" onclick="saveAddr()">SAVE ADDRESS</button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA PICKER -->
+<div class="ov" id="areaOv">
+  <div class="sheet">
+    <div class="shh"><button class="bk" id="apBack" onclick="apUp()" style="visibility:hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button><h3 id="apTitle">Select Area</h3><button class="x" onclick="closeArea()">&times;</button></div>
+    <div class="shb">
+      <input class="apsearch" id="apSearch" placeholder="Search…" oninput="apFilter()">
+      <div class="apcrumb" id="apCrumb"></div>
+      <div id="apRows"></div>
+    </div>
+  </div>
+</div>
+
+<!-- VOUCHER -->
+<div class="ov" id="vOv">
+  <div class="sheet">
+    <div class="shh"><h3>Voucher</h3><button class="x" onclick="closeVoucher()">&times;</button></div>
+    <div class="shb">
+      <div class="vin"><input id="vCode" placeholder="Enter voucher code" maxlength="24"><button onclick="applyVoucher()">APPLY</button></div>
+      <div class="vmsg" id="vMsg"></div>
+      <div class="vhint" id="vHint"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="ov" id="okOv">
+  <div class="sheet center" style="max-width:420px">
+    <div class="shb" id="okBody"></div>
+  </div>
+</div>
+
+<script src="data/catalog.js?v=4"></script>
+<script>
+var ORDER_API="https://script.google.com/macros/s/AKfycbyXx_Gra7WT_9_bknv9_YaKczjGcXyiiqBfrDk4yflQYnvJK7f1XpAgKgsC0iXQ7sSxPQ/exec";
+var COD_FEE=200;
+/* ======== EDIT YOUR VOUCHERS HERE (code: UPPERCASE) ======== */
+var VOUCHERS={
+  "DOOFEN50":{off:50,  label:"₱50 OFF"},
+  "WELCOME10":{pct:10, label:"10% OFF"}
+};
+/* ========================================================== */
+
+/* ----- cart ----- */
+var s=null; try{s=JSON.parse(localStorage.getItem('doofen_cart_v1')||'null');}catch(e){} s=s||{};
+var CAP=s.cap?(CAPACITIES.filter(function(c){return c.gb===s.cap;})[0]||null):null;
+var PICK=[]; (s.picks||[]).forEach(function(t){var m=GAMES.filter(function(g){return g.title===t;})[0];if(m)PICK.push(m);});
+function usedGB(){return PICK.reduce(function(a,g){return a+g.gb;},0);}
+function usableGB(){return CAP?Math.round(CAP.gb*(100-RESERVE_PCT)/100):0;}
+
+/* ----- state ----- */
+var PAY='qr', VOUCH=null;
+var ADDR={name:'',phone:'',fb:'',email:'',street:'',zip:'',g:'',gn:'',p:'',pn:'',c:'',cn:'',b:'',skipProv:false};
+try{var a=JSON.parse(localStorage.getItem('doofen_addr_v1')||'null');if(a)ADDR=Object.assign(ADDR,a);}catch(e){}
+function addrDone(){return ADDR.name&&ADDR.phone&&ADDR.street&&ADDR.g&&ADDR.c&&ADDR.b&&ADDR.fb;}
+
+/* ----- totals ----- */
+function merch(){return CAP?CAP.price:0;}
+function discount(){if(!VOUCH)return 0;var m=merch();var d=VOUCH.pct?Math.round(m*VOUCH.pct/100):(VOUCH.off||0);return Math.min(d,m);}
+function codFee(){return PAY==='cod'?COD_FEE:0;}
+function total(){return Math.max(0, merch()-discount()+codFee());}
+
+/* ----- render ----- */
+function covChain(g){return g.img?[g.img].concat(coverChain(g.steam)):coverChain(g.steam);}
+function gThumb(g){var ch=covChain(g);return ch.length?'<img loading="lazy" alt="'+esc(g.title)+'" src="'+ch[0]+'" data-chain="'+esc(JSON.stringify(ch))+'" data-i="0" onerror="nextCover(this)">':'<div class="ph">'+esc(g.title)+'</div>';}
+function addrCardHTML(){
+  if(!addrDone())return '<button class="arow" onclick="openAddr()"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-11a7 7 0 10-14 0c0 4.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="ainfo"><span class="aempty">Add your delivery address</span><span class="aaddr">Tap to enter name, phone and address</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span></button>';
+  var line=[ADDR.street, ADDR.b, ADDR.cn].concat(ADDR.skipProv?[]:[ADDR.pn]).concat([ADDR.gn, ADDR.zip]).filter(function(x){return x&&x!==ADDR.gn||x===ADDR.gn;});
+  var full=[ADDR.street, ADDR.b, ADDR.cn];
+  if(!ADDR.skipProv&&ADDR.pn&&ADDR.pn!==ADDR.cn)full.push(ADDR.pn);
+  full.push(ADDR.gn); if(ADDR.zip)full.push(ADDR.zip);
+  return '<button class="arow" onclick="openAddr()"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-11a7 7 0 10-14 0c0 4.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>'
+    +'<span class="ainfo"><span class="aname">'+esc(ADDR.name)+' <span>(+63) '+esc(ADDR.phone)+'</span></span><span class="aaddr">'+esc(full.join(', '))+'</span></span>'
+    +'<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span></button><div class="abar"></div>';
+}
+function render(){
+  var main=$('main');
+  if(!CAP||!PICK.length){
+    main.innerHTML='<div class="empty"><p>Wala pang laman ang cart mo.</p><a href="hdd.html">Go to Shop &rarr;</a></div>';
+    $('bottomBar').style.display='none';return;
+  }
+  var gamesHTML=PICK.map(function(g){return '<div class="gi"><div class="th">'+gThumb(g)+'</div><div class="gn">'+esc(g.title)+'</div><div class="gg">'+g.gb+' GB</div></div>';}).join('');
+  var vRight = VOUCH ? '<span class="applied">'+esc(VOUCH.label)+' &minus;'+money(discount())+'</span>' : '<span>Select or enter code</span>';
+  var shipRow = PAY==='qr'
+    ? '<div class="pdr free"><span>Shipping (QR / online)</span><span>FREE</span></div>'
+    : '<div class="pdr free"><span>Shipping</span><span>FREE</span></div><div class="pdr"><span>COD fee</span><span>'+money(COD_FEE)+'</span></div>';
+  var discRow = VOUCH ? '<div class="pdr disc"><span>Voucher ('+esc(VOUCH.label)+')</span><span>&minus;'+money(discount())+'</span></div>' : '';
+  main.innerHTML=
+    '<div class="card">'+addrCardHTML()+'</div>'
+    +'<div class="card"><div class="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9M4 9h16v10a1 1 0 01-1 1H5a1 1 0 01-1-1zM4 9a2 2 0 004 0 2 2 0 004 0 2 2 0 004 0 2 2 0 004 0"/></svg>DOOFEN Gaming Store</div>'
+      +'<div class="item"><div class="ic">💽</div><div class="iinfo"><div class="iname">'+esc(CAP.label)+' External HDD</div><div class="isub">Pre-loaded · '+PICK.length+' games · '+Math.round(usedGB())+' GB used</div></div><div class="iprice">'+money(CAP.price)+'</div></div>'
+      +'<div class="games"><div class="gh" onclick="toggleGames()"><span>'+PICK.length+' games included</span><span class="tgl" id="gTgl">Show</span></div><div class="glist" id="gList">'+gamesHTML+'</div></div>'
+    +'</div>'
+    +'<div class="card"><button class="rowline" onclick="openVoucher()"><span class="rl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4z"/><path d="M12 7v10" stroke-dasharray="2 2"/></svg>Voucher</span><span class="rr">'+vRight+'<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span></span></button></div>'
+    +'<div class="card"><div class="pmhead">Payment Method</div>'
+      +'<button class="pm'+(PAY==='qr'?' on':'')+'" onclick="setPay(\'qr\')"><span class="pic qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg></span><span class="pmid"><div class="pmt">QR Ph (pay online)</div><div class="pms">FREE shipping · pay first, send receipt</div></span><span class="rad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 6"/></svg></span></button>'
+      +'<button class="pm'+(PAY==='cod'?' on':'')+'" onclick="setPay(\'cod\')"><span class="pic cod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="pmid"><div class="pmt">Cash on Delivery</div><div class="pms">+'+money(COD_FEE)+' COD fee</div></span><span class="rad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 6"/></svg></span></button>'
+    +'</div>'
+    +'<div class="card"><div class="pmhead">Payment Details</div><div class="pd">'
+      +'<div class="pdr"><span>Merchandise Subtotal</span><span>'+money(merch())+'</span></div>'
+      +shipRow+discRow
+      +'<div class="pdtot"><span class="tl">Total Payment</span><b>'+money(total())+'</b></div>'
+    +'</div></div>';
+  $('bottomBar').style.display='';
+  $('barTotal').innerHTML=money(total());
+  $('barSaved').innerHTML=discount()>0?('You save '+money(discount())):'';
+}
+
+function toggleGames(){var l=$('gList');l.classList.toggle('open');$('gTgl').textContent=l.classList.contains('open')?'Hide':'Show';}
+function setPay(k){PAY=k;render();}
+function goBack(){location.href='cart.html';}
+
+/* ----- voucher ----- */
+function openVoucher(){ $('vOv').classList.add('on'); $('vCode').value=VOUCH?VOUCH.code:''; $('vMsg').textContent=''; $('vMsg').className='vmsg';
+  var codes=Object.keys(VOUCHERS); $('vHint').innerHTML=codes.length?('Available: '+codes.map(function(c){return '<b style="color:#ff7ad9">'+c+'</b> ('+VOUCHERS[c].label+')';}).join(', ')):''; document.body.style.overflow='hidden'; }
+function closeVoucher(){ $('vOv').classList.remove('on'); document.body.style.overflow=''; }
+function applyVoucher(){
+  var code=($('vCode').value||'').trim().toUpperCase(); var m=$('vMsg');
+  if(!code){ if(VOUCH){VOUCH=null;} m.textContent='Voucher removed.'; m.className='vmsg'; render(); setTimeout(closeVoucher,500); return; }
+  var v=VOUCHERS[code];
+  if(!v){ m.textContent='Invalid or expired code.'; m.className='vmsg bad'; VOUCH=null; render(); return; }
+  VOUCH={code:code,label:v.label,pct:v.pct,off:v.off};
+  m.textContent='Applied: '+v.label+' (−'+money(discount())+')'; m.className='vmsg ok';
+  render(); setTimeout(closeVoucher,650);
+}
+
+/* ----- address ----- */
+function openAddr(){
+  $('fName').value=ADDR.name||''; $('fPhone').value=ADDR.phone||''; $('fStreet').value=ADDR.street||'';
+  $('fZip').value=ADDR.zip||''; $('fFb').value=ADDR.fb||''; $('fEmail').value=ADDR.email||'';
+  renderAreaVal(); $('addrErr').className='ferr';
+  $('addrOv').classList.add('on'); document.body.style.overflow='hidden';
+}
+function closeAddr(){ $('addrOv').classList.remove('on'); document.body.style.overflow=''; }
+function renderAreaVal(){
+  var el=$('fArea');
+  if(ADDR.g&&ADDR.c&&ADDR.b){ var parts=[ADDR.b,ADDR.cn]; if(!ADDR.skipProv&&ADDR.pn)parts.push(ADDR.pn); parts.push(ADDR.gn); el.textContent=parts.join(', '); }
+  else el.innerHTML='<span class="phd">Tap to select your area</span>';
+}
+function saveAddr(){
+  var er=$('addrErr');
+  var name=$('fName').value.trim(),ph=$('fPhone').value.trim(),st=$('fStreet').value.trim(),fb=$('fFb').value.trim(),em=$('fEmail').value.trim();
+  if(name.length<2)return er.textContent='Please enter your full name.',er.className='ferr on';
+  if(ph.length<7)return er.textContent='Please enter your phone number.',er.className='ferr on';
+  if(!(ADDR.g&&ADDR.c&&ADDR.b))return er.textContent='Please select your area (region → barangay).',er.className='ferr on';
+  if(st.length<3)return er.textContent='Please type your street / house no.',er.className='ferr on';
+  if(fb.length<2)return er.textContent='Please enter your Facebook name.',er.className='ferr on';
+  if(em&&em.indexOf('@')<1)return er.textContent='Enter a valid email or leave it blank.',er.className='ferr on';
+  ADDR.name=name;ADDR.phone=ph;ADDR.street=st;ADDR.fb=fb;ADDR.email=em;ADDR.zip=$('fZip').value.trim();
+  try{localStorage.setItem('doofen_addr_v1',JSON.stringify(ADDR));}catch(e){}
+  closeAddr(); render();
+}
+
+/* ----- area picker (PH drill-down) ----- */
+var PHADDR=null,PHLOADING=false,apLevel=0,APSEL={g:'',gn:'',p:'',pn:'',c:'',cn:'',b:'',zip:'',skipProv:false};
+var AP_TITLES=['Select Area','Select Province','Select City / Municipality','Select Barangay'];
+function loadPH(){ if(PHADDR||PHLOADING)return; PHLOADING=true;
+  fetch('data/ph-address.min.json').then(function(r){return r.json();}).then(function(j){PHADDR=j;PHLOADING=false;if($('areaOv').classList.contains('on'))renderAP();}).catch(function(){PHLOADING=false;}); }
+function openArea(){ loadPH(); apLevel=0; APSEL={g:'',gn:'',p:'',pn:'',c:'',cn:'',b:'',zip:'',skipProv:false}; renderAP(); $('areaOv').classList.add('on'); }
+function closeArea(){ $('areaOv').classList.remove('on'); }
+function apUp(){ if(apLevel===2&&APSEL.skipProv){apLevel=0;} else if(apLevel>0){apLevel--;} renderAP(); }
+function renderAP(){
+  $('apTitle').textContent=AP_TITLES[apLevel];
+  $('apBack').style.visibility=apLevel>0?'visible':'hidden';
+  var crumb=[]; if(apLevel>0)crumb.push(APSEL.gn); if(apLevel>1&&!APSEL.skipProv)crumb.push(APSEL.pn); if(apLevel>2)crumb.push(APSEL.cn);
+  $('apCrumb').textContent=crumb.join('  ›  '); $('apSearch').value='';
+  var rows=$('apRows'); rows.innerHTML='';
+  if(!PHADDR){rows.innerHTML='<div class="aprow" style="color:#b79bd1">Loading…</div>';return;}
+  var items=[];
+  if(apLevel===0)items=PHADDR.r; else if(apLevel===1)items=PHADDR.p[APSEL.g]||[]; else if(apLevel===2)items=PHADDR.c[APSEL.p]||[];
+  else items=(PHADDR.b[APSEL.c]||[]).map(function(n){return [n,n];});
+  items.forEach(function(it){var b=document.createElement('button');b.type='button';b.className='aprow';b.textContent=it[1];b.onclick=function(){apPick(it[0],it[1],it[2]);};rows.appendChild(b);});
+}
+function apFilter(){var q=$('apSearch').value.toLowerCase();var ch=$('apRows').children;for(var i=0;i<ch.length;i++){ch[i].style.display=ch[i].textContent.toLowerCase().indexOf(q)>=0?'':'none';}}
+function apPick(code,name,zip){
+  if(apLevel===0){ APSEL.g=code;APSEL.gn=name; var provs=(PHADDR&&PHADDR.p[code])||[];
+    if(provs.length===1){APSEL.p=provs[0][0];APSEL.pn=provs[0][1];APSEL.skipProv=true;apLevel=2;}else{APSEL.skipProv=false;apLevel=1;} renderAP(); }
+  else if(apLevel===1){APSEL.p=code;APSEL.pn=name;apLevel=2;renderAP();}
+  else if(apLevel===2){APSEL.c=code;APSEL.cn=name;APSEL.zip=zip||'';apLevel=3;renderAP();}
+  else { APSEL.b=name; ADDR.g=APSEL.g;ADDR.gn=APSEL.gn;ADDR.p=APSEL.p;ADDR.pn=APSEL.pn;ADDR.c=APSEL.c;ADDR.cn=APSEL.cn;ADDR.b=APSEL.b;ADDR.skipProv=APSEL.skipProv; if(APSEL.zip)$('fZip').value=APSEL.zip; ADDR.zip=$('fZip').value.trim(); renderAreaVal(); closeArea(); }
+}
+
+/* ----- place order ----- */
+function placeOrder(){
+  if(!addrDone()){ openAddr(); var er=$('addrErr'); er.textContent='Please complete your delivery address first.'; er.className='ferr on'; return; }
+  var btn=$('placeBtn'); btn.disabled=true;
+  var payTxt = PAY==='qr'?'QR Ph (pay online — receipt to follow)':'Cash on Delivery (COD)';
+  var picks=PICK;
+  var lines=['DOOFEN — BUILD YOUR DRIVE ORDER','--------------------------------',
+    'Drive: '+CAP.label+' External HDD','Merchandise: '+money(merch()),
+    'Payment: '+payTxt]
+    .concat(PAY==='qr'?['Shipping: FREE']:['Shipping: FREE','COD fee: '+money(COD_FEE)])
+    .concat(VOUCH?['Voucher: '+VOUCH.label+' (−'+money(discount())+')']:[])
+    .concat(['TOTAL: '+money(total()),'Space: '+Math.round(usedGB())+' GB / '+usableGB()+' GB','',
+    'CUSTOMER','Name: '+ADDR.name,'Contact: (+63) '+ADDR.phone,'Facebook: '+ADDR.fb])
+    .concat(ADDR.email?['Email: '+ADDR.email]:[])
+    .concat(['ADDRESS','  Street: '+ADDR.street,'  Barangay: '+ADDR.b,'  City/Municipality: '+ADDR.cn])
+    .concat(ADDR.skipProv?[]:['  Province: '+ADDR.pn]).concat(['  Area: '+ADDR.gn])
+    .concat(ADDR.zip?['  ZIP: '+ADDR.zip]:[])
+    .concat(['',picks.length+' GAMES:']).concat(picks.map(function(g){return '  - '+g.title+' ('+g.gb+' GB)';}));
+  var txt=lines.join('\n'); window._co=txt;
+  var order={drive:CAP.label+' External HDD',drive_gb:CAP.gb,price:CAP.price,merchandise:merch(),
+    payment:payTxt,shipping:0,cod_fee:codFee(),voucher:(VOUCH?VOUCH.code:''),voucher_label:(VOUCH?VOUCH.label:''),discount:discount(),total:total(),
+    gb_used:usedGB(),usable_gb:usableGB(),name:ADDR.name,phone:'(+63) '+ADDR.phone,facebook:ADDR.fb,email:ADDR.email,
+    address:{area:ADDR.gn,province:(ADDR.skipProv?'':ADDR.pn),city:ADDR.cn,barangay:ADDR.b,zip:ADDR.zip,street:ADDR.street},
+    games:picks.map(function(g){return {title:g.title,gb:g.gb};})};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).catch(function(){});}
+  showOk(null); // loading
+  var done=false;
+  function reveal(code){ if(done)return; done=true; showOk(code||''); }
+  try{ fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:'mode=hdd_submit&order='+encodeURIComponent(JSON.stringify(order))})
+    .then(function(r){return r.json();}).then(function(r){reveal(r&&r.ok?r.code:'');}).catch(function(){reveal('');}); }catch(e){reveal('');}
+  setTimeout(function(){reveal('');},9000);
+}
+function showOk(code){
+  var b=$('okBody'), fb='https://www.facebook.com/share/14yycw4Sgj9/';
+  if(code===null){ b.innerHTML='<div class="okwrap"><div class="spin"></div><h3>Placing your order…</h3></div>'; }
+  else {
+    var pay = PAY==='qr'
+      ? '<p>Pay exactly <b style="color:#ffe07a">'+money(total())+'</b> via QR Ph, then send your receipt with the order to our Facebook page.</p>'
+      : '<p>Your <b style="color:#ffe07a">'+money(total())+'</b> COD order is ready. Send it to our Facebook page to confirm.</p>';
+    var codeHTML = code ? '<div class="ocode"><div class="ol">YOUR ORDER CODE</div><div class="ov2">'+esc(code)+'</div><button onclick="copyCode(\''+esc(code)+'\',this)">Copy code</button></div>' : '';
+    b.innerHTML='<div class="okwrap"><div class="okc">✓</div><h3>Order Ready!</h3>'+pay+codeHTML
+      +'<p style="font-size:13px">Your order is already copied. Open our Facebook page and <b>paste it in a message</b> to place it.</p>'
+      +'<a class="fbbtn" target="_blank" rel="noopener" href="'+fb+'">OPEN OUR FACEBOOK PAGE</a>'
+      +'<button class="ocode" style="width:100%;border-style:solid;cursor:pointer;background:#ffffff08;color:#f3ecf9;border-color:#ffffff1f;padding:13px;margin-top:8px;font-weight:600" onclick="copyAgain(this)">COPY ORDER AGAIN</button></div>';
+    if(code){try{localStorage.setItem('doofen_ocode',code);}catch(e){}}
+  }
+  $('okOv').classList.add('on'); document.body.style.overflow='hidden';
+}
+function copyCode(code,btn){var o=btn.textContent;function d(){btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(d,d);}else{d();}}
+function copyAgain(btn){var t=window._co||'';var o=btn.textContent;function d(){btn.textContent='COPIED! ✓';setTimeout(function(){btn.textContent=o;},1600);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d,d);}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);d();}}
+
+/* close overlays on backdrop tap */
+['addrOv','areaOv','vOv'].forEach(function(id){var o=$(id);o.addEventListener('click',function(e){if(e.target===o){o.classList.remove('on');if(id!=='areaOv')document.body.style.overflow='';}});});
+
+render();
+</script>
+</body>
+</html>
