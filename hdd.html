@@ -151,6 +151,9 @@ section{padding:18px 0}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1a0a2e;border-top:1.5px solid var(--line);box-shadow:0 -10px 30px #0007;
   transform:translateY(120%);transition:transform .4s var(--ease)}
 .dock.show{transform:none}
+.dockbar{position:absolute;top:0;left:0;right:0;height:4px;background:#1f0f33;overflow:hidden}
+.dockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .4s var(--ease),background .3s}
+.dockbar.full i{background:linear-gradient(90deg,#ff9a4d,#ff4d6d)}
 .dock .inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:66px}
 .dock .meta{display:flex;align-items:center;gap:10px;background:#12041e;border:1.5px solid var(--line);color:#fff;cursor:pointer;font:inherit;text-align:left;padding:8px 14px;border-radius:12px;transition:border-color .2s,transform .2s}
 .dock .meta:hover{border-color:var(--pink2)}
@@ -181,20 +184,20 @@ footer .fl a:hover{color:var(--pink2)}
 
 <div class="hero wrap reveal">
   <h1>BUILD YOUR DRIVE</h1>
-  <p>Pumili ng drive, i-add ang mga gusto mong laruin &mdash; kami na ang maglo-load. Saksak lang sa PC o console, laro ka na agad.</p>
+  <p>Pick a drive, add the games you want &mdash; we'll load them for you. Just plug into your PC or console and play.</p>
   <div class="shipbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7zM7 19a2 2 0 100-4 2 2 0 000 4zM18 19a2 2 0 100-4 2 2 0 000 4z"/></svg>FREE nationwide shipping via J&amp;T</div>
 </div>
 
 <div class="wrap">
   <section id="driveSec" class="reveal" style="animation-delay:.05s">
-    <div class="shead"><span class="num">1</span><h2>PUMILI NG DRIVE</h2><span class="hint" id="driveHint">Mas malaki, mas maraming kasya</span></div>
+    <div class="shead"><span class="num">1</span><h2>CHOOSE YOUR DRIVE</h2><span class="hint" id="driveHint">Bigger drive, more games fit</span></div>
     <div class="caps" id="caps"></div>
   </section>
 
   <section id="gamesSec" class="reveal" style="animation-delay:.12s">
-    <div class="shead"><span class="num">2</span><h2>PUMILI NG GAMES</h2><span class="hint">Browse muna, kahit wala pang drive</span></div>
+    <div class="shead"><span class="num">2</span><h2>PICK YOUR GAMES</h2><span class="hint">Browse first, even without a drive</span></div>
     <div class="tools">
-      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Hanapin ang laro mo..." oninput="renderGames()"></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Search for a game..." oninput="renderGames()"></div>
       <button class="btn gold sm" onclick="fillDrive()">&#10022; Fill my drive</button>
     </div>
     <div class="filters" id="filters"></div>
@@ -210,18 +213,19 @@ footer .fl a:hover{color:var(--pink2)}
 <div class="shbg" id="shbg" onclick="closeSheet()"></div>
 <div class="sheet" id="sheet">
   <div class="inner">
-    <div class="srow"><span class="ic">💽</span><b id="shName">Pumili ng drive</b><span class="chg" onclick="scrollToDrive()">Palitan</span></div>
+    <div class="srow"><span class="ic">💽</span><b id="shName">Choose a drive</b><span class="chg" onclick="scrollToDrive()">Change</span></div>
     <div class="usegb" id="shUse">0 GB</div>
     <div class="bar" id="shBar"><i></i></div>
-    <div class="rem"><span id="shRem">Pumili ng drive para makita kung kasya</span><span id="shResv"></span></div>
-    <div class="shd"><span>Napiling laro <span id="shCnt">0</span></span></div>
+    <div class="rem"><span id="shRem">Pick a drive to see what fits</span><span id="shResv"></span></div>
+    <div class="shd"><span>Selected games <span id="shCnt">0</span></span></div>
     <div class="slist" id="shList"></div>
-    <div class="shipline">Shipping: <b>FREE via J&amp;T</b> &middot; games included sa presyo</div>
-    <div class="note"><b>Malapit na:</b> bubuksan natin dito ang online checkout (QR Ph o COD). Sa ngayon, i-copy mo lang muna ang order mo at i-message sa aming page &mdash; aayusin ka namin agad.</div>
+    <div class="shipline">Shipping: <b>FREE via J&amp;T</b> &middot; games included in the price</div>
+    <div class="note"><b>Coming soon:</b> online checkout (QR Ph or COD) will open here. For now, copy your order below and send it to our Facebook page &mdash; we'll sort you out right away.</div>
     <button class="cpy" onclick="copySummary(this)">COPY ORDER DETAILS</button>
   </div>
 </div>
 <div class="dock" id="dock">
+  <div class="dockbar" id="dockBar"><i></i></div>
   <div class="inner">
     <button class="meta" id="dMeta" onclick="toggleSheet()">
       <span class="chev" id="dChev">&#9650;</span>
@@ -336,7 +340,7 @@ function matchFilt(g){if(FILT==="All")return true;if(FILT==="PC")return g.plat==
 function renderGames(){
   var q=($('q').value||'').toLowerCase().trim();
   var list=GAMES.filter(function(g){return matchFilt(g)&&(!q||g.title.toLowerCase().indexOf(q)>=0);});
-  if(!list.length){$('gamesGrid').innerHTML='<div class="empty">Walang nahanap na laro.</div>';return;}
+  if(!list.length){$('gamesGrid').innerHTML='<div class="empty">No games found.</div>';return;}
   $('gamesGrid').innerHTML=list.map(function(g){
     var inc=!!PICK[g.id];
     var pl=g.plat==="Both"?"PC · PS4/PS5":(g.plat==="PS"?"PS4/PS5":"PC");
@@ -353,7 +357,7 @@ function renderGames(){
 function toggle(id){
   var g=GAMES.filter(function(x){return x.id===id;})[0];
   if(!PICK[id]){
-    if(CAP && usedGB()+g.gb>usableGB()){flashWarn('Puno na ang '+CAP.label+' mo — mag-alis ka muna o kumuha ng mas malaking drive.');return;}
+    if(CAP && usedGB()+g.gb>usableGB()){flashWarn('Your '+CAP.label+' is full — remove a game or pick a bigger drive.');return;}
     PICK[id]=true;
     var card=$('card_'+id); if(card){card.classList.add('in');card.classList.remove('pulse');void card.offsetWidth;card.classList.add('pulse');}
     bumpDock();
@@ -361,12 +365,12 @@ function toggle(id){
   renderGames(); updateCart();
 }
 function fillDrive(){
-  if(!CAP){flashWarn('Pumili muna ng drive sa taas para malaman kung ilang games ang kasya.');scrollToDrive();return;}
+  if(!CAP){flashWarn('Pick a drive above first to see how many games fit.');scrollToDrive();return;}
   var list=GAMES.filter(matchFilt).filter(function(g){return !PICK[g.id];}).sort(function(a,b){return a.gb-b.gb;});
   var added=0;
   for(var i=0;i<list.length;i++){ if(usedGB()+list[i].gb<=usableGB()){PICK[list[i].id]=true;added++;} }
   renderGames(); updateCart(); bumpDock();
-  if(!added)flashWarn('Wala nang kasya — puno na ang drive o malalaki ang natitirang laro.');
+  if(!added)flashWarn('Nothing else fits — the drive is full or the remaining games are too large.');
 }
 var warnT;
 function flashWarn(m){var d=$('dUse');if(!d)return;$('dock').classList.add('show');d.textContent=m;d.style.color='#ffcf80';clearTimeout(warnT);warnT=setTimeout(function(){d.style.color='';updateCart();},3200);}
@@ -376,40 +380,43 @@ function bumpDock(){var d=$('dock');d.classList.add('show');d.classList.remove('
 function updateCart(){
   var picks=pickedGames(), u=usedGB();
   if(CAP || picks.length) $('dock').classList.add('show');
+  var cap=usableGB(), rem=cap-u, pct=cap?Math.min(100,Math.round(u/cap*100)):0;
   $('dGames').textContent=picks.length+' game'+(picks.length===1?'':'s');
-  $('dUse').textContent = CAP ? (u+' GB / '+usableGB()+' GB') : (u+' GB');
+  $('dUse').textContent = CAP ? (overCap() ? ('Over by '+(u-cap)+' GB') : (u+' GB used · '+rem+' GB left')) : (u+' GB added');
   $('dUse').style.color = overCap()?'#ff8fa8':'';
   $('dSub').innerHTML = CAP ? money(CAP.price) : '&#8369;0';
   $('dBtn').disabled = !picks.length;
-  $('dBtn').innerHTML = CAP ? 'Review order &rarr;' : 'Pumili ng drive';
+  $('dBtn').innerHTML = CAP ? 'Review order &rarr;' : 'Choose a drive';
+  $('dockBar').querySelector('i').style.width = (CAP?pct:0)+'%';
+  $('dockBar').classList.toggle('full', CAP && pct>=100);
   if(CAP){
-    var cap=usableGB(), rem=cap-u, pct=cap?Math.min(100,Math.round(u/cap*100)):0;
     $('shName').textContent=CAP.label+' External HDD';
     $('shUse').innerHTML=u+' GB <small>/ '+cap+' GB</small>';
     $('shUse').style.color=overCap()?'#ff8fa8':'';
     $('shBar').querySelector('i').style.width=pct+'%';
     $('shBar').classList.toggle('full',pct>=100);
-    $('shRem').innerHTML = overCap()? '<span class="over">Lumagpas ng '+(u-cap)+' GB</span>' : (rem+' GB remaining');
+    $('shRem').innerHTML = overCap()? '<span class="over">Over by '+(u-cap)+' GB</span>' : (rem+' GB remaining');
     $('shResv').textContent=RESERVE_PCT+'% reserved';
   } else {
-    $('shName').textContent='Wala pang drive';
-    $('shUse').innerHTML=u+' GB <small>napili</small>';
+    $('shName').textContent='No drive yet';
+    $('shUse').innerHTML=u+' GB <small>selected</small>';
     $('shBar').querySelector('i').style.width='0%';
-    $('shRem').textContent='Pumili ng drive para makita kung kasya';
+    $('shBar').classList.remove('full');
+    $('shRem').textContent='Pick a drive to see what fits';
     $('shResv').textContent='';
   }
   $('shCnt').textContent=picks.length;
   $('shList').innerHTML = picks.length
     ? picks.map(function(g){return '<div class="si">'+esc(g.title)+' <span class="sg">'+g.gb+' GB</span><span class="x" onclick="toggle(\''+g.id+'\')">&times;</span></div>';}).join('')
-    : '<p style="color:#b79bd1;font-size:15px;margin:4px 0">Wala ka pang napiling laro.</p>';
+    : '<p style="color:#b79bd1;font-size:15px;margin:4px 0">No games selected yet.</p>';
   buildSummary();
 }
 function buildSummary(){
   var picks=pickedGames();
   var lines=['DOOFEN — BUILD YOUR DRIVE ORDER','--------------------------------',
-    'Drive: '+(CAP?CAP.label+' External HDD':'(wala pang drive)'),
-    'Presyo: '+(CAP?money(CAP.price)+' (FREE shipping via J&T)':'—'),
-    'Space: '+usedGB()+' GB'+(CAP?' / '+usableGB()+' GB used':' napili'),'',
+    'Drive: '+(CAP?CAP.label+' External HDD':'(no drive yet)'),
+    'Price: '+(CAP?money(CAP.price)+' (FREE shipping via J&T)':'—'),
+    'Space: '+usedGB()+' GB'+(CAP?' / '+usableGB()+' GB used':' selected'),'',
     picks.length+' GAMES:'].concat(picks.map(function(g){return '  - '+g.title+' ('+g.gb+' GB)';}));
   window._ord=lines.join('\n');
 }
@@ -417,7 +424,7 @@ function buildSummary(){
 function toggleSheet(){ if($('sheet').classList.contains('open'))closeSheet(); else openSheet(); }
 function openSheet(){$('sheet').classList.add('open');$('shbg').classList.add('on');$('dChev').classList.add('up');}
 function closeSheet(){$('sheet').classList.remove('open');$('shbg').classList.remove('on');$('dChev').classList.remove('up');}
-function dockAction(){ if(!CAP){scrollToDrive();flashWarn('Pumili muna ng drive sa taas.');return;} openSheet(); }
+function dockAction(){ if(!CAP){scrollToDrive();flashWarn('Pick a drive above first.');return;} openSheet(); }
 function copySummary(btn){
   var t=window._ord||'';
   function done(){var o=btn.innerHTML;btn.innerHTML='COPIED! ✓';setTimeout(function(){btn.innerHTML=o;},1700);}
