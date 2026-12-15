@@ -65,6 +65,17 @@ h3,h4,h5{ text-shadow:0 1px 0 #1b0631, 0 2px 4px #000a, 0 0 9px #ff46c82b; }
 .btn:hover,.cta a:hover,.fbbtn:hover{ transform:translateY(-2px); }
 .btn:active,.cta a:active,.fbbtn:active{ transform:translateY(1px) scale(.992); }
 
+/* ---- Nav: keep links on ONE line (no stacking) ------------- */
+nav .links a{ white-space:nowrap; }
+@media(max-width:900px){
+  nav .links{
+    flex-wrap:nowrap; gap:14px; font-size:11px; max-width:100%;
+    overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  nav .links::-webkit-scrollbar{ display:none; }
+  nav .links a{ flex:0 0 auto; }
+}
+
 /* ---- Accessibility ----------------------------------------- */
 @media (prefers-reduced-motion: reduce){
   h1{ animation:none; background-position:50% 0,0 0; }
