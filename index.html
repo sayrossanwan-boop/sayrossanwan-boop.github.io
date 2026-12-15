@@ -34,18 +34,32 @@ body{min-height:100vh;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-
 .tag{font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:3px;color:#c9aee6;margin:10px 0 30px;text-align:center}
 .tag b{color:var(--pink2)}
 
-/* image cards */
+/* image + caption cards */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%}
-.c{position:relative;display:block;overflow:hidden;border-radius:22px;line-height:0;
-  border:2px solid var(--bd);background:#120a1f;
+.c{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;
+  border:2px solid var(--bd);background:#140b22;text-decoration:none;color:inherit;
   box-shadow:0 20px 50px -24px #000,inset 0 1px 0 #ffffff12;
   transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
-.c img{width:100%;height:auto;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.c:after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
-  box-shadow:inset 0 0 0 1px #ffffff14, inset 0 -60px 60px -40px #0009}
+.c .pic{line-height:0;overflow:hidden}
+.c .pic img{width:100%;height:auto;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .c:hover{transform:translateY(-8px);border-color:var(--bd2);
   box-shadow:0 34px 66px -28px #000,0 10px 30px -10px var(--gl)}
-.c:hover img{transform:scale(1.035)}
+.c:hover .pic img{transform:scale(1.04)}
+
+.meta{padding:16px 18px 20px;text-align:center;line-height:1.35;
+  background:linear-gradient(180deg,#190e2b,#140b22)}
+.meta h3{font-family:Orbitron;font-weight:900;font-size:clamp(15px,3.5vw,18px);letter-spacing:.5px;color:#fff;
+  text-shadow:0 1px 0 #1b0631,0 2px 5px #000a,0 0 12px var(--gl)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:10px 0 9px}
+.chips span{font-family:Orbitron;font-weight:700;font-size:10px;letter-spacing:.5px;padding:4px 10px;
+  border-radius:999px;border:1px solid var(--bd2);color:#e7d8f5;background:#ffffff0a}
+.rate{font-family:Rajdhani;font-weight:600;font-size:14.5px;color:#eaddf7}
+.rate .star{color:#ffcf3a}
+.rate em{color:#9b84b8;font-style:normal;font-size:12.5px}
+.price{font-family:Orbitron;font-weight:900;font-size:clamp(18px,4.5vw,22px);letter-spacing:.5px;margin-top:8px;
+  color:#fff;text-shadow:0 0 16px var(--gl)}
+.price small{font-family:Rajdhani;font-weight:600;font-size:12px;letter-spacing:1px;color:#b79bd1;display:block;margin-bottom:1px}
+
 .c.tools{--bd:#2a6bd055;--bd2:#4fd8ff;--gl:#4fd8ff66}
 .c.hdd{--bd:#b02e8a55;--bd2:#ff46c8;--gl:#ff46c877}
 
@@ -56,7 +70,7 @@ body{min-height:100vh;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-
   .cards{grid-template-columns:1fr;gap:16px}
   body{justify-content:flex-start;padding-top:46px}
 }
-@media(prefers-reduced-motion:reduce){#snow{display:none}.c,.c img{transition:none}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.c,.c .pic img{transition:none}}
 </style>
 </head>
 <body>
@@ -71,11 +85,26 @@ body{min-height:100vh;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-
   <div class="tag">CHOOSE YOUR <b>STORE</b></div>
 
   <div class="cards">
+    <!-- DOOFTOOLS -->
     <a class="c tools" href="/dooftools/" aria-label="DoofTools — Full Steam Games">
-      <img src="/img/card-dooftools.jpg" alt="DoofTools — add full Steam games in a few clicks" loading="eager">
+      <div class="pic"><img src="/img/card-dooftools.jpg" alt="DoofTools — add full Steam games in a few clicks" loading="eager"></div>
+      <div class="meta">
+        <h3>DOOFTOOLS &mdash; Steam Games</h3>
+        <div class="chips"><span>FULL GAMES</span><span>DOWNLOAD</span><span>&amp; PLAY</span></div>
+        <div class="rate"><span class="star">&#9733;</span> 4.9 <em>(128)</em></div>
+        <div class="price"><small>FROM</small>&#8369;99</div>
+      </div>
     </a>
+
+    <!-- EXTERNAL HARD DRIVE GAMES -->
     <a class="c hdd" href="/externalgames/" aria-label="External Hard Drive Games">
-      <img src="/img/card-externalgames.jpg" alt="Premium External Hard Drive — pre-loaded games, plug &amp; play" loading="eager">
+      <div class="pic"><img src="/img/card-externalgames.jpg" alt="Premium External Hard Drive — pre-loaded games, plug &amp; play" loading="eager"></div>
+      <div class="meta">
+        <h3>PC / Laptop Game Drive</h3>
+        <div class="chips"><span>500GB</span><span>1TB</span><span>2TB</span></div>
+        <div class="rate"><span class="star">&#9733;</span> 4.9 <em>(37)</em></div>
+        <div class="price"><small>FROM</small>&#8369;1,999</div>
+      </div>
     </a>
   </div>
 
