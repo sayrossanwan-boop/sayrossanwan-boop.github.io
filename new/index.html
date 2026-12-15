@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOOFEN Gaming</title>
+<link rel="icon" href="/img/logo.png">
+<meta name="description" content="DOOFEN Gaming — Dooftools for Steam, and pre-loaded External Hard Drive Games.">
+<style>
+@font-face{font-family:Orbitron;font-weight:700;src:url(/Orbitron-Bold.woff)}
+@font-face{font-family:Orbitron;font-weight:900;src:url(/Orbitron-Black.woff)}
+@font-face{font-family:Rajdhani;font-weight:500;src:url(/Rajdhani-Medium.woff)}
+@font-face{font-family:Rajdhani;font-weight:600;src:url(/Rajdhani-SemiBold.woff)}
+:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--ink:#0d0716;--card:#1b0f2ccc;--line:#6a3b88}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{min-height:100vh;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;
+  background:var(--ink);color:#f4eefc;overflow-x:clip;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 18px}
+.bg{position:fixed;inset:0;z-index:0;background:url(/img/bg.jpg) center/cover;opacity:.26;
+  -webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent)}
+.bg2{position:fixed;inset:0;z-index:0;
+  background:radial-gradient(55% 45% at 78% 22%,rgba(255,70,200,.22),transparent 70%),
+             radial-gradient(45% 40% at 14% 24%,rgba(79,216,255,.16),transparent 70%)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.wrap{position:relative;z-index:2;width:100%;max-width:960px;display:flex;flex-direction:column;align-items:center}
+
+/* header */
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.brand img{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 4px 14px #ff46c866)}
+.brand h1{font-family:Orbitron;font-weight:900;font-size:clamp(26px,6vw,46px);letter-spacing:3px;
+  background:linear-gradient(92deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #1b0631) drop-shadow(0 3px 6px #000c) drop-shadow(0 0 20px #ff46c855)}
+.tag{font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:3px;color:#c9aee6;margin:10px 0 30px;text-align:center}
+.tag b{color:var(--pink2)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%}
+.c{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;
+  background:var(--card);border:1.5px solid #ffffff14;backdrop-filter:blur(6px);
+  text-decoration:none;color:inherit;min-height:330px;
+  box-shadow:0 20px 50px -24px #000,inset 0 1px 0 #ffffff12;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.c:hover{transform:translateY(-8px);border-color:#ffffff2e;
+  box-shadow:0 34px 64px -28px #000,0 8px 26px -10px var(--gl),inset 0 1px 0 #ffffff1c}
+.c .top{height:150px;position:relative;overflow:hidden;display:grid;place-items:center}
+.c .top:before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.9}
+.c .top:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 120%,#0008,transparent)}
+.c .ico{position:relative;z-index:2;width:76px;height:76px;filter:drop-shadow(0 6px 10px #0009)}
+.c .body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+.c .kick{font-family:Orbitron;font-weight:700;font-size:10.5px;letter-spacing:2px;color:var(--ac);margin-bottom:7px}
+.c h2{font-family:Orbitron;font-weight:900;font-size:clamp(19px,4.4vw,24px);letter-spacing:1px;line-height:1.12;
+  text-shadow:0 1px 0 #1b0631,0 2px 5px #000a,0 0 12px var(--gl)}
+.c p{color:#d6c4ea;font-size:15.5px;margin:10px 0 18px;line-height:1.45;flex:1}
+.c .go{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;font-family:Orbitron;font-weight:700;
+  font-size:12px;letter-spacing:1px;padding:12px 20px;border-radius:999px;color:#fff;
+  background:var(--grad);box-shadow:0 10px 22px -10px var(--gl);text-shadow:0 1px 2px #0007;
+  transition:transform .15s,filter .2s}
+.c:hover .go{filter:brightness(1.08)}
+.c .go svg{width:15px;height:15px;transition:transform .2s}
+.c:hover .go svg{transform:translateX(3px)}
+
+/* per-card accents */
+.c.tools{--ac:var(--cyan);--gl:#4fd8ff55;--grad:linear-gradient(135deg,#1a6cff,#4fd8ff)}
+.c.hdd{--ac:var(--pink2);--gl:#ff46c866;--grad:linear-gradient(135deg,#ff2f9a,#ff7ad9)}
+
+.foot{position:relative;z-index:2;margin-top:30px;font-family:Orbitron;font-weight:700;font-size:10px;
+  letter-spacing:1.5px;color:#9b84b8;text-align:center}
+
+@media(max-width:620px){
+  .cards{grid-template-columns:1fr;gap:16px}
+  .c{min-height:0}
+  .c .top{height:120px}.c .ico{width:62px;height:62px}
+  body{justify-content:flex-start;padding-top:48px}
+}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.c,.c .go svg{transition:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="bg2"></div>
+<canvas id="snow"></canvas>
+
+<div class="wrap">
+  <div class="brand">
+    <img src="/img/logo.png" alt="DOOFEN">
+    <h1>DOOFEN GAMING</h1>
+  </div>
+  <div class="tag">PUMILI KUNG SAAN KA PUPUNTA &middot; <b>CHOOSE YOUR STORE</b></div>
+
+  <div class="cards">
+    <!-- DOOFTOOLS -->
+    <a class="c tools" href="/">
+      <div class="top">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 20a4 4 0 1 1 3.4-6.1l6.2-2.6"/><circle cx="18" cy="8" r="3.3"/>
+          <path d="M3.5 12.5 9 11M14.8 14.2 9.6 16.4"/><circle cx="6" cy="16" r="1.1" fill="#fff" stroke="none"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="kick">STEAM GAMES</div>
+        <h2>DOOFTOOLS</h2>
+        <p>Idagdag ang mga laro sa Steam library mo sa isang click. Auto-fix, Linux beta &amp; more.</p>
+        <span class="go">ENTER <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+
+    <!-- EXTERNAL HARD DRIVE GAMES -->
+    <a class="c hdd" href="/hdd.html">
+      <div class="top">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="6.5" width="19" height="11" rx="2.4"/><path d="M2.5 13.5h19"/>
+          <circle cx="18" cy="15.5" r="1.1" fill="#fff" stroke="none"/><path d="M6 15.5h6"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="kick">PLUG &amp; PLAY</div>
+        <h2>EXTERNAL HARD DRIVE GAMES</h2>
+        <p>Mga drive na puno na ng laro &mdash; isaksak lang sa PC o console at laro agad.</p>
+        <span class="go">ENTER <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+  </div>
+
+  <div class="foot">&copy; DOOFEN GAMING STORE</div>
+</div>
+
+<script>
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,D,F=[];
+  function rs(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
+  rs();addEventListener('resize',rs);
+  var N=innerWidth<560?34:58;
+  for(var i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.9,s:Math.random()*.26+.10,d:Math.random()*6.28,sw:Math.random()*1.4+.6,o:Math.random()*.4+.5});
+  var lt=performance.now();
+  function frame(now){var dt=Math.min(now-lt,50)/16.7;lt=now;x.clearRect(0,0,W,H);x.fillStyle='#fff';
+    for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s*dt;f.d+=.018*dt;f.x+=Math.sin(f.d)*f.sw*.5*dt;
+      if(f.y>H+4){f.y=-4;f.x=Math.random()*W}x.globalAlpha=f.o;x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill()}
+    x.globalAlpha=1;requestAnimationFrame(frame)}
+  requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange',function(){lt=performance.now()});
+})();
+</script>
+</body>
+</html>
