@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DOOFEN Gaming</title>
 <link rel="icon" href="/img/logo.png">
-<meta name="description" content="DOOFEN Gaming — Dooftools for Steam, and pre-loaded External Hard Drive Games.">
+<meta name="description" content="DOOFEN Gaming — DoofTools for Steam, and pre-loaded External Hard Drive Games.">
 <style>
 @font-face{font-family:Orbitron;font-weight:700;src:url(/Orbitron-Bold.woff)}
 @font-face{font-family:Orbitron;font-weight:900;src:url(/Orbitron-Black.woff)}
 @font-face{font-family:Rajdhani;font-weight:500;src:url(/Rajdhani-Medium.woff)}
 @font-face{font-family:Rajdhani;font-weight:600;src:url(/Rajdhani-SemiBold.woff)}
-:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--ink:#0d0716;--card:#1b0f2ccc;--line:#6a3b88}
+:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--ink:#0d0716}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;scroll-behavior:smooth}
 body{min-height:100vh;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;
   background:var(--ink);color:#f4eefc;overflow-x:clip;position:relative;
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 18px}
-.bg{position:fixed;inset:0;z-index:0;background:url(/img/bg.jpg) center/cover;opacity:.26;
+.bg{position:fixed;inset:0;z-index:0;background:url(/img/bg.jpg) center/cover;opacity:.24;
   -webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent)}
 .bg2{position:fixed;inset:0;z-index:0;
   background:radial-gradient(55% 45% at 78% 22%,rgba(255,70,200,.22),transparent 70%),
              radial-gradient(45% 40% at 14% 24%,rgba(79,216,255,.16),transparent 70%)}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.wrap{position:relative;z-index:2;width:100%;max-width:960px;display:flex;flex-direction:column;align-items:center}
+.wrap{position:relative;z-index:2;width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center}
 
 /* header */
 .brand{display:flex;align-items:center;gap:14px;margin-bottom:6px}
@@ -34,46 +34,29 @@ body{min-height:100vh;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-
 .tag{font-family:Orbitron;font-weight:700;font-size:12px;letter-spacing:3px;color:#c9aee6;margin:10px 0 30px;text-align:center}
 .tag b{color:var(--pink2)}
 
-/* cards */
+/* image cards */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%}
-.c{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;
-  background:var(--card);border:1.5px solid #ffffff14;backdrop-filter:blur(6px);
-  text-decoration:none;color:inherit;min-height:330px;
+.c{position:relative;display:block;overflow:hidden;border-radius:22px;line-height:0;
+  border:2px solid var(--bd);background:#120a1f;
   box-shadow:0 20px 50px -24px #000,inset 0 1px 0 #ffffff12;
   transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
-.c:hover{transform:translateY(-8px);border-color:#ffffff2e;
-  box-shadow:0 34px 64px -28px #000,0 8px 26px -10px var(--gl),inset 0 1px 0 #ffffff1c}
-.c .top{height:150px;position:relative;overflow:hidden;display:grid;place-items:center}
-.c .top:before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.9}
-.c .top:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 120%,#0008,transparent)}
-.c .ico{position:relative;z-index:2;width:76px;height:76px;filter:drop-shadow(0 6px 10px #0009)}
-.c .body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
-.c .kick{font-family:Orbitron;font-weight:700;font-size:10.5px;letter-spacing:2px;color:var(--ac);margin-bottom:7px}
-.c h2{font-family:Orbitron;font-weight:900;font-size:clamp(19px,4.4vw,24px);letter-spacing:1px;line-height:1.12;
-  text-shadow:0 1px 0 #1b0631,0 2px 5px #000a,0 0 12px var(--gl)}
-.c p{color:#d6c4ea;font-size:15.5px;margin:10px 0 18px;line-height:1.45;flex:1}
-.c .go{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;font-family:Orbitron;font-weight:700;
-  font-size:12px;letter-spacing:1px;padding:12px 20px;border-radius:999px;color:#fff;
-  background:var(--grad);box-shadow:0 10px 22px -10px var(--gl);text-shadow:0 1px 2px #0007;
-  transition:transform .15s,filter .2s}
-.c:hover .go{filter:brightness(1.08)}
-.c .go svg{width:15px;height:15px;transition:transform .2s}
-.c:hover .go svg{transform:translateX(3px)}
-
-/* per-card accents */
-.c.tools{--ac:var(--cyan);--gl:#4fd8ff55;--grad:linear-gradient(135deg,#1a6cff,#4fd8ff)}
-.c.hdd{--ac:var(--pink2);--gl:#ff46c866;--grad:linear-gradient(135deg,#ff2f9a,#ff7ad9)}
+.c img{width:100%;height:auto;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.c:after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px #ffffff14, inset 0 -60px 60px -40px #0009}
+.c:hover{transform:translateY(-8px);border-color:var(--bd2);
+  box-shadow:0 34px 66px -28px #000,0 10px 30px -10px var(--gl)}
+.c:hover img{transform:scale(1.035)}
+.c.tools{--bd:#2a6bd055;--bd2:#4fd8ff;--gl:#4fd8ff66}
+.c.hdd{--bd:#b02e8a55;--bd2:#ff46c8;--gl:#ff46c877}
 
 .foot{position:relative;z-index:2;margin-top:30px;font-family:Orbitron;font-weight:700;font-size:10px;
   letter-spacing:1.5px;color:#9b84b8;text-align:center}
 
 @media(max-width:620px){
   .cards{grid-template-columns:1fr;gap:16px}
-  .c{min-height:0}
-  .c .top{height:120px}.c .ico{width:62px;height:62px}
-  body{justify-content:flex-start;padding-top:48px}
+  body{justify-content:flex-start;padding-top:46px}
 }
-@media(prefers-reduced-motion:reduce){#snow{display:none}.c,.c .go svg{transition:none}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.c,.c img{transition:none}}
 </style>
 </head>
 <body>
@@ -88,36 +71,11 @@ body{min-height:100vh;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-
   <div class="tag">CHOOSE YOUR <b>STORE</b></div>
 
   <div class="cards">
-    <!-- DOOFTOOLS -->
-    <a class="c tools" href="/">
-      <div class="top">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 20a4 4 0 1 1 3.4-6.1l6.2-2.6"/><circle cx="18" cy="8" r="3.3"/>
-          <path d="M3.5 12.5 9 11M14.8 14.2 9.6 16.4"/><circle cx="6" cy="16" r="1.1" fill="#fff" stroke="none"/>
-        </svg>
-      </div>
-      <div class="body">
-        <div class="kick">STEAM GAMES</div>
-        <h2>DOOFTOOLS</h2>
-        <p>Add games to your Steam library in one click. Auto-fix, Linux beta &amp; more.</p>
-        <span class="go">ENTER <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
+    <a class="c tools" href="/dooftools/" aria-label="DoofTools — Full Steam Games">
+      <img src="/img/card-dooftools.jpg" alt="DoofTools — add full Steam games in a few clicks" loading="eager">
     </a>
-
-    <!-- EXTERNAL HARD DRIVE GAMES -->
-    <a class="c hdd" href="/hdd.html">
-      <div class="top">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2.5" y="6.5" width="19" height="11" rx="2.4"/><path d="M2.5 13.5h19"/>
-          <circle cx="18" cy="15.5" r="1.1" fill="#fff" stroke="none"/><path d="M6 15.5h6"/>
-        </svg>
-      </div>
-      <div class="body">
-        <div class="kick">PLUG &amp; PLAY</div>
-        <h2>EXTERNAL HARD DRIVE GAMES</h2>
-        <p>Game-loaded drives &mdash; just plug into your PC or console and play.</p>
-        <span class="go">ENTER <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
+    <a class="c hdd" href="/externalgames/" aria-label="External Hard Drive Games">
+      <img src="/img/card-externalgames.jpg" alt="Premium External Hard Drive — pre-loaded games, plug &amp; play" loading="eager">
     </a>
   </div>
 
