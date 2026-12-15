@@ -49,23 +49,32 @@ Gaming Store website / HDD-selling work. Keep it short — core only.
 - **Code is HELD until the owner approves** (buyer never sees it on submit):
   - `hdd_submit` creates the row **status WAITING** and returns `{ok,ref:code}`
     (ref = the order code; value is just a reference, not a secret).
-  - QR Ph flow is **2 steps**: first a **"Pay with QR Ph"** screen (smaller QR,
-    little white padding) — scan + pay exact + **OPEN FB & SEND RECEIPT** + an
-    **I'VE PAID · CONTINUE** button — and only after the buyer taps "I've paid"
-    does it move to **"Waiting for confirmation"** (saved order carries a `paid`
-    flag; VIEW MY ORDER resumes to the right step). COD skips the pay step and
-    goes straight to waiting. Receipt currently goes via the **FB page** (same as
-    the Dooftools buy flow's manual verify); a true in-app receipt upload
-    (attached to the order, viewable in the Controller) is a possible next step
-    (needs backend). The page **polls `mode=track&code=ref` every ~6s** and
-    reveals the order code only when status becomes **APPROVED**; shows a declined
-    screen on **REJECTED**.
+  - **QR Ph: the order is created ONLY when the buyer uploads the receipt**
+    (Dec 15). On Place Order the website does **not** call `hdd_submit`; it just
+    shows the **"Pay with QR Ph"** screen (small QR, scan + pay exact + **📷
+    UPLOAD RECEIPT**) and holds the order locally (`status:'PENDING'`, empty
+    `ref`, full `payload` saved, cart cleared). Tapping **SUBMIT RECEIPT** then
+    runs `hdd_submit` (creates the row — first time it reaches the Controller)
+    immediately followed by `hdd_receipt` (attaches the image), then moves to
+    **"Waiting for confirmation"**. So **QR orders never show in the Controller
+    until a receipt is in.** If the submit succeeds but the receipt POST fails,
+    the saved `ref` lets a retry attach to the same order (no duplicate).
+  - **COD** calls `hdd_submit` on Place Order (as before) and goes straight to
+    **"Waiting for confirmation"** — no receipt step. The page **polls
+    `mode=track&code=ref` every ~6s** and reveals the order code only when status
+    becomes **APPROVED**; shows a declined screen on **REJECTED**. (VIEW MY ORDER
+    banner resumes QR-pending buyers to the pay/upload screen.)
   - Order ref is saved on the device (`doofen_order_v1`); a **VIEW MY ORDER**
     banner/button on checkout.html + hdd.html lets the buyer return to it.
   - COD is gated the same as QR Ph (both wait for approve).
   - On submit the **cart is cleared**; the confirmed screen has a **DONE · BACK
     TO SHOP** button (`finishOrder()`) that clears the saved order + cart and
     returns to hdd.html, so the buyer ends at home after approval.
+  - Confirmed-screen heading is **payment-aware** (Dec 15): QR Ph → "Payment
+    Confirmed!", COD → "Order Confirmed!" (no payment yet on COD). The "COPY
+    ORDER AGAIN" button (confirmed screen) and the "OPEN OUR FACEBOOK PAGE"
+    button on the **waiting** screen were removed; FB button stays on the
+    confirmed and rejected screens.
   - Address form: **no email field** (removed Dec 15).
 - **Admin modes** (owner-only, `pw=ORDERS_ADMIN_KEY`): `admin_orders_list`,
   `admin_orders_set` (code,status), `admin_orders_del`. Public: `track` (by code).
