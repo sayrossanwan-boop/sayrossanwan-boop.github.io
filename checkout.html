@@ -435,6 +435,12 @@ function placeOrder(){
     address:{area:ADDR.gn,province:(ADDR.skipProv?'':ADDR.pn),city:ADDR.cn,barangay:ADDR.b,zip:ADDR.zip,street:ADDR.street},
     games:picks.map(function(g){return {title:g.title,gb:g.gb};})};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).catch(function(){});}
+  if(PAY==='qr'){
+    // QR Ph: DON'T create the order yet — it enters the Controller only after the receipt is uploaded.
+    saveOrder({ref:'',status:'PENDING',pay:'qr',paid:false,total:total(),ts:Date.now(),payload:order});
+    try{localStorage.removeItem('doofen_cart_v1');}catch(e){}
+    showStatus('pay'); return;
+  }
   showStatus('placing');
   var done=false;
   function fail(){ if(done)return; done=true; showStatus('error'); }
@@ -442,7 +448,7 @@ function placeOrder(){
     body:'mode=hdd_submit&order='+encodeURIComponent(JSON.stringify(order))})
     .then(function(r){return r.json();}).then(function(r){
       if(done)return;
-      if(r&&r.ok&&r.ref){ done=true; saveOrder({ref:r.ref,status:'WAITING',pay:PAY,paid:(PAY!=='qr'),total:total(),ts:Date.now()}); try{localStorage.removeItem('doofen_cart_v1');}catch(e){} showStatus(PAY==='qr'?'pay':'waiting'); startPoll(r.ref); }
+      if(r&&r.ok&&r.ref){ done=true; saveOrder({ref:r.ref,status:'WAITING',pay:PAY,paid:true,total:total(),ts:Date.now()}); try{localStorage.removeItem('doofen_cart_v1');}catch(e){} showStatus('waiting'); startPoll(r.ref); }
       else if(r&&r.ok&&r.code){ done=true; saveOrder({ref:'',status:'APPROVED',code:r.code,pay:PAY,total:total(),ts:Date.now()}); try{localStorage.removeItem('doofen_cart_v1');}catch(e){} showStatus('approved',r.code); }
       else { fail(); }
     }).catch(fail); }catch(e){ fail(); }
@@ -474,14 +480,26 @@ function readRcpt(file){
 }
 window.uploadReceipt=function(btn){
   if(!RCPT_IMG)return; var o=getOrder(); var e=$('rcptErr');
-  if(!o||!o.ref){ if(e)e.textContent='Order not found. Please place the order again.'; return; }
+  if(!o){ if(e)e.textContent='Order not found. Please place the order again.'; return; }
   btn.disabled=true; btn.textContent='UPLOADING…'; if(e)e.textContent='';
-  var body='mode=hdd_receipt&ref='+encodeURIComponent(o.ref)+'&mime=image%2Fjpeg&data='+encodeURIComponent(RCPT_IMG.split(',')[1]);
-  fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+  function reset(msg){ btn.disabled=false; btn.textContent='SUBMIT RECEIPT'; if(e)e.textContent=msg; }
+  function sendReceipt(ref){
+    var body='mode=hdd_receipt&ref='+encodeURIComponent(ref)+'&mime=image%2Fjpeg&data='+encodeURIComponent(RCPT_IMG.split(',')[1]);
+    fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+      .then(function(r){return r.json();}).then(function(r){
+        if(r&&r.ok){ RCPT_IMG=null; patchOrder({paid:true,status:'WAITING'}); showStatus('waiting'); startPoll(ref); }
+        else { reset('Upload failed. Please try again.'); }
+      }).catch(function(){ reset('No connection. Please try again.'); });
+  }
+  if(o.ref){ sendReceipt(o.ref); return; }
+  // QR Ph: create the order now (first time it enters the Controller), then attach the receipt
+  var payload=o.payload; if(!payload){ reset('Order details missing. Please place the order again.'); return; }
+  fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:'mode=hdd_submit&order='+encodeURIComponent(JSON.stringify(payload))})
     .then(function(r){return r.json();}).then(function(r){
-      if(r&&r.ok){ RCPT_IMG=null; patchOrder({paid:true}); showStatus('waiting'); }
-      else { btn.disabled=false; btn.textContent='SUBMIT RECEIPT'; if(e)e.textContent='Upload failed. Please try again.'; }
-    }).catch(function(){ btn.disabled=false; btn.textContent='SUBMIT RECEIPT'; if(e)e.textContent='No connection. Please try again.'; });
+      if(r&&r.ok&&r.ref){ patchOrder({ref:r.ref,status:'WAITING'}); sendReceipt(r.ref); }
+      else { reset('Upload failed. Please try again.'); }
+    }).catch(function(){ reset('No connection. Please try again.'); });
 };
 try{ $('rcptFile').addEventListener('change',function(){ if(this.files&&this.files[0])readRcpt(this.files[0]); }); }catch(e){}
 function stopPoll(){if(POLL){clearInterval(POLL);POLL=null;}}
@@ -501,7 +519,7 @@ function resumeOrder(){ var o=getOrder(); if(!o)return; PAY=o.pay||PAY;
   else { showStatus((o.pay==='qr'&&!o.paid)?'pay':'waiting'); if(o.ref) startPoll(o.ref); }
 }
 function orderBanner(){ var o=getOrder(); if(!o||o.status==='REJECTED')return '';
-  var sub = o.status==='APPROVED' ? 'Confirmed — tap to view your order code' : 'Waiting for confirmation — tap to check status';
+  var sub = o.status==='APPROVED' ? 'Confirmed — tap to view your order code' : ((o.pay==='qr'&&!o.paid) ? 'Tap to pay & upload your receipt' : 'Waiting for confirmation — tap to check status');
   return '<button class="vieworder" onclick="resumeOrder()"><span class="vo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9M4 9h16v10a1 1 0 01-1 1H5a1 1 0 01-1-1zM4 9a2 2 0 004 0 2 2 0 004 0 2 2 0 004 0 2 2 0 004 0"/></svg></span><span><span class="vo-t">VIEW MY ORDER</span><span class="vo-s">'+sub+'</span></span><span class="vo-go">OPEN &rarr;</span></button>';
 }
 function openOk(){ $('okOv').classList.add('on'); document.body.style.overflow='hidden'; }
