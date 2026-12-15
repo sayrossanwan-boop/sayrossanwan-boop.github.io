@@ -1,32 +1,24 @@
 /* ============================================================
-   DOOFEN 3D FX  —  brings the HDD page look to the whole site.
+   DOOFEN 3D FX  —  HDD-style accents for the whole site.
    Loaded on every page EXCEPT hdd.html.
-   - HDD fonts: Orbitron (headings/UI) + Rajdhani (body)
-   - HDD "3D letters": stacked drop-shadows + neon glow
+   - Big titles (h1,h2): HDD font (Orbitron) + 3D letters
+   - Small titles (h3,h4,h5): KEEP original font, add 3D shadow
+   - Body / buttons / nav: keep original font
    - Card depth + tactile 3D buttons
    Additive, mobile-safe, respects reduced-motion.
    ============================================================ */
 
-/* ---- HDD fonts ------------------------------------------------ */
+/* HDD title font */
 @font-face{font-family:Orbitron;font-weight:700;src:url(/Orbitron-Bold.woff)}
 @font-face{font-family:Orbitron;font-weight:900;src:url(/Orbitron-Black.woff)}
-@font-face{font-family:Rajdhani;font-weight:500;src:url(/Rajdhani-Medium.woff)}
-@font-face{font-family:Rajdhani;font-weight:600;src:url(/Rajdhani-SemiBold.woff)}
 
 :root{ --fx-ease:cubic-bezier(.2,.7,.2,1); }
 html{ perspective:1600px; }
 
-/* body text -> Rajdhani (like HDD) */
-body{ font-family:Rajdhani,'Segoe UI',system-ui,sans-serif !important; }
+/* ---- Big titles only -> Orbitron + HDD 3D letters ----------- */
+h1,h2{ font-family:Orbitron,'Segoe UI',sans-serif !important; letter-spacing:1px; }
 
-/* headings / UI -> Orbitron (like HDD) */
-h1,h2,h3,h4,h5,
-nav a,.brand span,.kick,.btn,.cta a,.fbbtn,.pill{
-  font-family:Orbitron,'Segoe UI',sans-serif !important;
-  letter-spacing:1px;
-}
-
-/* ---- HDD "3D letters": big title (cyan->pink + shine + 3D) ---- */
+/* main title: cyan->pink gradient + moving shine + raised 3D */
 h1{
   font-weight:900; letter-spacing:2px;
   background:
@@ -40,16 +32,16 @@ h1{
          drop-shadow(0 0 30px #4fd8ff33);
   animation:bydShine 4.2s ease-in-out infinite;
 }
-/* keep any coloured <span> inside a title readable (e.g. "ONE CLICK") */
 h1 span{ -webkit-text-fill-color:#ff3fa4; color:#ff3fa4; }
 @keyframes bydShine{0%{background-position:170% 0,0 0}55%,100%{background-position:-70% 0,0 0}}
 
-/* subheadings: raised 3D shadow + glow, colour kept */
-h2,h3,h4{
-  text-shadow:0 1px 0 #1b0631, 0 2px 4px #000a, 0 0 10px #ff46c82e;
-}
+/* section titles: Orbitron + raised 3D shadow (colour kept) */
+h2{ text-shadow:0 1px 0 #1b0631, 0 2px 4px #000b, 0 0 12px #ff46c838; }
 
-/* ---- Cards / panels: depth + hover lift ---------------------- */
+/* ---- Small titles: ORIGINAL font, just add the 3D shadow ---- */
+h3,h4,h5{ text-shadow:0 1px 0 #1b0631, 0 2px 4px #000a, 0 0 9px #ff46c82b; }
+
+/* ---- Cards / panels: depth + hover lift --------------------- */
 .card,.box,.panel,.pm,.price,.feature,.frame,.stats>div{
   transition:transform .28s var(--fx-ease), box-shadow .28s var(--fx-ease);
   transform-style:preserve-3d;
@@ -62,7 +54,7 @@ h2,h3,h4{
 }
 [data-tilt]{ transform-style:preserve-3d; transition:transform .12s linear, box-shadow .28s var(--fx-ease); }
 
-/* ---- Buttons: tactile 3D press ------------------------------ */
+/* ---- Buttons: tactile 3D press (original font kept) --------- */
 .btn,.cta a,.fbbtn{
   transition:transform .14s var(--fx-ease), box-shadow .2s var(--fx-ease), filter .2s;
   text-shadow:0 1px 2px #00000066;
@@ -70,7 +62,7 @@ h2,h3,h4{
 .btn:hover,.cta a:hover,.fbbtn:hover{ transform:translateY(-2px); }
 .btn:active,.cta a:active,.fbbtn:active{ transform:translateY(1px) scale(.992); }
 
-/* ---- Accessibility: kill motion if the user asked ----------- */
+/* ---- Accessibility ----------------------------------------- */
 @media (prefers-reduced-motion: reduce){
   h1{ animation:none; background-position:50% 0,0 0; }
   .card,.box,.panel,.pm,.price,.feature,.frame,.stats>div,

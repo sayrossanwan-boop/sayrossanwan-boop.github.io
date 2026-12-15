@@ -11,7 +11,7 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/fx3d.css?v=2">
+<link rel="stylesheet" href="/fx3d.css?v=3">
 <style>
 :root{
   --bg:#0d0716;--bg2:#160b24;--card:#1b0f2c;--line:rgba(255,255,255,.09);
@@ -428,10 +428,10 @@ document.querySelectorAll('.rv').forEach(function(e){io.observe(e);});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var c=document.getElementById('xsnow'),x=c.getContext('2d'),sa=document.getElementById('xsanta'),W,H,D=1,F=[],SP=[];
 function rs(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
-var N=innerWidth<560?45:80;for(var i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.1+.6,s:Math.random()*.55+.25,d:Math.random()*6.28});
+var N=innerWidth<560?38:65;for(var i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.9,s:Math.random()*.28+.10,d:Math.random()*6.28,sw:Math.random()*1.4+.6,o:Math.random()*.4+.5});
 var dir=1,t0=performance.now()+2500,DUR=15000,GAP=7000,y0=.16,lt=performance.now();
 function frame(now){var dt=Math.min(now-lt,50)/16.7;lt=now;x.clearRect(0,0,W,H);
- x.fillStyle='rgba(255,255,255,.82)';for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s*dt;f.d+=.012*dt;f.x+=Math.sin(f.d)*.35*dt;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill()}
+ x.fillStyle='#ffffff';for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s*dt;f.d+=.018*dt;f.x+=Math.sin(f.d)*f.sw*.5*dt;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}x.globalAlpha=f.o;x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill()}x.globalAlpha=1;
  var k=(now-t0)/DUR,sw=sa.offsetWidth;
  if(k>=0&&k<=1){var px=dir>0?-sw+(W+sw*2)*k:W+sw-(W+sw*2)*k,py=H*y0+Math.sin(k*Math.PI*3)*22-k*20;
   sa.style.opacity=1;sa.style.transform='translate('+(px-sw/2)+'px,'+py+'px) scaleX('+dir+') rotate('+(Math.cos(k*Math.PI*3)*-3)+'deg)';
@@ -442,6 +442,6 @@ function frame(now){var dt=Math.min(now-lt,50)/16.7;lt=now;x.clearRect(0,0,W,H);
 requestAnimationFrame(frame);
 document.addEventListener('visibilitychange',function(){lt=performance.now()});
 })();</script>
-<script src="/fx3d.js?v=2" defer></script>
+<script src="/fx3d.js?v=3" defer></script>
 </body>
 </html>
