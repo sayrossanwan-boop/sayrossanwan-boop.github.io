@@ -1,0 +1,52 @@
+/* ============================================================
+   DOOFEN 3D FX  —  shared "3D look" for the whole site
+   Loaded on every page EXCEPT hdd.html.
+   Additive only: adds depth, hover lift and tactile buttons.
+   Safe on mobile and respects reduced-motion.
+   ============================================================ */
+
+:root{ --fx-ease:cubic-bezier(.2,.7,.2,1); }
+
+/* perspective context so child 3D transforms read as depth */
+html{ perspective:1600px; }
+
+/* ---- Cards / panels: depth + hover lift -------------------- */
+.card,.box,.panel,.pm,.price,.feature,.frame,.stats>div{
+  transition:transform .28s var(--fx-ease), box-shadow .28s var(--fx-ease);
+  transform-style:preserve-3d;
+}
+.card:hover,.box:hover,.panel:hover,.price:hover,.feature:hover,.stats>div:hover{
+  transform:translateY(-4px);
+  box-shadow:0 22px 46px -22px rgba(0,0,0,.7),
+             0 4px 14px -8px rgba(255,63,164,.25),
+             inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* elements the JS tilts — snappier transition while moving */
+[data-tilt]{ transform-style:preserve-3d; transition:transform .12s linear, box-shadow .28s var(--fx-ease); }
+[data-tilt] > *{ transform:translateZ(12px); }
+
+/* ---- Buttons: tactile 3D press ---------------------------- */
+.btn,.cta a,.fbbtn{
+  transition:transform .14s var(--fx-ease), box-shadow .2s var(--fx-ease), filter .2s;
+}
+.btn:hover,.cta a:hover,.fbbtn:hover{ transform:translateY(-2px); }
+.btn:active,.cta a:active,.fbbtn:active{ transform:translateY(1px) scale(.992); }
+
+/* ---- Hero 3D canvas (index.html) -------------------------- */
+#hero3d{
+  position:absolute; inset:0; width:100%; height:100%;
+  z-index:1;                 /* above .hero bg (::after), below .wrap (z-index:2) */
+  pointer-events:none;       /* never blocks clicks */
+  opacity:.9;
+}
+
+/* ---- Accessibility: kill motion if the user asked ---------- */
+@media (prefers-reduced-motion: reduce){
+  .card,.box,.panel,.pm,.price,.feature,.frame,.stats>div,
+  .btn,.cta a,.fbbtn,[data-tilt]{
+    transition:none !important;
+    transform:none !important;
+  }
+  #hero3d{ display:none; }
+}
