@@ -98,6 +98,15 @@ Gaming Store website / HDD-selling work. Keep it short — core only.
     card (opens the uploaded image); QR orders with no receipt yet show
     *"No receipt uploaded yet"*. So owner can check the proof of payment before
     tapping ✓ APPROVE.
+  - **One-time Drive authorization (done Dec 15):** because `hddReceipt_` is the
+    first thing in the DOOFEN Orders script to use `DriveApp`, the owner had to
+    authorize the Drive scope once (Apps Script editor → Run `AUTHDRIVE` helper →
+    Review permissions → Advanced → Go to DOOFEN Orders (unsafe) → Allow, signed
+    in as doofen12182004@gmail.com, **in a normal browser** — the in-app browser
+    pane can't open Google's permission popup). After that, receipt saving works
+    (web app now **v5**). Verified live: `hdd_receipt` returns `{ok:true}` and the
+    Receipt column fills with the Drive link. The inert `AUTHDRIVE` helper can
+    stay; it's only used to trigger that authorization.
 - Secrets (KEY, ADMIN_KEY, FCM_SA, SHEET_ID, webhooks, tokens) are **never** put
   in chat, URLs, or the public website repo. Owner pastes credentials himself.
 
