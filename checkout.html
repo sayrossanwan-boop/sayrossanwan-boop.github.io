@@ -537,7 +537,6 @@ function showStatus(state,code){
     }
     b.innerHTML='<div class="okwrap">'+x+'<div class="waitp"><span></span></div><h3>Waiting for confirmation</h3>'+body
       +'<div class="checking"><span class="livedot"></span>Checking for confirmation…</div>'
-      +'<a class="fbbtn" target="_blank" rel="noopener" href="'+FB_URL+'">OPEN OUR FACEBOOK PAGE</a>'
       +'<p style="font-size:12px;color:var(--mut2);margin-top:8px">You can close this — tap <b>VIEW MY ORDER</b> on the shop or checkout to come back.</p></div>';
     openOk(); return;
   }
@@ -548,7 +547,6 @@ function showStatus(state,code){
       +'<p>Your order is confirmed. Send this code to our Facebook page to finish.</p>'+codeHTML
       +'<p style="font-size:13px">Open our Facebook page and <b>send your order code</b> in a message.</p>'
       +'<a class="fbbtn" target="_blank" rel="noopener" href="'+FB_URL+'">OPEN OUR FACEBOOK PAGE</a>'
-      +'<button class="ocode" style="width:100%;border-style:solid;cursor:pointer;background:#ffffff08;color:#f3ecf9;border-color:#ffffff1f;padding:13px;margin-top:8px;font-weight:600" onclick="copyAgain(this)">COPY ORDER AGAIN</button>'
       +'<button style="width:100%;cursor:pointer;background:linear-gradient(180deg,#ff6ad5,#d81e98);color:#fff;border:0;border-radius:12px;padding:14px;margin-top:9px;font-weight:800;box-shadow:0 8px 18px -8px #ff46c8aa" onclick="finishOrder()">DONE &middot; BACK TO SHOP</button></div>';
     openOk(); return;
   }
