@@ -543,7 +543,7 @@ function showStatus(state,code){
   if(state==='approved'){
     var cd=code||o.code||'';
     var codeHTML = cd ? '<div class="ocode"><div class="ol">YOUR ORDER CODE</div><div class="ov2">'+esc(cd)+'</div><button onclick="copyCode(\''+esc(cd)+'\',this)">Copy code</button></div>' : '';
-    b.innerHTML='<div class="okwrap">'+x+'<div class="okc">✓</div><h3>Payment Confirmed!</h3>'
+    b.innerHTML='<div class="okwrap">'+x+'<div class="okc">✓</div><h3>'+(pay==='qr'?'Payment Confirmed!':'Order Confirmed!')+'</h3>'
       +'<p>Your order is confirmed. Send this code to our Facebook page to finish.</p>'+codeHTML
       +'<p style="font-size:13px">Open our Facebook page and <b>send your order code</b> in a message.</p>'
       +'<a class="fbbtn" target="_blank" rel="noopener" href="'+FB_URL+'">OPEN OUR FACEBOOK PAGE</a>'
