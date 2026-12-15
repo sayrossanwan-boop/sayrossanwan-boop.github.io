@@ -13,7 +13,10 @@
 @font-face{font-family:Orbitron;font-weight:900;src:url(/Orbitron-Black.woff)}
 
 :root{ --fx-ease:cubic-bezier(.2,.7,.2,1); }
-html{ perspective:1600px; }
+/* stop the Santa/snow animation from creating a horizontal "slide"/scroll
+   (overflow-x:clip keeps the sticky nav working, unlike overflow:hidden) */
+html{ overflow-x:clip; }
+body{ overflow-x:clip; }
 
 /* ---- Big titles only -> Orbitron + HDD 3D letters ----------- */
 h1,h2{ font-family:Orbitron,'Segoe UI',sans-serif !important; letter-spacing:1px; }
