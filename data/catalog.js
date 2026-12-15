@@ -12,9 +12,9 @@
                 lalabas ang pangalan bilang placeholder.
    ============================================================ */
 var CAPACITIES = [
-  { gb:500,  label:"500 GB", price:1999, popular:false },   // PLACEHOLDER prices
+  { gb:500,  label:"500 GB", price:1999, popular:false, soldout:true },   // PLACEHOLDER prices
   { gb:1000, label:"1 TB",   price:2999, popular:true  },
-  { gb:2000, label:"2 TB",   price:3999, popular:false }
+  { gb:2000, label:"2 TB",   price:3999, popular:false, soldout:true }
 ];
 var RESERVE_PCT = 10;
 var GAMES = [

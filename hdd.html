@@ -105,6 +105,10 @@ section{padding:18px 0}
 .cap .chk{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--pink);display:grid;place-items:center;opacity:0;transform:scale(.4);transition:.25s var(--pop)}
 .cap .chk:after{content:"\2713";color:#fff;font-size:12px;font-weight:900}
 .cap.sel .chk{opacity:1;transform:scale(1)}
+.cap.so{opacity:.6;cursor:not-allowed;filter:grayscale(.35)}
+.cap.so:hover{transform:none;box-shadow:0 12px 30px #0008}
+.cap.so .pr{color:#9b84b8}
+.cap .soldbadge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 12px;border-radius:999px;font:900 9px Orbitron;letter-spacing:1.5px;color:#fff;background:linear-gradient(180deg,#ff5a5a,#c0152f);box-shadow:0 0 14px #ff000066}
 /* games toolbar */
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .search{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;background:#12041e;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;transition:border-color .2s,box-shadow .2s}
@@ -602,7 +606,7 @@ body.pcbar-on .pc-fab{bottom:132px}
   <a class="bn" href="cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zM18 20a1 1 0 100-2 1 1 0 000 2z"/></svg><span>My Cart</span><span class="bnbadge" id="bnBadge">0</span></a>
 </nav>
 
-<script src="data/catalog.js?v=4"></script>
+<script src="data/catalog.js?v=5"></script>
 <script>
 
 var CAP=null, PICK={}, FILT="All";
@@ -615,13 +619,16 @@ function overCap(){return CAP && usedGB()>usableGB();}
 
 /* DRIVE cards */
 $('caps').innerHTML = CAPACITIES.map(function(c,i){
-  return '<div class="cap" id="cap'+i+'" onclick="chooseCap('+i+')">'
+  var so=c.soldout;
+  return '<div class="cap'+(so?' so':'')+'" id="cap'+i+'"'+(so?' aria-disabled="true"':' onclick="chooseCap('+i+')"')+'>'
     + (c.popular?'<div class="pop">MOST POPULAR</div>':'')
+    + (so?'<div class="soldbadge">SOLD OUT</div>':'')
     + '<div class="chk"></div>'
     + '<div class="sz">'+esc(c.label)+'</div><div class="pr">'+money(c.price)+'</div>'
-    + '<div class="fit">~'+estFit(c.gb)+' AAA games</div></div>';
+    + '<div class="fit">'+(so?'Currently unavailable':'~'+estFit(c.gb)+' AAA games')+'</div></div>';
 }).join('');
 function chooseCap(i){
+  if(!CAPACITIES[i]||CAPACITIES[i].soldout)return;
   CAP=CAPACITIES[i];
   CAPACITIES.forEach(function(_,k){$('cap'+k).classList.toggle('sel',k===i);});
   $('driveHint').textContent=CAP.label+' selected';
@@ -688,7 +695,7 @@ var CART_KEY='doofen_cart_v1';
 function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify({cap:CAP?CAP.gb:null,picks:pickedGames().map(function(g){return g.title;})}));}catch(e){}}
 function loadCart(){try{
   var s=JSON.parse(localStorage.getItem(CART_KEY)||'null'); if(!s)return;
-  if(s.cap){for(var i=0;i<CAPACITIES.length;i++){if(CAPACITIES[i].gb===s.cap){CAP=CAPACITIES[i];var el=$('cap'+i);if(el)el.classList.add('sel');$('driveHint').textContent=CAP.label+' selected';break;}}}
+  if(s.cap){for(var i=0;i<CAPACITIES.length;i++){if(CAPACITIES[i].gb===s.cap&&!CAPACITIES[i].soldout){CAP=CAPACITIES[i];var el=$('cap'+i);if(el)el.classList.add('sel');$('driveHint').textContent=CAP.label+' selected';break;}}}
   if(s.picks&&s.picks.length){s.picks.forEach(function(t){var m=GAMES.filter(function(g){return g.title===t;})[0];if(m)PICK[m.id]=true;});}
 }catch(e){}}
 
