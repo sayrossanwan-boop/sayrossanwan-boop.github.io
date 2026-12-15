@@ -1,16 +1,55 @@
 /* ============================================================
-   DOOFEN 3D FX  —  shared "3D look" for the whole site
+   DOOFEN 3D FX  —  brings the HDD page look to the whole site.
    Loaded on every page EXCEPT hdd.html.
-   Additive only: adds depth, hover lift and tactile buttons.
-   Safe on mobile and respects reduced-motion.
+   - HDD fonts: Orbitron (headings/UI) + Rajdhani (body)
+   - HDD "3D letters": stacked drop-shadows + neon glow
+   - Card depth + tactile 3D buttons
+   Additive, mobile-safe, respects reduced-motion.
    ============================================================ */
 
-:root{ --fx-ease:cubic-bezier(.2,.7,.2,1); }
+/* ---- HDD fonts ------------------------------------------------ */
+@font-face{font-family:Orbitron;font-weight:700;src:url(/Orbitron-Bold.woff)}
+@font-face{font-family:Orbitron;font-weight:900;src:url(/Orbitron-Black.woff)}
+@font-face{font-family:Rajdhani;font-weight:500;src:url(/Rajdhani-Medium.woff)}
+@font-face{font-family:Rajdhani;font-weight:600;src:url(/Rajdhani-SemiBold.woff)}
 
-/* perspective context so child 3D transforms read as depth */
+:root{ --fx-ease:cubic-bezier(.2,.7,.2,1); }
 html{ perspective:1600px; }
 
-/* ---- Cards / panels: depth + hover lift -------------------- */
+/* body text -> Rajdhani (like HDD) */
+body{ font-family:Rajdhani,'Segoe UI',system-ui,sans-serif !important; }
+
+/* headings / UI -> Orbitron (like HDD) */
+h1,h2,h3,h4,h5,
+nav a,.brand span,.kick,.btn,.cta a,.fbbtn,.pill{
+  font-family:Orbitron,'Segoe UI',sans-serif !important;
+  letter-spacing:1px;
+}
+
+/* ---- HDD "3D letters": big title (cyan->pink + shine + 3D) ---- */
+h1{
+  font-weight:900; letter-spacing:2px;
+  background:
+    linear-gradient(110deg,transparent 36%,#ffffff 46%,#ffffff 54%,transparent 64%),
+    linear-gradient(90deg,#38e8ff,#ff3fa4);
+  background-size:280% 100%,100% 100%;
+  background-position:170% 0,0 0; background-repeat:no-repeat;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 1px 0 #2a0b48) drop-shadow(0 2px 0 #1b0631)
+         drop-shadow(0 3px 5px #000c) drop-shadow(0 0 18px #ff46c866)
+         drop-shadow(0 0 30px #4fd8ff33);
+  animation:bydShine 4.2s ease-in-out infinite;
+}
+/* keep any coloured <span> inside a title readable (e.g. "ONE CLICK") */
+h1 span{ -webkit-text-fill-color:#ff3fa4; color:#ff3fa4; }
+@keyframes bydShine{0%{background-position:170% 0,0 0}55%,100%{background-position:-70% 0,0 0}}
+
+/* subheadings: raised 3D shadow + glow, colour kept */
+h2,h3,h4{
+  text-shadow:0 1px 0 #1b0631, 0 2px 4px #000a, 0 0 10px #ff46c82e;
+}
+
+/* ---- Cards / panels: depth + hover lift ---------------------- */
 .card,.box,.panel,.pm,.price,.feature,.frame,.stats>div{
   transition:transform .28s var(--fx-ease), box-shadow .28s var(--fx-ease);
   transform-style:preserve-3d;
@@ -21,32 +60,19 @@ html{ perspective:1600px; }
              0 4px 14px -8px rgba(255,63,164,.25),
              inset 0 1px 0 rgba(255,255,255,.06);
 }
-
-/* elements the JS tilts — snappier transition while moving */
 [data-tilt]{ transform-style:preserve-3d; transition:transform .12s linear, box-shadow .28s var(--fx-ease); }
-[data-tilt] > *{ transform:translateZ(12px); }
 
-/* ---- Buttons: tactile 3D press ---------------------------- */
+/* ---- Buttons: tactile 3D press ------------------------------ */
 .btn,.cta a,.fbbtn{
   transition:transform .14s var(--fx-ease), box-shadow .2s var(--fx-ease), filter .2s;
+  text-shadow:0 1px 2px #00000066;
 }
 .btn:hover,.cta a:hover,.fbbtn:hover{ transform:translateY(-2px); }
 .btn:active,.cta a:active,.fbbtn:active{ transform:translateY(1px) scale(.992); }
 
-/* ---- Hero 3D canvas (index.html) -------------------------- */
-#hero3d{
-  position:absolute; inset:0; width:100%; height:100%;
-  z-index:1;                 /* above .hero bg (::after), below .wrap (z-index:2) */
-  pointer-events:none;       /* never blocks clicks */
-  opacity:.9;
-}
-
-/* ---- Accessibility: kill motion if the user asked ---------- */
+/* ---- Accessibility: kill motion if the user asked ----------- */
 @media (prefers-reduced-motion: reduce){
+  h1{ animation:none; background-position:50% 0,0 0; }
   .card,.box,.panel,.pm,.price,.feature,.frame,.stats>div,
-  .btn,.cta a,.fbbtn,[data-tilt]{
-    transition:none !important;
-    transform:none !important;
-  }
-  #hero3d{ display:none; }
+  .btn,.cta a,.fbbtn,[data-tilt]{ transition:none !important; transform:none !important; }
 }
