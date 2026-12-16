@@ -123,6 +123,7 @@ section{padding:18px 0}
 .filt.on{border-color:var(--pink2);background:linear-gradient(180deg,#ff46c8,#d81e98);color:#fff}
 /* games grid */
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
+@media(max-width:620px){.games{grid-template-columns:1fr 1fr;gap:10px}}
 .g{border:0;border-radius:16px;background:#1b0b2f;overflow:hidden;display:flex;flex-direction:column;
   box-shadow:0 12px 28px #000000a6,0 3px 8px #00000080;
   transition:transform .28s var(--ease),box-shadow .3s var(--ease)}
