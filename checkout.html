@@ -380,7 +380,6 @@ function saveAddr(){
   if(!(ADDR.g&&ADDR.c&&ADDR.b))return er.textContent='Please select your area (region → barangay).',er.className='ferr on';
   if(st.length<3)return er.textContent='Please type your street / house no.',er.className='ferr on';
   if(fb.length<2)return er.textContent='Please enter your Facebook name.',er.className='ferr on';
-  if(em&&em.indexOf('@')<1)return er.textContent='Enter a valid email or leave it blank.',er.className='ferr on';
   ADDR.name=name;ADDR.phone=ph;ADDR.street=st;ADDR.fb=fb;ADDR.email='';ADDR.zip=$('fZip').value.trim();
   try{localStorage.setItem('doofen_addr_v1',JSON.stringify(ADDR));}catch(e){}
   closeAddr(); render();
