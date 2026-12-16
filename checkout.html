@@ -193,6 +193,8 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="/fx3d.css?v=6">
 </head>
 <body>
+<input id="hpField" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
 <div class="hdr">
   <button class="bk" onclick="goBack()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>
   <h1>Checkout</h1>
@@ -414,7 +416,11 @@ function apPick(code,name,zip){
 }
 
 /* ----- place order ----- */
+var PAGE_T0 = Date.now();
 function placeOrder(){
+  // anti-spam: honeypot filled, or submitted suspiciously fast (bot) -> silently drop
+  var hp=document.getElementById('hpField');
+  if((hp&&hp.value)||(Date.now()-PAGE_T0)<1200){ return; }
   if(!addrDone()){ openAddr(); var er=$('addrErr'); er.textContent='Please complete your delivery address first.'; er.className='ferr on'; return; }
   var btn=$('placeBtn'); btn.disabled=true;
   var payTxt = PAY==='qr'?'QR Ph (pay online — receipt to follow)':'Cash on Delivery (COD)';

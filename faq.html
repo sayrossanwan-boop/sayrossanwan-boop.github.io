@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help & Info — DOOFEN Gaming</title>
+<link rel="icon" href="/img/logo.png">
+<meta name="description" content="How it works, delivery, payment, replacement policy, privacy and FAQ for DOOFEN Gaming Store.">
+<style>
+@font-face{font-family:Orbitron;font-weight:700;src:url(/Orbitron-Bold.woff)}
+@font-face{font-family:Orbitron;font-weight:900;src:url(/Orbitron-Black.woff)}
+@font-face{font-family:Rajdhani;font-weight:500;src:url(/Rajdhani-Medium.woff)}
+@font-face{font-family:Rajdhani;font-weight:600;src:url(/Rajdhani-SemiBold.woff)}
+:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--ink:#0d0716;--card:#190e2b;--line:#6a3b88}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;background:var(--ink);color:#efe6f8;min-height:100vh;position:relative;line-height:1.5}
+.bg{position:fixed;inset:0;z-index:0;background:url(/img/bg.jpg) center/cover;opacity:.16;-webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 18px 70px}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;padding:18px 2px 10px;position:sticky;top:0;background:linear-gradient(#0d0716 70%,transparent);z-index:3}
+.top a.back{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#ffffff0d;border:1px solid #ffffff1a;color:#fff;text-decoration:none;flex:none}
+.top img{width:34px;height:34px}
+.top b{font-family:Orbitron;font-weight:900;font-size:15px;letter-spacing:1px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+h1{font-family:Orbitron;font-weight:900;font-size:clamp(26px,6vw,40px);letter-spacing:1px;margin:14px 0 6px;color:#fff;text-shadow:0 1px 0 #1b0631,0 2px 6px #000a,0 0 16px #ff46c83a}
+.sub{color:#c6b3df;font-size:16px;margin-bottom:26px}
+
+h2{font-family:Orbitron;font-weight:900;font-size:17px;letter-spacing:.5px;color:#fff;margin:30px 0 12px;display:flex;align-items:center;gap:9px;text-shadow:0 1px 0 #1b0631,0 2px 4px #0009}
+h2 .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--pink));box-shadow:0 0 10px #ff46c8aa;flex:none}
+
+.card{background:var(--card);border:1px solid #ffffff14;border-radius:16px;padding:18px 18px;box-shadow:0 14px 34px -22px #000}
+.card + .card{margin-top:12px}
+
+/* steps */
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .n{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;font-family:Orbitron;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(135deg,#ff2f9a,#ff7ad9);box-shadow:0 6px 16px -6px #ff46c8aa}
+.step.c2 .n{background:linear-gradient(135deg,#1a6cff,#4fd8ff);box-shadow:0 6px 16px -6px #4fd8ffaa}
+.step b{font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:.3px;display:block;margin-bottom:2px}
+.step p{color:#cdbbe6;font-size:15px}
+
+.card p{color:#d6c8ea;font-size:15.5px}
+.card p + p{margin-top:9px}
+.card b.lead{color:#fff;font-family:Orbitron;font-weight:700;font-size:13.5px;letter-spacing:.3px}
+.pill{display:inline-block;font-family:Orbitron;font-weight:700;font-size:10px;letter-spacing:1px;padding:4px 10px;border-radius:999px;background:#ff46c81f;border:1px solid #ff46c855;color:#ffb8e6;margin:2px 4px 2px 0}
+
+/* FAQ accordion */
+details{background:var(--card);border:1px solid #ffffff14;border-radius:14px;margin-bottom:10px;overflow:hidden}
+details[open]{border-color:#ff46c84d}
+summary{list-style:none;cursor:pointer;padding:15px 16px;font-family:Orbitron;font-weight:700;font-size:14px;letter-spacing:.2px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary .q{flex:1}
+summary .ar{color:var(--pink2);transition:transform .2s;flex:none}
+details[open] summary .ar{transform:rotate(45deg)}
+details .a{padding:0 16px 16px;color:#d2c3e8;font-size:15px}
+
+.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.contact a{flex:1;min-width:150px;text-align:center;text-decoration:none;font-family:Orbitron;font-weight:700;font-size:13px;letter-spacing:.5px;padding:13px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#1a6cff,#4fd8ff);box-shadow:0 10px 22px -10px #4fd8ff88}
+.contact a.fb{background:linear-gradient(135deg,#1877f2,#4b9bff);box-shadow:0 10px 22px -10px #1877f288}
+.note{font-size:13px;color:#a892c4;margin-top:8px}
+.foot{text-align:center;font-family:Orbitron;font-weight:700;font-size:10px;letter-spacing:1.5px;color:#8a76a8;margin-top:34px}
+.foot a{color:#b79bd1;text-decoration:none}
+</style>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DOOFEN Gaming">
+<meta property="og:title" content="Help &amp; Info — DOOFEN Gaming">
+<meta property="og:description" content="How it works, delivery, payment, replacement policy, privacy and FAQ.">
+<meta property="og:url" content="https://doofengaming.com/faq.html">
+<meta property="og:image" content="https://doofengaming.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Help &amp; Info — DOOFEN Gaming">
+<meta name="twitter:description" content="How it works, delivery, payment, replacement policy, privacy and FAQ.">
+<meta name="twitter:image" content="https://doofengaming.com/img/og.jpg">
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="/externalgames/" aria-label="Back to store">&larr;</a>
+    <img src="/img/logo.png" alt="DOOFEN"><b>DOOFEN GAMING</b>
+  </div>
+
+  <h1>Help &amp; Info</h1>
+  <div class="sub">Everything you need to know before and after you order.</div>
+
+  <!-- HOW IT WORKS -->
+  <h2><span class="dot"></span>How it works</h2>
+  <div class="card">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>Build your drive</b><p>Pick a drive size, then add the games you want. We show how much space each game uses.</p></div></div>
+      <div class="step c2"><div class="n">2</div><div><b>Checkout &amp; pay</b><p>Choose <b>QR Ph</b> (GCash / Maya / bank) and pay the exact price, or pick <b>Cash on Delivery</b>. No hidden fees.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>Upload your receipt</b><p>For QR Ph, upload a screenshot of your payment. We review and confirm it — your order code appears once approved.</p></div></div>
+      <div class="step c2"><div class="n">4</div><div><b>Plug &amp; play</b><p>We load your games and ship the drive. Just plug it into your PC, laptop or console and play — no internet needed.</p></div></div>
+    </div>
+  </div>
+
+  <!-- DELIVERY -->
+  <h2><span class="dot"></span>Delivery &amp; shipping</h2>
+  <div class="card">
+    <p><b class="lead">Nationwide shipping.</b> We prepare and ship your drive within <b>1–2 days</b> after your payment is confirmed.</p>
+    <p>Delivery usually takes <b>2–5 days</b> depending on your courier and location. You'll get a tracking update once it's shipped.</p>
+    <p class="note">Shipping is free on QR Ph / online payment. COD may include a small cash-on-delivery fee shown at checkout.</p>
+  </div>
+
+  <!-- PAYMENT -->
+  <h2><span class="dot"></span>Payment</h2>
+  <div class="card">
+    <p><span class="pill">QR PH</span><span class="pill">GCASH</span><span class="pill">MAYA</span><span class="pill">BANK</span><span class="pill">COD</span></p>
+    <p>Scan the QR at checkout and pay the <b>exact amount shown</b>. After paying, upload your receipt so we can confirm your order.</p>
+    <p>Prefer <b>Cash on Delivery</b>? Just pick COD at checkout and pay the rider when your drive arrives.</p>
+  </div>
+
+  <!-- REPLACEMENT -->
+  <h2><span class="dot"></span>Replacement &amp; warranty</h2>
+  <div class="card">
+    <p>If your drive arrives <b>defective</b> or won't read, we'll <b>replace it</b>. Please report within <b>7 days</b> of delivery with a short video showing the issue.</p>
+    <p>We don't offer cash refunds, but we guarantee you a <b>working drive with your games</b>. Damage from drops, water or misuse isn't covered.</p>
+  </div>
+
+  <!-- PRIVACY -->
+  <h2><span class="dot"></span>Your privacy</h2>
+  <div class="card">
+    <p>We only collect your <b>name, address and phone number</b> — and these are used only to process and deliver your order.</p>
+    <p>We <b>never sell or share</b> your information with anyone else. Your payment receipt is only used to confirm your order.</p>
+  </div>
+
+  <!-- FAQ -->
+  <h2><span class="dot"></span>Frequently asked questions</h2>
+
+  <details><summary><span class="q">Are the games the full versions?</span><span class="ar">+</span></summary><div class="a">Yes — full games, pre-loaded and ready to play. No extra downloads needed.</div></details>
+  <details><summary><span class="q">Do I need internet to play?</span><span class="ar">+</span></summary><div class="a">No. Once the drive is loaded, your games run offline. Just plug and play.</div></details>
+  <details><summary><span class="q">Will it work on my PC or laptop?</span><span class="ar">+</span></summary><div class="a">Yes. It connects via USB and works on Windows PCs and laptops. Use our PC Checker to see which games run smoothly on your specs.</div></details>
+  <details><summary><span class="q">How do I get my order code?</span><span class="ar">+</span></summary><div class="a">After you pay and upload your receipt, we review it. Once approved, your order code appears automatically on your order screen — keep the page open or tap VIEW MY ORDER to come back.</div></details>
+  <details><summary><span class="q">Can I add more games later?</span><span class="ar">+</span></summary><div class="a">Yes — message us and we'll help you add more games or upgrade to a bigger drive.</div></details>
+  <details><summary><span class="q">Is my payment safe?</span><span class="ar">+</span></summary><div class="a">Yes. Payments go through official QR Ph (GCash, Maya, bank). We confirm every order manually before releasing your code.</div></details>
+
+  <!-- CONTACT -->
+  <h2><span class="dot"></span>Still have questions?</h2>
+  <div class="card">
+    <p>Message us anytime — we're happy to help before and after your order.</p>
+    <div class="contact">
+      <a class="fb" href="https://www.facebook.com/share/14yycw4Sgj9/" target="_blank" rel="noopener">Message on Facebook</a>
+      <a href="/discord" target="_blank" rel="noopener">Join our Discord</a>
+    </div>
+  </div>
+
+  <div class="foot">&copy; DOOFEN GAMING STORE &middot; <a href="/">Home</a> &middot; <a href="/externalgames/">Store</a></div>
+</div>
+</body>
+</html>
