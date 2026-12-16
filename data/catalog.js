@@ -12,7 +12,8 @@
                 lalabas ang pangalan bilang placeholder.
    ============================================================ */
 var CAPACITIES = [
-  { gb:500,  label:"500 GB", price:1999, popular:false, soldout:true },   // PLACEHOLDER prices
+  { gb:320,  label:"320 GB", price:999,  popular:false },
+  { gb:500,  label:"500 GB", price:1599, popular:false },
   { gb:1000, label:"1 TB",   price:2999, popular:true  },
   { gb:2000, label:"2 TB",   price:3999, popular:false, soldout:true }
 ];
