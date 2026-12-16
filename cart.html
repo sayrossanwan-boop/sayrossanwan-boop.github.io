@@ -35,6 +35,7 @@ nav b{font-family:Orbitron;font-weight:900;letter-spacing:2px;font-size:16px;bac
 .cart-head h2{margin:0;font-family:Poppins;font-weight:800;font-size:25px;letter-spacing:-.3px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .srow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .srow .ic{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#34134e,#471a6e);display:grid;place-items:center;font-size:26px;flex:none;border:1px solid #ffffff1f;box-shadow:0 10px 22px -8px #000d,0 2px 0 #00000055,0 1px 0 #ffffff26 inset}
+.srow .ic img{width:32px;height:32px;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px #0007)}
 .srow b{font-family:Poppins;font-weight:700;font-size:18px;letter-spacing:-.2px}
 .cd-links{font-size:13.5px;color:var(--cyan);margin-top:4px}
 .cd-links span{cursor:pointer}
@@ -153,7 +154,7 @@ function render(){
     return;
   }
   var h='<div class="cart-top"><div class="cart-head"><span class="chead-ic">🛒</span><h2>My Cart</h2></div>';
-  h+='<div class="srow"><span class="ic">💽</span><div style="flex:1;min-width:0"><b>'+(CAP?esc(CAP.label)+' External HDD':'No drive yet')+'</b>'
+  h+='<div class="srow"><span class="ic"><img src="/img/hdd-icon.png" alt="HDD"></span><div style="flex:1;min-width:0"><b>'+(CAP?esc(CAP.label)+' External HDD':'No drive yet')+'</b>'
     +'<div class="cd-links"><a href="hdd.html">Change drive</a> &middot; <a href="hdd.html">Change capacity</a></div></div>'
     +'<span class="cd-price">'+(CAP?money(CAP.price):'&#8369;0')+'</span></div>';
   h+='<div class="usegb">'+Math.round(u)+' GB'+(CAP?' <small>/ '+cap+' GB</small>':' <small>selected</small>')+'</div>';
