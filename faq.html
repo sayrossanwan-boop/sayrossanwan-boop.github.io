@@ -11,12 +11,12 @@
 @font-face{font-family:Orbitron;font-weight:900;src:url(/Orbitron-Black.woff)}
 @font-face{font-family:Rajdhani;font-weight:500;src:url(/Rajdhani-Medium.woff)}
 @font-face{font-family:Rajdhani;font-weight:600;src:url(/Rajdhani-SemiBold.woff)}
-:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--ink:#0d0716;--card:#190e2b;--line:#6a3b88}
+:root{--pink:#ff46c8;--pink2:#ff7ad9;--cyan:#4fd8ff;--ink:#0d0716;--card:#190e2b;--line:#6a3b88;--pop:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;background:var(--ink);color:#efe6f8;min-height:100vh;position:relative;line-height:1.5}
 .bg{position:fixed;inset:0;z-index:0;background:url(/img/bg.jpg) center/cover;opacity:.16;-webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%)}
-.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 18px 70px}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 18px 96px}
 
 /* top bar */
 .top{display:flex;align-items:center;gap:12px;padding:18px 2px 10px;position:sticky;top:0;background:linear-gradient(#0d0716 70%,transparent);z-index:3}
@@ -24,10 +24,16 @@ body{font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-weight:500;backgr
 .top img{width:34px;height:34px}
 .top b{font-family:Orbitron;font-weight:900;font-size:15px;letter-spacing:1px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-h1{font-family:Orbitron;font-weight:900;font-size:clamp(26px,6vw,40px);letter-spacing:1px;margin:14px 0 6px;color:#fff;text-shadow:0 1px 0 #1b0631,0 2px 6px #000a,0 0 16px #ff46c83a}
+h1{font-family:Orbitron;font-weight:900;font-size:clamp(26px,6vw,40px);letter-spacing:2px;margin:14px 0 6px;
+  background:linear-gradient(110deg,transparent 36%,#fff 46%,#fff 54%,transparent 64%),linear-gradient(90deg,#38e8ff,#ff3fa4);
+  background-size:280% 100%,100% 100%;background-position:170% 0,0 0;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 #2a0b48) drop-shadow(0 2px 0 #1b0631) drop-shadow(0 3px 5px #000c) drop-shadow(0 0 18px #ff46c866) drop-shadow(0 0 30px #4fd8ff33);
+  animation:faqShine 4.2s ease-in-out infinite}
+@keyframes faqShine{0%{background-position:170% 0,0 0}55%,100%{background-position:-70% 0,0 0}}
 .sub{color:#c6b3df;font-size:16px;margin-bottom:26px}
 
-h2{font-family:Orbitron;font-weight:900;font-size:17px;letter-spacing:.5px;color:#fff;margin:30px 0 12px;display:flex;align-items:center;gap:9px;text-shadow:0 1px 0 #1b0631,0 2px 4px #0009}
+h2{font-family:Orbitron;font-weight:900;font-size:17px;letter-spacing:.5px;color:#fff;margin:30px 0 12px;display:flex;align-items:center;gap:9px;text-shadow:0 1px 0 #1b0631,0 2px 4px #000b,0 0 12px #ff46c83a}
 h2 .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--pink));box-shadow:0 0 10px #ff46c8aa;flex:none}
 
 .card{background:var(--card);border:1px solid #ffffff14;border-radius:16px;padding:18px 18px;box-shadow:0 14px 34px -22px #000}
@@ -63,6 +69,17 @@ details .a{padding:0 16px 16px;color:#d2c3e8;font-size:15px}
 .note{font-size:13px;color:#a892c4;margin-top:8px}
 .foot{text-align:center;font-family:Orbitron;font-weight:700;font-size:10px;letter-spacing:1.5px;color:#8a76a8;margin-top:34px}
 .foot a{color:#b79bd1;text-decoration:none}
+
+/* bottom tab bar (same as the store) */
+.bnav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;height:60px;display:flex;background:#140726f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1.5px solid var(--line);box-shadow:0 -8px 28px #0009}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9b84b8;text-decoration:none;background:none;border:0;font-family:Orbitron,inherit;font-size:9.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;position:relative;transition:color .2s}
+.bn svg{width:22px;height:22px;transition:transform .2s var(--pop)}
+.bn:hover{color:var(--pink2)}
+.bn:active svg{transform:scale(.85)}
+.bn.on{color:var(--cyan)}
+.bn.on:after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:3px;border-radius:0 0 4px 4px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.bnbadge{position:absolute;top:7px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:var(--pink);color:#fff;font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center;box-shadow:0 0 10px #ff46c8aa}
+.bnbadge.on{display:flex}
 </style>
 
 <meta property="og:type" content="website">
@@ -82,7 +99,6 @@ details .a{padding:0 16px 16px;color:#d2c3e8;font-size:15px}
 <div class="bg"></div>
 <div class="wrap">
   <div class="top">
-    <a class="back" href="/externalgames/" aria-label="Back to store">&larr;</a>
     <img src="/img/logo.png" alt="DOOFEN"><b>DOOFEN GAMING</b>
   </div>
 
@@ -152,5 +168,24 @@ details .a{padding:0 16px 16px;color:#d2c3e8;font-size:15px}
 
   <div class="foot">&copy; DOOFEN GAMING STORE &middot; <a href="/">Home</a> &middot; <a href="/externalgames/">Store</a></div>
 </div>
+
+<nav class="bnav">
+  <a class="bn" href="/externalgames/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1 4a2 2 0 01-2 1.6H7A2 2 0 015 11zM4 7l1-3h3M6 13v6a1 1 0 001 1h10a1 1 0 001-1v-6"/></svg><span>Shop</span></a>
+  <a class="bn" href="/guides.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 012-2h5v16H6a2 2 0 00-2 2zM20 5a2 2 0 00-2-2h-5v16h5a2 2 0 012 2z"/></svg><span>Guides</span></a>
+  <a class="bn" href="/externalgames/#orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>My orders</span></a>
+  <a class="bn on" href="/faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-3.3-.5L3 21l1.3-4a8.3 8.3 0 01-1.3-4.5C3 7 7 4 12 4s9 3.3 9 7.5z"/></svg><span>Help</span></a>
+  <a class="bn" href="/cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zM18 20a1 1 0 100-2 1 1 0 000 2z"/></svg><span>My Cart</span><span class="bnbadge" id="bnBadge">0</span></a>
+</nav>
+
+<script>
+(function(){
+  try{
+    var c=JSON.parse(localStorage.getItem('doofen_cart_v1')||'null');
+    var n=c&&c.picks?c.picks.length:0;
+    var b=document.getElementById('bnBadge');
+    if(b&&n>0){ b.textContent=n; b.classList.add('on'); }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

@@ -1152,5 +1152,6 @@ try{if(!sessionStorage.getItem('doofen_pc_seen')){sessionStorage.setItem('doofen
 </div>
 <style>@keyframes voPulse{0%{box-shadow:0 0 0 0 #43e39b88}70%{box-shadow:0 0 0 7px #43e39b00}100%{box-shadow:0 0 0 0 #43e39b00}}</style>
 <script>(function(){try{var o=JSON.parse(localStorage.getItem('doofen_order_v1')||'null');if(o&&o.status&&o.status!=='REJECTED'){var b=document.getElementById('voBtn');b.style.display='flex';document.getElementById('voTxt').textContent=o.status==='APPROVED'?'VIEW ORDER CODE':'VIEW MY ORDER';}}catch(e){}})();</script>
+<script>try{if(location.hash==='#orders'&&typeof openTrack==='function')openTrack();}catch(e){}</script>
 </body>
 </html>
