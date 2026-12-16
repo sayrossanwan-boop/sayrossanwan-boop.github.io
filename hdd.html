@@ -608,7 +608,7 @@ body.pcbar-on .pc-fab{bottom:132px}
   <a class="bn" href="cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zM18 20a1 1 0 100-2 1 1 0 000 2z"/></svg><span>My Cart</span><span class="bnbadge" id="bnBadge">0</span></a>
 </nav>
 
-<script src="data/catalog.js?v=6"></script>
+<script src="data/catalog.js?v=7"></script>
 <script>
 
 var CAP=null, PICK={}, FILT="All";
@@ -627,7 +627,7 @@ $('caps').innerHTML = CAPACITIES.map(function(c,i){
     + (so?'<div class="soldbadge">SOLD OUT</div>':'')
     + '<div class="chk"></div>'
     + '<div class="sz">'+esc(c.label)+'</div><div class="pr">'+money(c.price)+'</div>'
-    + '<div class="fit">'+(so?'Currently unavailable':'~'+estFit(c.gb)+' AAA games')+'</div></div>';
+    + '<div class="fit">'+(so?'Currently unavailable':'~'+Math.round(c.gb*(100-RESERVE_PCT)/100)+' GB usable')+'</div></div>';
 }).join('');
 function chooseCap(i){
   if(!CAPACITIES[i]||CAPACITIES[i].soldout)return;
