@@ -61,7 +61,7 @@ var GAMES = [
   {title:"Far Cry 6", gb:131, plat:"Both", genre:"Open World", steam:"2369390", img:""},
   {title:"Final Fantasy VII Rebirth", gb:153, plat:"Both", genre:"RPG", steam:"2909400", img:""},
   {title:"Final Fantasy VII Remake", gb:94.4, plat:"Both", genre:"RPG", steam:"1462040", img:""},
-  {title:"Forza Horizon 6", gb:158, plat:"Both", genre:"Racing", steam:"", img:"https://upload.wikimedia.org/wikipedia/en/thumb/8/86/Forza_Horizon_5_cover_art.jpg/250px-Forza_Horizon_5_cover_art.jpg"},
+  {title:"Forza Horizon 6", gb:158, plat:"Both", genre:"Racing", steam:"", img:"img/covers/forza-horizon-6.webp"},
   {title:"Ghost of Tsushima Director's Cut", gb:66.3, plat:"Both", genre:"Open World", steam:"2215430", img:""},
   {title:"God of War", gb:61.7, plat:"Both", genre:"Action", steam:"1593500", img:""},
   {title:"God of War III Remastered", gb:50.8, plat:"Both", genre:"Action", steam:"", img:"https://upload.wikimedia.org/wikipedia/en/thumb/8/8b/God_of_War_III_cover_art.jpg/250px-God_of_War_III_cover_art.jpg"},
