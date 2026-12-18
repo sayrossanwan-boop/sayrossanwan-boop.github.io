@@ -19,7 +19,7 @@ var CAPACITIES = [
 ];
 var RESERVE_PCT = 10;
 var GAMES = [
-  {title:"Grand Theft Auto VI", gb:220, plat:"Both", genre:"Open World", steam:"", img:"img/covers/gta-vi.webp"},
+  {title:"Grand Theft Auto VI", gb:220, plat:"Both", genre:"Open World", steam:"", img:"img/covers/gta-vi.webp?v=2"},
   {title:"007 First Light", gb:53.3, plat:"Both", genre:"Action", steam:"3768760", img:"https://upload.wikimedia.org/wikipedia/en/thumb/2/2b/007_First_Light_%282026%29_cover.jpg/250px-007_First_Light_%282026%29_cover.jpg"},
   {title:"A Plague Tale: Requiem", gb:47.2, plat:"Both", genre:"Adventure", steam:"1182900", img:""},
   {title:"A Way Out", gb:20.7, plat:"Both", genre:"Co-op", steam:"1222700", img:""},
