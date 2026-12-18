@@ -35,7 +35,7 @@ body{min-height:100vh;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-
 .tag b{color:var(--pink2)}
 
 /* image + caption cards */
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%}
+.cards{display:grid;grid-template-columns:1fr;gap:22px;width:100%;max-width:430px;margin:0 auto}
 .c{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;
   border:2px solid var(--bd);background:#140b22;text-decoration:none;color:inherit;
   box-shadow:0 20px 50px -24px #000,inset 0 1px 0 #ffffff12;
@@ -108,16 +108,7 @@ body{min-height:100vh;font-family:Rajdhani,'Segoe UI',system-ui,sans-serif;font-
   <div class="tag">WHERE TO <b>NEXT?</b></div>
 
   <div class="cards">
-    <!-- DOOFTOOLS -->
-    <a class="c tools" href="/dooftools/" aria-label="DoofTools — Full Steam Games">
-      <div class="pic"><img src="/img/card-dooftools.jpg?v=2" alt="DoofTools — add full Steam games in a few clicks" loading="eager"></div>
-      <div class="meta">
-        <h3>Full Steam Games</h3>
-        <div class="chips"><span>FULL GAMES</span><span>DOWNLOAD &amp; PLAY</span></div>
-        <div class="rate"><span class="star">&#9733;</span> 4.9 <em>(128)</em></div>
-        <div class="price"><small>FROM</small>&#8369;99</div>
-      </div>
-    </a>
+    <!-- DOOFTOOLS card hidden from landing (still reachable via direct link /dooftools) -->
 
     <!-- EXTERNAL HARD DRIVE GAMES -->
     <a class="c hdd" href="/externalgames/" aria-label="External Hard Drive Games">
