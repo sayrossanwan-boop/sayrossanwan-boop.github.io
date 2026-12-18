@@ -1145,13 +1145,6 @@ try{var s=JSON.parse(localStorage.getItem('doofen_pc_v1')||'null');if(s){
 try{if(!sessionStorage.getItem('doofen_pc_seen')){sessionStorage.setItem('doofen_pc_seen','1');setTimeout(openPC,650);}}catch(e){setTimeout(openPC,650);}
 })();
 </script>
-<div id="voBtn" style="display:none;position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:120;cursor:pointer;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;border:1.5px solid #ff46c8;background:linear-gradient(180deg,#2a1540,#1b0f2c);color:#fff;font-weight:800;font-size:13px;box-shadow:0 12px 26px -12px #ff46c8aa,0 1px 0 #ffffff1f inset" onclick="location.href='checkout.html#order'">
-  <span style="width:9px;height:9px;border-radius:50%;background:#43e39b;box-shadow:0 0 0 0 #43e39b88;animation:voPulse 1.4s ease-out infinite"></span>
-  <span id="voTxt">VIEW MY ORDER</span>
-  <span style="color:#ff8fe0">&rarr;</span>
-</div>
-<style>@keyframes voPulse{0%{box-shadow:0 0 0 0 #43e39b88}70%{box-shadow:0 0 0 7px #43e39b00}100%{box-shadow:0 0 0 0 #43e39b00}}</style>
-<script>(function(){try{var o=JSON.parse(localStorage.getItem('doofen_order_v1')||'null');if(o&&o.status&&o.status!=='REJECTED'){var b=document.getElementById('voBtn');b.style.display='flex';document.getElementById('voTxt').textContent=o.status==='APPROVED'?'VIEW ORDER CODE':'VIEW MY ORDER';}}catch(e){}})();</script>
 <script>try{if(location.hash==='#orders'&&typeof openTrack==='function')openTrack();}catch(e){}</script>
 </body>
 </html>
