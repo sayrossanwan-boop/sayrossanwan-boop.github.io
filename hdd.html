@@ -658,7 +658,7 @@ function renderGames(){
       ? '<img loading="lazy" alt="'+esc(g.title)+'" src="'+chain[0]+'" data-chain="'+esc(JSON.stringify(chain))+'" data-i="0" onerror="nextCover(this)">'
       : '<div class="ph">'+esc(g.title)+'</div>';
     return '<div class="g'+(inc?' in':'')+'" id="card_'+g.id+'">'
-      + '<div class="cover">'+cov+((window.PC_ON&&window.PC_VERDICT&&window.PC_VERDICT[g.id])?'<span class="vbadge '+window.PC_VERDICT[g.id].v+'"><span class="vdot"></span>'+window.PC_VERDICT[g.id].tag+'</span>':'')+(g.genre?'<span class="plbadge">'+esc(g.genre)+'</span>':'')+'<button class="rmx" type="button" aria-label="Remove" onclick="toggle(\''+g.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+      + '<div class="cover">'+cov+((window.PC_ON&&window.PC_VERDICT&&window.PC_VERDICT[g.id])?'<span class="vbadge '+window.PC_VERDICT[g.id].v+'"><span class="vdot"></span>'+window.PC_VERDICT[g.id].tag+'</span>':'')+'<button class="rmx" type="button" aria-label="Remove" onclick="toggle(\''+g.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
       + '<div class="body"><h4>'+esc(g.title)+'</h4><div class="sz">'+g.gb+' GB</div>'
       + '<button class="'+(inc?'rm':'')+'" onclick="toggle(\''+g.id+'\')">'+(inc?'&#10003; ADDED':'+ ADD')+'</button></div></div>';
   }).join('');
