@@ -119,6 +119,10 @@ var GAMES = [
   {title:"Unravel Two", gb:7.3, plat:"Both", genre:"Indie", steam:"1225570", img:""},
   {title:"Watch Dogs 2", gb:25.1, plat:"Both", genre:"Open World", steam:"447040", img:""},
   {title:"World War Z", gb:40.5, plat:"Both", genre:"Co-op", steam:"699130", img:""},
+  {title:"Killing Floor 3", gb:17.4, plat:"Both", genre:"Co-op", steam:"", img:""},
+  {title:"MX vs ATV Legends", gb:52.1, plat:"Both", genre:"Racing", steam:"", img:""},
+  {title:"Naruto to Boruto: Shinobi Striker", gb:27.8, plat:"Both", genre:"Fighting", steam:"", img:""},
+  {title:"Resonance: A Plague Tale Legacy", gb:75.9, plat:"PC", genre:"Adventure", steam:"", img:""},
   {title:"WUCHANG: Fallen Feathers", gb:45.4, plat:"Both", genre:"RPG", steam:"2277560", img:"img/covers/wuchang.webp"},
   {title:"WWE 2K25", gb:97.3, plat:"Both", genre:"Sports", steam:"2878960", img:""},
 ];
