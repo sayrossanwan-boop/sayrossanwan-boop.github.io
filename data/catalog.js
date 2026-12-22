@@ -12,10 +12,10 @@
                 lalabas ang pangalan bilang placeholder.
    ============================================================ */
 var CAPACITIES = [
-  { gb:320,  label:"320 GB", price:999,  popular:false },
+  { gb:320,  label:"320 GB", price:999,  popular:false, soldout:true },
   { gb:500,  label:"500 GB", price:1599, popular:false, usable:460 },
-  { gb:1000, label:"1 TB",   price:2599, popular:true, usable:925 },
-  { gb:2000, label:"2 TB",   price:3999, popular:false, soldout:true }
+  { gb:1000, label:"1 TB",   price:2599, popular:false, usable:925, soldout:true },
+  { gb:2000, label:"2 TB",   price:3999, popular:true }
 ];
 var RESERVE_PCT = 10;
 var GAMES = [
