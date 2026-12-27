@@ -544,7 +544,7 @@ var APP=(function(){
   var plan=/^(7|30|lifetime)$/.test(g('plan'))?g('plan'):'';
   return {n:n,tok:tok,plan:plan};
 })();
-var PLAN_TXT={'7':['7 DAYS',99],'30':['30 DAYS',149],'lifetime':['LIFETIME',299]};
+var PLAN_TXT={'7':['7 DAYS',98],'30':['30 DAYS',178],'lifetime':['LIFETIME',398]};
 function priceUpdate(pr){
   var a=String(pr||'').split(',').map(Number).filter(function(x){return x>0;}).sort(function(x,y){return x-y;});
   if(a.length>=3){PLAN_TXT['7'][1]=a[0];PLAN_TXT['30'][1]=a[1];PLAN_TXT.lifetime[1]=a[2];}
