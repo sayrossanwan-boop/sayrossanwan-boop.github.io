@@ -272,6 +272,26 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
 .selbar b{font:700 15px Orbitron;letter-spacing:1px}.selbar span{display:block;color:#c9b0de;font-size:15px}
 .selbar a{margin-left:auto;color:var(--pink2);font-size:15px;cursor:pointer;text-decoration:underline}
 @media(max-width:760px){.pcards{grid-template-columns:1fr}.pc{margin-top:14px}.pc.plife{margin-top:30px}}
+/* student discount */
+.gcap{height:1em;width:auto;vertical-align:-0.15em;margin-right:5px}
+.studcard{display:flex;align-items:center;justify-content:center;gap:2px;margin:-2px 0 10px;padding:7px 8px;border-radius:10px;
+  background:linear-gradient(180deg,#3a2a0e,#2a1f0a);border:1px solid #f2b23a66;color:#ffd98a;font-weight:700;font-size:14px;flex-wrap:wrap}
+.studcard b{color:#ffcf6e;margin:0 3px}
+.studcard .ssave{font-weight:800;color:#1b140a;background:#f2b23a;border-radius:999px;padding:2px 9px;font-size:12px;margin-left:4px}
+.stu-ov{position:fixed;inset:0;background:#0a0512e0;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:9999;padding:18px}
+.stu-card{width:100%;max-width:380px;background:linear-gradient(180deg,#201436,#160d26);border:1.5px solid var(--pink2);border-radius:20px;
+  padding:24px 20px 20px;text-align:center;box-shadow:0 20px 60px #000a}
+.stu-card h3{font:800 20px Orbitron;letter-spacing:1px;margin:0 0 4px;color:#fff}
+.stu-card .sub{color:#c9b0de;font-size:14px;margin:0 0 18px}
+.stu-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:10px 0;padding:15px 14px;border-radius:14px;
+  font:700 16px Montserrat,sans-serif;cursor:pointer;border:1.5px solid;transition:.15s}
+.stu-btn b{font-weight:900;margin:0 3px}
+.stu-btn.stu{background:linear-gradient(180deg,#3a2a0e,#241a08);border-color:#f2b23a;color:#ffd98a}
+.stu-btn.stu:hover{box-shadow:0 0 18px #f2b23a66;transform:translateY(-1px)}
+.stu-btn.stu .ssave{font-weight:800;color:#1b140a;background:#f2b23a;border-radius:999px;padding:2px 9px;font-size:12px;margin-left:4px}
+.stu-btn.reg{background:linear-gradient(180deg,#ff46c8,#d81e98);border-color:#ff9be6;color:#fff}
+.stu-btn.reg:hover{box-shadow:0 0 18px #ff46c877;transform:translateY(-1px)}
+.stu-x{display:block;margin:12px auto 0;background:none;border:none;color:#9f86bd;font-size:14px;cursor:pointer;text-decoration:underline}
 </style>
 <link rel="stylesheet" href="/fx3d.css?v=6">
 </head>
@@ -297,7 +317,9 @@ img.qr{animation:popin .35s cubic-bezier(.22,1,.36,1) both}
           <h4>30 DAYS</h4><div class="pr">&#8369;<span class="pv" data-k="30">178</span><small>/ 30 days</small></div><button class="ch" type="button" onclick="choose('30')">CHOOSE</button>
           <p>Best for playing new releases all month long.</p><ul><li>Denuvo games playable</li><li>Get the newest games first</li><li>Priority support</li></ul></div>
         <div class="pc plife"><div class="rec">RECOMMENDED</div><div class="ban"><img src="img/logo.png" alt=""><div class="bt"><b>LIFETIME</b><small>THANK YOU FOR SUPPORTING DOOFTOOLS!</small></div></div>
-          <h4>LIFETIME <i>&#11088;</i></h4><div class="pr">&#8369;<span class="pv" data-k="lifetime">398</span><small>one-time</small></div><button class="ch" type="button" onclick="choose('lifetime')">CHOOSE</button>
+          <h4>LIFETIME <i>&#11088;</i></h4><div class="pr">&#8369;<span class="pv" data-k="lifetime">398</span><small>one-time</small></div>
+          <div class="studcard"><img src="img/grad.png" class="gcap" alt="">Student? <b>&#8369;<span id="studCardPrice">297</span></b><span class="ssave" id="studCardSave">save &#8369;101</span></div>
+          <button class="ch" type="button" onclick="choose('lifetime')">CHOOSE</button>
           <p>Pay once, never expires.</p><ul><li>Unlimited downloads forever</li><li>Never expires</li><li>All future updates free</li><li>Top priority support</li></ul></div>
       </div>
       <div class="accept">We accept QR Ph &mdash; any bank or e-wallet app that can scan</div>
@@ -433,8 +455,8 @@ try{fetch(API+'?mode=pay_cfg').then(function(r){return r.json();}).then(function
 $('badMsg').textContent=REJECT_MSG;
 
 var IMG=null, CODE=null, POLL=null;
-var IMG2=null, STUDENT=false;
-function curPrice(){return (STUDENT&&SEL==='lifetime')?297:(SEL?PLAN_TXT[SEL][1]:0);}
+var IMG2=null, STUDENT=false, STUDENT_PRICE=297;
+function curPrice(){return (STUDENT&&SEL==='lifetime')?STUDENT_PRICE:(SEL?PLAN_TXT[SEL][1]:0);}
 function show(id){['vSubmit','vWait','vOk','vBad'].forEach(function(v){$(v).classList.toggle('hide',v!==id);});document.querySelector('.box').classList.toggle('wide',id==='vSubmit'&&!$('planView').classList.contains('hide'));var e=$(id);e.classList.remove('fade');void e.offsetWidth;e.classList.add('fade');}
 function err(m){$('err').textContent=m||'';}
 
@@ -575,7 +597,8 @@ var PLAN_TXT={'7':['7 DAYS',98],'30':['30 DAYS',178],'lifetime':['LIFETIME',398]
 function priceUpdate(pr){
   var a=String(pr||'').split(',').map(Number).filter(function(x){return x>0;}).sort(function(x,y){return x-y;});
   if(a.length>=3){PLAN_TXT['7'][1]=a[0];PLAN_TXT['30'][1]=a[1];PLAN_TXT.lifetime[1]=a[2];}
-  try{renderPlans();payTab(TAB);document.querySelectorAll('.pv').forEach(function(e){e.textContent=PLAN_TXT[e.getAttribute('data-k')][1];});if(SEL){$('selPrice').innerHTML='&#8369;'+PLAN_TXT[SEL][1];}}catch(e){}
+  try{renderPlans();payTab(TAB);document.querySelectorAll('.pv').forEach(function(e){e.textContent=PLAN_TXT[e.getAttribute('data-k')][1];});if(SEL){$('selPrice').innerHTML='&#8369;'+curPrice();}}catch(e){}
+  try{var _life=PLAN_TXT.lifetime[1];var _a=$('studCardPrice');if(_a)_a.textContent=STUDENT_PRICE;var _b=$('studCardSave');if(_b)_b.innerHTML='save &#8369;'+(_life-STUDENT_PRICE);}catch(e){}
   $('priceLine').innerHTML='&#8369;'+PLAN_TXT['7'][1]+' &middot; 7 days &nbsp;|&nbsp; &#8369;'+PLAN_TXT['30'][1]+' &middot; 30 days &nbsp;|&nbsp; &#8369;'+PLAN_TXT.lifetime[1]+' &middot; lifetime';
   if(APP.n){
     var p=PLAN_TXT[APP.plan];
@@ -590,12 +613,18 @@ priceUpdate('');
 renderPlans();payTab(0);
 (function(){if(APP.n){ls('df_order',null);return;}if(/[?&]new=1/.test(location.search)){ls('df_order',null);return;}var q=(location.search.match(/[?&]code=([^&]+)/)||[])[1];var c=q?decodeURIComponent(q).toUpperCase():ls('df_order');if(c){CODE=c;$('wCode').textContent=c;poll();}})();
 /* plan cards -> QR page */
-function choose(k){SEL=k;var p=PLAN_TXT[k];$('selName').textContent=p[0];studentReset(k);$('selPrice').innerHTML='&#8369;'+curPrice();$('vTitle').textContent='SCAN AND PAY';err('');
+function choose(k){ if(k==='lifetime'){ stuAskOpen(); return; } goPlan(k,false); }
+function stuAskOpen(){var life=PLAN_TXT.lifetime[1];$('stuAskPrice').textContent=STUDENT_PRICE;$('stuAskReg').textContent=life;$('stuAskSave').innerHTML='save &#8369;'+(life-STUDENT_PRICE);$('stuAsk').classList.remove('hide');}
+function stuClose(){$('stuAsk').classList.add('hide');}
+function stuPick(isStu){$('stuAsk').classList.add('hide');goPlan('lifetime',isStu);}
+function goPlan(k,stu){SEL=k;STUDENT=(!!stu&&k==='lifetime');var p=PLAN_TXT[k];$('selName').textContent=p[0];
+  var c=$('studentChk');if(c)c.checked=STUDENT;$('studentBox').classList.toggle('hide',!STUDENT);var so=$('studentOpt');if(so)so.classList.add('hide');
+  $('selPrice').innerHTML='&#8369;'+curPrice();$('vTitle').textContent='SCAN AND PAY';err('');
   $('planView').classList.add('hide');$('payView').classList.remove('hide');document.querySelector('.box').classList.remove('wide');renderPlans();payTab(TAB);
   try{$('vSubmit').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}
 function back(){SEL='';$('planView').classList.remove('hide');$('payView').classList.add('hide');$('vTitle').textContent='CHOOSE YOUR PLAN';err('');
   document.querySelector('.box').classList.toggle('wide',!$('vSubmit').classList.contains('hide'));renderPlans();}
-if(APP.plan)choose(APP.plan);else back();
+if(APP.plan)goPlan(APP.plan,false);else back();
 </script>
 
 <style>
@@ -644,5 +673,15 @@ function openRules(e){if(e){e.preventDefault();}document.getElementById('rulesOv
 function closeRules(){document.getElementById('rulesOv').classList.remove('show');}
 </script>
 <script src="/fx3d.js?v=6" defer></script>
+<div id="stuAsk" class="stu-ov hide">
+  <div class="stu-card">
+    <img src="img/grad.png" alt="" style="height:46px;margin-bottom:8px">
+    <h3>ARE YOU A STUDENT?</h3>
+    <p class="sub">Students get a discount on the Lifetime plan.</p>
+    <button type="button" class="stu-btn stu" onclick="stuPick(true)"><img src="img/grad.png" class="gcap" alt="">I&rsquo;m a student &middot; <b>&#8369;<span id="stuAskPrice">297</span></b><span class="ssave" id="stuAskSave">save &#8369;101</span></button>
+    <button type="button" class="stu-btn reg" onclick="stuPick(false)">Regular &middot; <b>&#8369;<span id="stuAskReg">398</span></b></button>
+    <button type="button" class="stu-x" onclick="stuClose()">Cancel</button>
+  </div>
+</div>
 </body>
 </html>
